@@ -85,8 +85,11 @@ int __cdecl polyglot_open(polyglot_context **ctx, char *filename)
     }
     *ctx = new_ctx;
     new_ctx->mode = 0;
+    new_ctx->text = NULL; /* these three are not in the original */
+    new_ctx->keys = NULL;
+    new_ctx->count = 0;
     file = polyglot_file->open(filename, "rb");
-    /* note: this failure returns with *ctx still holding the new context, its text, keys and count never set */
+    /* note: this failure returns with *ctx still holding the new context */
     if (file == NULL)
         return 1;
     polyglot_file->read(file, &magic, sizeof(magic));

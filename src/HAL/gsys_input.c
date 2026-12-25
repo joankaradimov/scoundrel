@@ -285,7 +285,7 @@ bool __fastcall gsys_CreateSineEffect(LPDIRECTINPUTDEVICE2A device, LPDIRECTINPU
         eff.dwSamplePeriod = 0;
         eff.dwGain = 10000;
         eff.dwTriggerButton = DIEB_NOTRIGGER;
-        /* note: dwTriggerRepeatInterval is never set */
+        eff.dwTriggerRepeatInterval = 0; /* not in the original */
         eff.cAxes = 2;
         eff.rgdwAxes = gsys_ff_axes;
         eff.rglDirection = gsys_ff_direction;

@@ -90,7 +90,7 @@ bool __cdecl pc_cifr_PlayEffect(uint id, int gain, int direction, int duration, 
     int slot;
     cifr_effect *effect;
     int result;
-    int dir_changed;
+    int dir_changed = 0; /* 0 is not in the original */
     int effect_ms;
     float effect_time;
 

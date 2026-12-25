@@ -1748,8 +1748,9 @@ void __cdecl select_craft_LoadShadows(void)
         }
         hal_helper_RelocateTexInfo(&image->tex, (int)&image->tex);
         image->tex.format |= HAL_FORMAT_VALUE_ALPHA;
-        /* note: desc.name is never set, though hal_CreateMaterial asserts that it is at most 16
+        /* note: the original never sets desc.name, though hal_CreateMaterial asserts that it is at most 16
            characters long; the other members that function sets itself */
+        desc.name[0] = '\0';
         desc.flags = HAL_MATERIAL_TEXTURED;
         shadows_materials[i] = hal_CreateMaterial(&desc, &image->tex, true);
     }

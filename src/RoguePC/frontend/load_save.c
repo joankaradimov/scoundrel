@@ -343,9 +343,15 @@ saved_game *__cdecl load_save_SaveGame(uchar slot_id)
     current_saved_game.SlotId = current_progress.slot_id;
     load_save_PackMedals(&current_saved_game, current_progress.level_medals);
     GetLocalTime(&now);
-    GetTimeFormatA(LOCALE_USER_DEFAULT, LOCALE_NOUSEROVERRIDE, &now, NULL, time_text,
-                   sizeof(time_text));
-    GetDateFormatA(LOCALE_USER_DEFAULT, DATE_SHORTDATE, &now, NULL, date_text, sizeof(date_text));
+    /* the tests and the lengths are not in the original: a date or a time that is too long for its buffer fails and leaves
+       no end mark, and Date has 32 bytes */
+    if (GetTimeFormatA(LOCALE_USER_DEFAULT, LOCALE_NOUSEROVERRIDE, &now, NULL, time_text,
+                       sizeof(time_text)) == 0)
+        time_text[0] = '\0';
+    if (GetDateFormatA(LOCALE_USER_DEFAULT, DATE_SHORTDATE, &now, NULL, date_text, sizeof(date_text)) == 0)
+        date_text[0] = '\0';
+    if (strlen(date_text) + strlen(time_text) + 2 >= sizeof(current_saved_game.Date))
+        time_text[0] = '\0';
     sprintf(current_saved_game.Date, "%s  %s", date_text, time_text);
     load_save_SetSavedGame(&current_saved_game, slot_id);
     return &current_saved_game;

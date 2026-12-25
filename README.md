@@ -104,6 +104,17 @@ Each change has its own commit, and a comment marks every changed place in the s
 - **Steering** did not work. `game_get_game_data` returns the default setting of a control only if `present` is set, and for most
   controls nothing sets it. In the original it happens to hold something other than 0. Here it was 0, so the mouse sensitivity
   was 0 and the game divided 0 by 0 for every turn.
+- **Other variables that were used without being set:** 151 places were checked, found by compiler warnings and by notes in the
+  source. These could cause problems and are fixed:
+  - the joystick switch in the player profile: with no joystick connected, the game could think a control was being held down
+  - the date and time of a saved game, if Windows uses a long date format
+  - the names of two kinds of materials
+  - the number of the current player: the variable has one byte, but the game read four
+  - the end of the text in `lngm.dat`
+
+  These five are fixed too, although no problem was found with them: the text data when `language.tab` is missing, a script that
+  starts when no thread is free, one setting of a force-feedback effect, the check for a change in that effect's direction, and
+  the empty boxes in a color table. The remaining places are harmless.
 
 ## What the proof says
 

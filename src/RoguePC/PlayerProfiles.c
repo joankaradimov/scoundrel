@@ -729,7 +729,11 @@ void __cdecl SetPlayerData(int item, int player, int field, char *value)
     }
     }
     /* note: four bytes from the address of a one-byte variable */
-    WriteRegistryValue(&CurrentPlayer, "CurrentPlayer", 4);
+    {
+        int saved = (uchar)CurrentPlayer; /* not in the original, which writes the three bytes behind it too */
+
+        WriteRegistryValue(&saved, "CurrentPlayer", 4);
+    }
 }
 
 /* Copies the profile src, with the settings in its file, over the profile dst and saves the copy.
@@ -906,7 +910,12 @@ void __cdecl LoadPlayers(void)
         PlayerLoaded = false;
 
         /* note: four bytes to the address of a one-byte variable */
-        ReadRegistryValue(&CurrentPlayer, "CurrentPlayer", 4);
+        {
+            int saved = CurrentPlayer; /* not in the original, which reads four bytes into the one */
+
+            ReadRegistryValue(&saved, "CurrentPlayer", 4);
+            CurrentPlayer = (char)saved;
+        }
         if (CurrentPlayer < 0)
             CurrentPlayer = -1;
         else if (CurrentPlayer >= NumPlayers)

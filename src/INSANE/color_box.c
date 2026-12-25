@@ -114,7 +114,7 @@ int __cdecl bitmap_build_color_boxes(bitmap_color_box_entry *out, uint *palette,
     bitmap_quantize_colors((byte *)(palette + first), counts, count, count, NULL, NULL);
 
     for (i = 0; i < count; i++) {
-        /* note: the index stays unset when no entry falls inside the box */
+        /* note: in the original the index stays unset when no entry falls inside the box */
         for (index = 0; index < count; index++) {
             red = palette[index + first] & 0xff;
             green = (palette[index + first] >> 8) & 0xff;
@@ -125,6 +125,14 @@ int __cdecl bitmap_build_color_boxes(bitmap_color_box_entry *out, uint *palette,
                 out[i].index = (byte)(first + index);
                 break;
             }
+        }
+        if (index == count) {
+            /* not in the original: no entry falls inside the box, so its range holds no color */
+            out[i].index = 0;
+            out[i].min_r = out[i].min_g = out[i].min_b = 1;
+            out[i].max_r = out[i].max_g = out[i].max_b = 0;
+            out[i].num_boxes = (byte)count;
+            continue;
         }
         out[i].min_r = (byte)bitmap_color_boxes[i].min[0];
         out[i].min_g = (byte)bitmap_color_boxes[i].min[1];

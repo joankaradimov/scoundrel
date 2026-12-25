@@ -130,6 +130,7 @@ ushort __cdecl craft_fx_LoadReflectionMap(char *name)
     tex = &data->info;
     hal_helper_RelocateTexInfo(tex, (int)tex);
     desc.flags = HAL_MATERIAL_TEXTURED;
+    desc.name[0] = '\0'; /* not in the original, which leaves it unset; longer than 16 it ends the program */
     desc.ambient = 0.2f;
     desc.diffuse = 1.0f;
     desc.specular = 0.0f;

@@ -975,7 +975,7 @@ int __cdecl code_compile(int code, int start_state)
     clami_code *new_block;
     clami_code *old_block;
     int thread;
-    int rc;
+    int rc = 0; /* 0 is not in the original */
     int err;
 
     out_len = 0;

@@ -962,10 +962,10 @@ int __cdecl controller_IsJoystickButtonPressed(int player, uint button)
    button bits, each for a quarter of the circle; 0 when the hat is centered. */
 ushort __cdecl controller_GetPovButtons(void)
 {
-    ushort pov;
+    ushort pov = 0; /* 0 is not in the original */
 
     /* note: tests joystick 0, not the current one; without it, or with the joystick disabled, the
-       result is never set. An angle above 360 degrees comes back as it is. */
+       original's result is never set. An angle above 360 degrees comes back as it is. */
     if (joystick_enabled && joystick_state[0].valid == 1) {
         pov = joystick_state[current_joystick].pov[0];
         if (pov == POV_CENTERED)

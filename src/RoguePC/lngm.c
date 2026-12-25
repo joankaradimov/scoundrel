@@ -48,7 +48,7 @@ int __cdecl lngm_Load(char *file)
     fseek(stream, 0, SEEK_END);
     size = ftell(stream);
     fseek(stream, 0, SEEK_SET);
-    lngm_text = malloc(size);
+    lngm_text = malloc(size + 1); /* the original leaves no room for an end mark */
     fread(lngm_text, size, 1, stream);
     fclose(stream);
     if (magic == 0x454e4352) { /* "RCNE": the text after it is XORed with 0xdd */
@@ -57,6 +57,8 @@ int __cdecl lngm_Load(char *file)
             lngm_text[i] = lngm_text[i + 4] ^ 0xdd;
         }
     }
+
+    lngm_text[size] = '\0'; /* not in the original */
 
     /* Count the lines: each ends at a run of '\r' and '\n'. */
     line = lngm_text;
