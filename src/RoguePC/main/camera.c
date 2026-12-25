@@ -445,6 +445,7 @@ void __cdecl camera_UpdatePosition(camera *cam, float dt)
     float error_step;
     float t;
     float step = 0.0f; /* note: never read before it is set again */
+    float frame_dt = dt; /* not in the original */
 
     if (game_loop_paused)
         return;
@@ -516,11 +517,10 @@ void __cdecl camera_UpdatePosition(camera *cam, float dt)
             cam->matrix.pos[0] = cam->pos.x;
             cam->matrix.pos[1] = cam->pos.y;
             cam->matrix.pos[2] = cam->pos.z;
-            /* note: dt is cut to last_dt here, so last_dt only shrinks, until it is 0 and takes the next dt; the cut
-               value also reaches camera_UpdateOrbit below */
             dt = cam->last_dt;
         }
-        cam->last_dt = dt;
+        /* the original keeps the cut dt, so that its last_dt only shrinks: after one short frame the camera fell behind */
+        cam->last_dt = frame_dt;
         delta.x = point.x - cam->pos.x;
         delta.y = point.y - cam->pos.y;
         delta.z = point.z - cam->pos.z;
@@ -531,10 +531,12 @@ void __cdecl camera_UpdatePosition(camera *cam, float dt)
             if ((dist_error = (float)fabs(dist - cam->dist)) > 1.0f)
                 dist_error = 1.0f;
             target_speed = dist_error * cam->max_speed;
-            error_step = (float)(fabs(target_speed - cam->speed) * dt);
-            if ((step = cam->max_speed * dt) > error_step)
+            /* the original takes the cut dt for the gain in speed; frame_dt is the frame's own time */
+            error_step = (float)(fabs(target_speed - cam->speed) * frame_dt);
+            if ((step = cam->max_speed * frame_dt) > error_step)
                 step = error_step;
-            if (step < 0.01f)
+            /* the second test is not in the original, where a frame shorter than 1/30 second asks for a larger gain in speed */
+            if (step < 0.01f && step < 0.3f * frame_dt)
                 step = 0.0f;
             /* note: a conditional expression whose value the code stores in a temporary and never reads */
             (target_speed - cam->speed > 0.0f) ? (cam->speed += step) : (cam->speed -= step);
@@ -557,6 +559,7 @@ void __cdecl camera_UpdatePosition(camera *cam, float dt)
         }
         if (viewports[cam->viewport].cam->type == CAM_HAND_OFF && viewports[cam->viewport].cam->dst == cam)
             cam->speed = target_speed;
+        dt = frame_dt; /* not in the original, where the cut dt goes on to camera_UpdateOrbit */
         break;
     case CAM_HAND_OFF: /* once delay has run out, moves from src's position to dst's as elapsed runs up to duration */
         if (cam->delay > 0.0f)

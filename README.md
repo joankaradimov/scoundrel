@@ -115,6 +115,10 @@ Each change has its own commit, and a comment marks every changed place in the s
   These five are fixed too, although no problem was found with them: the text data when `language.tab` is missing, a script that
   starts when no thread is free, one setting of a force-feedback effect, the check for a change in that effect's direction, and
   the empty boxes in a color table. The remaining places are harmless.
+- **Camera:** it could fall behind the craft and never catch up again. The original has this bug, and so does the GOG version.
+  `camera_UpdatePosition` remembers the shortest frame time it has ever seen and uses that to decide how much faster the camera
+  may get. On today's computers, a level starts with a frame shorter than a thousandth of a second, and after that the camera
+  could only slow down. Now the gain in speed depends on the real frame time. At a steady 30 frames per second nothing changes.
 
 ## What the proof says
 
