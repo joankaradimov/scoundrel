@@ -20,7 +20,7 @@ static HRESULT (WINAPI *real_enum)(LPDDENUMCALLBACKEXA, LPVOID, DWORD);
 static HMODULE real;
 static HWND window;
 static int hardware = -1, width = 640, height = 480, depth = 16;
-static int out_w, out_h;        /* how large the picture is in the window */
+static int full = -1, out_x, out_y, out_w, out_h;       /* full: DSHIM_FULL; the others: where in the window the picture goes, and how large */
 static LPDIRECTDRAWSURFACE4 front, back;
 static unsigned flips, unlocks;
 
@@ -66,10 +66,18 @@ static void present(void)
     HDC from, to;
     if (!front || !window || front->lpVtbl->GetDC(front, &from)) return;
     to = GetDC(window);
-    if (out_w == width && out_h == height) BitBlt(to, 0, 0, width, height, from, 0, 0, SRCCOPY);
+    if (out_w == width && out_h == height) BitBlt(to, out_x, out_y, width, height, from, 0, 0, SRCCOPY);
     else {      /* whole multiples stay sharp; anything else would get pixels of uneven size */
         SetStretchBltMode(to, out_w % width || out_h % height ? HALFTONE : COLORONCOLOR);
-        StretchBlt(to, 0, 0, out_w, out_h, from, 0, 0, width, height, SRCCOPY);
+        StretchBlt(to, out_x, out_y, out_w, out_h, from, 0, 0, width, height, SRCCOPY);
+    }
+    if (full && (out_x || out_y)) {      /* the bars beside the picture, or above and below it */
+        RECT all, r;
+        GetClientRect(window, &all);
+        r = all; r.right = out_x; FillRect(to, &r, GetStockObject(BLACK_BRUSH));
+        r = all; r.left = out_x + out_w; FillRect(to, &r, GetStockObject(BLACK_BRUSH));
+        r = all; r.bottom = out_y; FillRect(to, &r, GetStockObject(BLACK_BRUSH));
+        r = all; r.top = out_y + out_h; FillRect(to, &r, GetStockObject(BLACK_BRUSH));
     }
     ReleaseDC(window, to);
     front->lpVtbl->ReleaseDC(front, from);
@@ -225,23 +233,26 @@ static HRESULT WINAPI my_modes(LPDIRECTDRAW4 d, DWORD flags, LPDDSURFACEDESC2 li
     return DD_OK;
 }
 
-/* The window gets the picture's size times DSHIM_SCALE, or as much of that as the screen has room for. */
+/* The window gets the picture's size times DSHIM_SCALE, or as much of that as the screen has room for. With DSHIM_FULL it
+   covers the screen, and the picture is made as large as fits, in the middle, without changing its shape. */
 static HRESULT WINAPI my_setmode(LPDIRECTDRAW4 d, DWORD w, DWORD h, DWORD bits, DWORD rate, DWORD flags)
 {
     const int screen_w = GetSystemMetrics(SM_CXSCREEN), screen_h = GetSystemMetrics(SM_CYSCREEN);
     int x = 0, y = 0, scale;
     width = w; height = h; depth = bits;
+    if (full < 0) full = getenv("DSHIM_FULL") && atoi(getenv("DSHIM_FULL"));
     scale = getenv("DSHIM_SCALE") ? atoi(getenv("DSHIM_SCALE")) : 1;
     if (scale < 1 || scale > 8) scale = 1;
     while (scale > 1 && (width * scale > screen_w || height * scale > screen_h)) scale--;
-    out_w = width * scale; out_h = height * scale;
-    if (out_w > screen_w || out_h > screen_h) {
+    out_x = out_y = 0; out_w = width * scale; out_h = height * scale;
+    if (full || out_w > screen_w || out_h > screen_h) {
         out_w = screen_w; out_h = MulDiv(height, screen_w, width);
         if (out_h > screen_h) { out_h = screen_h; out_w = MulDiv(width, screen_h, height); }
     }
-    if (getenv("DSHIM_SCALE") && atoi(getenv("DSHIM_SCALE")) > 1) { x = (screen_w - out_w) / 2; y = (screen_h - out_h) / 2; }
-    if (window) SetWindowPos(window, NULL, x, y, out_w, out_h, SWP_NOZORDER | SWP_ASYNCWINDOWPOS);
-    say("mode %lux%lux%lu, shown at %d,%d %dx%d", w, h, bits, x, y, out_w, out_h);
+    if (full) { out_x = (screen_w - out_w) / 2; out_y = (screen_h - out_h) / 2; }
+    else if (getenv("DSHIM_SCALE") && atoi(getenv("DSHIM_SCALE")) > 1) { x = (screen_w - out_w) / 2; y = (screen_h - out_h) / 2; }
+    if (window) SetWindowPos(window, NULL, x, y, full ? screen_w : out_w, full ? screen_h : out_h, SWP_NOZORDER | SWP_ASYNCWINDOWPOS);
+    say("mode %lux%lux%lu, shown at %d,%d %dx%d", w, h, bits, x + out_x, y + out_y, out_w, out_h);
     return DD_OK;
 }
 static HRESULT WINAPI my_restore(LPDIRECTDRAW4 d) { say("mode restored"); return DD_OK; }

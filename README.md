@@ -76,7 +76,8 @@ also compile with clang (`--target=i686-pc-windows-msvc -fms-extensions -std=c17
 
 The game looks for its files in the folder it is started from. That folder needs `BUNDLE.000` to `BUNDLE.003`, `DATA`,
 `IFORCE2.DLL` and a folder called `PlayerProfiles`, like the `ROGUE` folder of the original game. This command copies the
-programs there, together with `start.cmd` and `start-window.cmd`. It does not replace any file of the original game:
+programs there, together with `start.cmd`, `start-window.cmd` and `start-full-screen.cmd`. It does not replace any file of the
+original game:
 
 ```
 cmake --install build --prefix <that folder>
@@ -96,15 +97,19 @@ Good to know:
   semaphores.
 
 `scoundrel-window.exe` is the same game with `dshim.dll` instead of DirectDraw. It shows the game in a window and never changes
-the display mode. The video settings offer the usual sizes up to the size of your screen. Four environment variables control it,
-and `start-window.cmd` is an example:
+the display mode. The video settings offer the usual sizes up to the size of your screen. Five environment variables control it.
+`start-window.cmd` and `start-full-screen.cmd` are examples:
 
 | Variable | What it does |
 |---|---|
 | `DSHIM_SCALE` | makes the window this many times larger, or as large as the screen allows |
+| `DSHIM_FULL=1` | makes the window cover the whole screen. The picture is as large as fits, with black bars where its shape is different |
 | `DSHIM_SIZE` | adds a size to the video settings, for example `1720x720`. It can be larger than the screen |
 | `DSHIM_SOFTWARE=1` | draws without the graphics card |
 | `DSHIM_RATE` | frames per second (60 if not set) |
+
+**Menus and videos** always have 640x480 pixels, on wide screens too. The full-screen window shows them in the middle, with black
+bars at the sides. With `scoundrel.exe`, the settings of your screen and graphics card decide whether they are stretched.
 
 ## What is different from the original
 
@@ -144,7 +149,8 @@ Each change has its own commit, and a comment marks every changed place in the s
 - **Displays, subtitles and pause menu:** the radar and the other displays keep their shape on every screen and stay near its
   corners. The subtitles and the pause menu grow with the screen. In the original, their letters have the same number of
   pixels at every size and are tiny on a large screen.
-- **Window version:** it shows the game in a window at 60 frames per second. The game code is the same.
+- **Window version:** it shows the game in a window, or in one that covers the whole screen, at 60 frames per second. The game
+  code is the same.
 
 ## What the proof says
 

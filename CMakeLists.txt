@@ -112,4 +112,4 @@ target_link_libraries(scoundrel-window PRIVATE advapi32 gdi32 ole32 user32 winmm
 target_link_options(scoundrel-window PRIVATE ${link_options} "/MAP:$<TARGET_FILE_DIR:scoundrel-window>/scoundrel-window.map")
 add_dependencies(scoundrel-window scoundrel)       # so that the parts are cut once, not twice at the same time
 install(TARGETS scoundrel-window RUNTIME DESTINATION .)
-install(PROGRAMS $<TARGET_FILE:dshim> run/start-window.cmd DESTINATION .)
+install(PROGRAMS $<TARGET_FILE:dshim> run/start-window.cmd run/start-full-screen.cmd DESTINATION .)
