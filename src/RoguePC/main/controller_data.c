@@ -46,4 +46,4 @@ ushort axis_map[2][5];
 ushort key_bindings[5][34];
 ushort locked_keys[34];
 float hold_times[5][34];
-gsys_joystate prev_joystick_state[1];
+gsys_joystate prev_joystick_state[4];

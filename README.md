@@ -11,6 +11,10 @@ libraries in the game only helped with names and types.
 
 The game builds and runs. A proof compares nearly every function with the original (see "What the proof says").
 
+The tag `faithful` marks the game as it was written in 1998, including its bugs. You cannot really play that version: the
+craft does not steer. The default control settings depend on a variable that nothing sets. In the original it happens to
+hold a usable value, but here it does not.
+
 The code and the data come from the original program, so keep this repository private.
 
 ## Folders

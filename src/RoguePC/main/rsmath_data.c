@@ -97,7 +97,7 @@ camera_desc xwing_cameras[16] = {
     {.mode = 3, .type = 1, .speed = 1.0f, .pos = {.y = -1.5f}},
     {.mode = 3, .type = 1, .speed = 1.0f, .pos = {.y = -1.5f}}
 };
-float rsmath_lod_dists[2] = {8.0f, 22.0f};
+float rsmath_lod_dists[4] = {8.0f, 22.0f};
 camera_desc rsmath_cameras[16] = {
     {.mode = 3, .type = 1, .speed = 1.0f},
     {

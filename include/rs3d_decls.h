@@ -4359,7 +4359,7 @@ extern float radar_near_radius;   /* 0x005f9a30 = 0.25f in .data */
 extern byte radar_blip_groups[17];   /* 0x005f9a38 */
 extern byte radar_palette[16][3];   /* 0x005f9a50 */
 extern byte radar_palette_reversed[16][3];   /* 0x005f9a80 */
-extern float rsmath_lod_dists[2];   /* 0x005f9b18 */
+extern float rsmath_lod_dists[4];   /* 0x005f9b18 */
 extern camera_desc rsmath_cameras[16];   /* 0x005f9b40 */
 extern char *score_craft_overlays[10];   /* 0x005fa190 */
 extern char *score_missile_names[4];   /* 0x005fa1b8 */
@@ -5663,7 +5663,7 @@ extern int obj_DragStartX;   /* 0x00659670 */
 extern int obj_DragStartY;   /* 0x00659674 */
 extern int obj_DragStartWidth;   /* 0x00659678 */
 extern int obj_DragStartHeight;   /* 0x0065967c */
-extern char obj_LastFindName[40];   /* 0x00659680 */
+extern char obj_LastFindName[100];   /* 0x00659680 */
 extern LecShare_ServiceTable *obj_LecShare;   /* 0x006596e4 */
 extern int obj_DragMouseX;   /* 0x006596e8 */
 extern obj_object_type obj_ObjectTypes[20];   /* 0x006596f0 */
@@ -6539,7 +6539,7 @@ extern ushort axis_map[2][5];   /* 0x00706c80 */
 extern ushort key_bindings[5][34];   /* 0x00706ca0 */
 extern ushort locked_keys[34];   /* 0x00706e00 */
 extern float hold_times[5][34];   /* 0x00706e60 */
-extern gsys_joystate prev_joystick_state[1];   /* 0x00707120 */
+extern gsys_joystate prev_joystick_state[4];   /* 0x00707120 */
 extern ushort group_ids[32];   /* 0x007071a0 */
 extern bound_sphere bound_sphere_cache[128];   /* 0x007071e0 */
 extern ushort bound_sphere_free_count;   /* 0x007079e0 */

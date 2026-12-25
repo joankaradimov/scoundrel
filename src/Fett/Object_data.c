@@ -79,7 +79,7 @@ int obj_DragStartX;
 int obj_DragStartY;
 int obj_DragStartWidth;
 int obj_DragStartHeight;
-char obj_LastFindName[40];
+char obj_LastFindName[100];
 LecShare_ServiceTable *obj_LecShare;
 int obj_DragMouseX;
 obj_object_type obj_ObjectTypes[20];

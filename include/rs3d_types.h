@@ -23143,10 +23143,10 @@ RS3D_CHECK_OFFSET(tex_anim_palette_cycle, phase, 0x8);
 struct text_bitmap_font {
     unsigned char _gap_0x0[4];
     int offsets[128];   /* 0x4 */
-    byte glyph_data[1025];   /* 0x204 */
+    byte glyph_data[1028];   /* 0x204 */
 };
 #pragma pack(pop)
-RS3D_CHECK_SIZE(text_bitmap_font, 0x605);
+RS3D_CHECK_SIZE(text_bitmap_font, 0x608);
 RS3D_CHECK_OFFSET(text_bitmap_font, offsets, 0x4);
 RS3D_CHECK_OFFSET(text_bitmap_font, glyph_data, 0x204);
 
