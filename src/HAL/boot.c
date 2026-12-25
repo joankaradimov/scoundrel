@@ -537,6 +537,26 @@ char * __cdecl boot_GetAppName(void)
     return base;
 }
 
+/* Not in the original. Tells Windows that the program draws for the screen's own pixels. Without this, where the display
+   settings enlarge everything, say to 125%, Windows enlarges the full-screen picture too, and its right and lower parts are
+   not on the screen. The program says it for every screen on its own (-3, DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE), since
+   the scale changes with the display mode: the menus' 640x480 has 100%. Windows before 10 only has the older call. */
+void __cdecl boot_HandleScaling(void)
+{
+    HMODULE user32 = LoadLibraryA("user32.dll");
+    BOOL(__stdcall *set_context)(HANDLE context);
+    BOOL(__stdcall *set_aware)(void);
+
+    set_context = (BOOL(__stdcall *)(HANDLE))GetProcAddress(user32, "SetProcessDpiAwarenessContext");
+    set_aware = (BOOL(__stdcall *)(void))GetProcAddress(user32, "SetProcessDPIAware");
+    if (set_context != NULL && set_context((HANDLE)-3)) {
+        return;
+    }
+    if (set_aware != NULL) {
+        set_aware();
+    }
+}
+
 /* HAL/GSYS entry point: logging, system info, game configuration, then memory, thread, file, resource, input, sound,
    DirectDraw and HAL initialisation, the message loop, and shutdown in reverse order. */
 int __stdcall WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, int nShowCmd)
@@ -557,6 +577,7 @@ int __stdcall WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdL
     sprintf(name_buf, "%s_ENABLE_LOG", app_name);
     if (getenv(name_buf) != NULL && shell_RegisterClass())
         boot_log_window = true;
+    boot_HandleScaling();   /* not in the original; before the window, whose size is the screen's */
     if (!boot_CreateMainWindow(app_name))
         return 0;
 

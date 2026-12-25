@@ -387,14 +387,15 @@ void __cdecl ApplySettingsToGame(void)
     else
         FrontendBootConfig.hal.flags &= ~HAL_CONFIG_VSYNC;
 
-    for (i = 0; ResModes[i].Width != 0; i++) {
-        if (settings->Video[RESOLUTION] == ResModes[i].Mode) {
-            FrontendBootConfig.display.width = (ushort)ResModes[i].Width;
-            FrontendBootConfig.display.height = (ushort)ResModes[i].Height;
+    /* the original looks in ResModes, and so takes a size that the display may not have */
+    for (i = 0; i < NumResModes; i++) {
+        if (settings->Video[RESOLUTION] == UsableResModes[i].Mode) {
+            FrontendBootConfig.display.width = (ushort)UsableResModes[i].Width;
+            FrontendBootConfig.display.height = (ushort)UsableResModes[i].Height;
             break;
         }
     }
-    if (ResModes[i].Width == 0) {
+    if (i == NumResModes) {
         FrontendBootConfig.display.width = 640;
         FrontendBootConfig.display.height = 480;
     }
@@ -523,42 +524,69 @@ void __cdecl AssignPlayerSlotId(int player)
     }
 }
 
-/* Sets the front end up: loads the player profiles, finds the resolutions of ResModes that the
-   display device offers in the screen's depth (ResModeMask, a bit for each, and NumResModes; those up
-   to 640x400 only with LOW_RESOLUTIONS_ENABLED), tries the gamma, takes the volumes of the current
-   player, or the default ones without one, and loads the high scores, writing a file of default ones
-   when that fails. */
-void __cdecl InitFettDefaults(void)
+/* Not in the original. Puts a size into UsableResModes, which is sorted by width and then height, unless it is there. One
+   of the original's sizes keeps the number it has in ResModes, which is what a player's file holds; any other gets its
+   width and height as its number. */
+void __cdecl AddResMode(int width, int height)
 {
-    boot_display_mode *mode;
-    int mode_count;
+    int mode = width << 16 | height;
     int i;
     int j;
-    bool found;
 
-    LoadPlayers();
-    ResModeMask = 0;
-    NumResModes = d3d_devices->mode_count[game_boot_config.hal.device];
-    mode_count = NumResModes;
-    for (i = 0; i < mode_count; i++) {
+    for (i = 0; ResModes[i].Width != 0; i++) {
+        if (width == ResModes[i].Width && height == ResModes[i].Height)
+            mode = ResModes[i].Mode;
+    }
+    for (i = 0; i < NumResModes; i++) {
+        if (width == UsableResModes[i].Width && height == UsableResModes[i].Height)
+            return;
+        if (width < UsableResModes[i].Width || (width == UsableResModes[i].Width && height < UsableResModes[i].Height))
+            break;
+    }
+    if (NumResModes == 64)
+        return;
+    for (j = NumResModes; j > i; j--)
+        UsableResModes[j] = UsableResModes[j - 1];
+    UsableResModes[i].Width = width;
+    UsableResModes[i].Height = height;
+    UsableResModes[i].Mode = mode;
+    NumResModes++;
+}
+
+/* Not in the original, which takes only the nine sizes of ResModes. Fills UsableResModes with the sizes the display device
+   offers in the screen's depth: the original's, and every other from 640x480 up. */
+void __cdecl FindResModes(void)
+{
+    boot_display_mode *mode;
+    int i;
+    int j;
+
+    NumResModes = 0;
+    for (i = 0; i < d3d_devices->mode_count[game_boot_config.hal.device]; i++) {
         mode = &d3d_devices->modes[game_boot_config.hal.device][i];
-        if (mode->depth == app_video->GetBitmap()->bits_per_pixel) {
-            found = false;
-            for (j = 0; ResModes[j].Width != 0; j++) {
-                if (mode->width == ResModes[j].Width && mode->height == ResModes[j].Height) {
-                    if (ResModes[j].Mode > RES_640X400 || CurrentSettings.Video[LOW_RESOLUTIONS_ENABLED] != 0)
-                        ResModeMask |= (ushort)(1 << ResModes[j].Mode);
-                    else
-                        NumResModes--;
-                    found = true;
-                    break;
-                }
-            }
-            if (!found)
-                NumResModes--;
-        } else {
-            NumResModes--;
+        if (mode->depth != app_video->GetBitmap()->bits_per_pixel)
+            continue;
+        for (j = 0; ResModes[j].Width != 0; j++) {
+            if (mode->width == ResModes[j].Width && mode->height == ResModes[j].Height)
+                break;
         }
+        if (ResModes[j].Width != 0 || (mode->width >= 640 && mode->height >= 480))
+            AddResMode(mode->width, mode->height);
+    }
+}
+
+/* Sets the front end up: finds the resolutions the display device offers, loads the player profiles, leaves out the
+   resolutions up to 640x400, which come first, without LOW_RESOLUTIONS_ENABLED (FirstResMode), tries the gamma, takes
+   the volumes of the current player, or the default ones without one, and loads the high scores, writing a file of
+   default ones when that fails. */
+void __cdecl InitFettDefaults(void)
+{
+    FindResModes();   /* before the profiles, since ApplySettingsToGame looks for the player's resolution there */
+    LoadPlayers();
+    FirstResMode = 0;
+    if (CurrentSettings.Video[LOW_RESOLUTIONS_ENABLED] == 0) {
+        while (FirstResMode < NumResModes && UsableResModes[FirstResMode].Mode <= RES_640X400)
+            FirstResMode++;
     }
 
     if (!hal_SetGamma(1.3f))
@@ -1148,31 +1176,23 @@ void __cdecl TestVolume(int group, int volume, int play_sample)
     }
 }
 
-/* Returns the number of resolutions InitFettDefaults found usable. */
+/* Returns the number of resolutions the player can choose from. */
 int __cdecl GetNumResModes(void)
 {
-    return NumResModes;
+    return NumResModes - FirstResMode;
 }
 
-/* Gives the index'th of the usable resolutions, counted from 0 in the order of ResModes: its size as
-   text and its mode number, each unless its pointer is NULL. An index past the last leaves both alone.
-   Always returns 0. */
+/* Gives the index'th of the resolutions the player can choose from, counted from 0 in the order of UsableResModes: its size
+   as text and its mode number, each unless its pointer is NULL. An index past the last leaves both alone. Always returns
+   0. */
 int __cdecl GetResModeInfo(int index, char *text, int *mode)
 {
-    int i;
-
-    index++;
-    for (i = 0; ResModes[i].Width != 0; i++) {
-        if (ResModeMask & (1 << ResModes[i].Mode)) {
-            index--;
-            if (index == 0) {
-                if (text != NULL)
-                    sprintf(text, "%d x %d", ResModes[i].Width, ResModes[i].Height);
-                if (mode != NULL)
-                    *mode = ResModes[i].Mode;
-                break;
-            }
-        }
+    index += FirstResMode;
+    if (index >= 0 && index < NumResModes) {
+        if (text != NULL)
+            sprintf(text, "%d x %d", UsableResModes[index].Width, UsableResModes[index].Height);
+        if (mode != NULL)
+            *mode = UsableResModes[index].Mode;
     }
     return 0;
 }

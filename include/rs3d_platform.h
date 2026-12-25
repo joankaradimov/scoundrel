@@ -62,6 +62,7 @@ DWORD __stdcall SetFilePointer(HANDLE hFile, LONG lDistanceToMove, PLONG lpDista
 BOOL __stdcall SetThreadPriority(HANDLE hThread, int nPriority);   /* KERNEL32.DLL::SetThreadPriority */
 void __stdcall Sleep(DWORD dwMilliseconds);   /* KERNEL32.DLL::Sleep */
 DWORD __stdcall SuspendThread(HANDLE hThread);   /* KERNEL32.DLL::SuspendThread */
+BOOL __stdcall VirtualProtect(LPVOID lpAddress, SIZE_T dwSize, DWORD flNewProtect, LPDWORD lpflOldProtect);   /* not in the original: hal_d3d_AllowLargeScreens */
 BOOL __stdcall TerminateThread(HANDLE hThread, DWORD dwExitCode);   /* KERNEL32.DLL::TerminateThread */
 DWORD __stdcall WaitForMultipleObjects(DWORD nCount, HANDLE *lpHandles, BOOL bWaitAll, DWORD dwMilliseconds);   /* KERNEL32.DLL::WaitForMultipleObjects */
 DWORD __stdcall WaitForSingleObject(HANDLE hHandle, DWORD dwMilliseconds);   /* KERNEL32.DLL::WaitForSingleObject */

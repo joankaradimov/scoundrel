@@ -2999,6 +2999,7 @@ uint __cdecl hal_d3d_GetCardType(void)
 HRESULT __fastcall hal_d3d_EnumDevices(boot_device_list *devices)
 {
     hal_d3d_device_num = 0;
+    hal_d3d_AllowLargeScreens();   /* not in the original */
     return DirectDrawEnumerateExA(hal_d3d_EnumDevicesCallback, devices, DDENUM_NONDISPLAYDEVICES);
 }
 
@@ -3072,14 +3073,63 @@ WINBOOL __stdcall hal_d3d_EnumDevicesCallback(GUID *guid, LPSTR driver_desc, LPS
     return DDENUMRET_OK;
 }
 
+/* Not in the original. Direct3D 6 refuses to draw on a surface of more than 2048 pixels in width or height. The limit is
+   only a number in d3dim.dll: "mov eax, 0x800; cmp [ebp - x], eax", once for the width and once for the height. This
+   puts 0x4000 in its place, in this program's memory, not in the file, and hal_d3d_max_screen says so. Where the two
+   places are not found, in another version of the library, nothing is changed and no larger size is offered. */
+void __cdecl hal_d3d_AllowLargeScreens(void)
+{
+    enum { OLD_LIMIT = 0x800, NEW_LIMIT = 0x4000, PAGE_EXECUTE_READWRITE = 0x40 };
+    uchar *image = (uchar *)LoadLibraryA("d3dim.dll");
+    uchar *headers;
+    uchar *section;
+    uchar *code;
+    uchar *end;
+    uchar *places[2];
+    DWORD protect;
+    int num = 0;
+    int i;
+
+    if (image == NULL || hal_d3d_max_screen != OLD_LIMIT) {
+        return;
+    }
+    headers = image + *(int *)(image + 0x3c);                      /* IMAGE_DOS_HEADER.e_lfanew */
+    section = headers + 0x18 + *(ushort *)(headers + 0x14);        /* the first section, behind the optional header */
+    code = image + *(uint *)(section + 0xc);                       /* its VirtualAddress and VirtualSize */
+    end = code + *(uint *)(section + 8) - 7;
+    for (; code < end; code++) {
+        if (code[0] == 0xb8 && *(uint *)(code + 1) == OLD_LIMIT && code[5] == 0x39 && (code[6] == 0x45 || code[6] == 0x85)) {
+            if (num < 2) {
+                places[num] = code + 1;
+            }
+            num++;
+        }
+    }
+    if (num != 2) {
+        return;
+    }
+    for (i = 0; i < 2; i++) {
+        if (!VirtualProtect(places[i], 4, PAGE_EXECUTE_READWRITE, &protect)) {
+            return;
+        }
+        *(uint *)places[i] = NEW_LIMIT;
+        VirtualProtect(places[i], 4, protect, &protect);
+    }
+    hal_d3d_max_screen = NEW_LIMIT;
+}
+
 /* The EnumDisplayModes callback: keeps an RGB mode of 15 bits or more whose two colour buffers and 16-bit z-buffer fit
-   the driver's video memory, up to 32 of them. */
+   the driver's video memory, up to 255 of them. */
 HRESULT __stdcall hal_d3d_EnumDisplayModesCallback(LPDDSURFACEDESC2 desc, LPVOID context)
 {
     byte *mode_num = context;
 
-    if (*mode_num == 32) {
+    if (*mode_num == 255) {   /* 32 in the original: today's displays have more, and the large ones come last */
         return DDENUMRET_CANCEL;
+    }
+    /* not in the original: a size that Direct3D would refuse later */
+    if (desc->dwWidth > hal_d3d_max_screen || desc->dwHeight > hal_d3d_max_screen) {
+        return DDENUMRET_OK;
     }
     if (desc->field_0x48.ddpfPixelFormat.dwFlags & DDPF_RGB) {
         uint depth = desc->field_0x48.ddpfPixelFormat.field_0xc.dwRGBBitCount;

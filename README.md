@@ -96,11 +96,13 @@ Good to know:
   semaphores.
 
 `scoundrel-window.exe` is the same game with `dshim.dll` instead of DirectDraw. It shows the game in a window and never changes
-the display mode. Three environment variables control it, and `start-window.cmd` is an example:
+the display mode. The video settings offer the usual sizes up to the size of your screen. Four environment variables control it,
+and `start-window.cmd` is an example:
 
 | Variable | What it does |
 |---|---|
-| `DSHIM_SCALE` | makes the window this many times larger |
+| `DSHIM_SCALE` | makes the window this many times larger, or as large as the screen allows |
+| `DSHIM_SIZE` | adds a size to the video settings, for example `1720x720`. It can be larger than the screen |
 | `DSHIM_SOFTWARE=1` | draws without the graphics card |
 | `DSHIM_RATE` | frames per second (60 if not set) |
 
@@ -129,6 +131,13 @@ Each change has its own commit, and a comment marks every changed place in the s
   `camera_UpdatePosition` remembers the shortest frame time it has ever seen and uses that to decide how much faster the camera
   may get. On today's computers, a level starts with a frame shorter than a thousandth of a second, and after that the camera
   could only slow down. Now the gain in speed depends on the real frame time. At a steady 30 frames per second nothing changes.
+- **Screen sizes:** the original offers nine sizes, up to 1280x1024. Now the video settings offer every size from 640x480 up
+  that the graphics card has. Direct3D 6 does not draw pictures with more than 2048 pixels in width or height. The game
+  removes this limit from Windows' `d3dim.dll` in its own memory; the file does not change. If the place is not found there,
+  larger sizes are not offered.
+- **Display scaling:** where Windows' display settings enlarge everything, for example to 125%, Windows also enlarges the
+  original's full-screen picture at many sizes. Its right and lower parts are then not on the screen. Now the game tells
+  Windows that it does not need this.
 - **Window version:** it shows the game in a window at 60 frames per second. The game code is the same.
 
 ## What the proof says

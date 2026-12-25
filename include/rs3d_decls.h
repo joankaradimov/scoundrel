@@ -1584,6 +1584,8 @@ void __cdecl CopySettingsFromGame(void);   /* 0x4da4d6 */
 void __cdecl ResetSettingsToDefaults(int unused);   /* 0x4da5bb */
 void __cdecl AssignPlayerSlotId(int player);   /* 0x4da7fc */
 void __cdecl InitFettDefaults(void);   /* 0x4da876 */
+void __cdecl FindResModes(void);   /* not in the original */
+void __cdecl AddResMode(int width, int height);   /* not in the original */
 void __cdecl AddScriptConstants(void);   /* 0x4daa83 */
 void __cdecl GetPlayerData(int item, int player, int field, void *dst);   /* 0x4daaa2 */
 int __cdecl CountMedals(saved_game save, uchar medal_type);   /* 0x4dac3a */
@@ -3616,6 +3618,7 @@ uint __cdecl hal_d3d_GetCardType(void);   /* 0x57b880 */
 HRESULT __fastcall hal_d3d_EnumDevices(boot_device_list *devices);   /* 0x57b8c0 */
 WINBOOL __stdcall hal_d3d_EnumDevicesCallback(GUID *guid, LPSTR driver_desc, LPSTR driver_name, LPVOID context, HMONITOR monitor);   /* 0x57b8e0 */
 HRESULT __stdcall hal_d3d_EnumDisplayModesCallback(LPDDSURFACEDESC2 desc, LPVOID context);   /* 0x57bb50 */
+void __cdecl hal_d3d_AllowLargeScreens(void);   /* not in the original */
 bool __fastcall hal_d3d_SetResolution(short width, short height, ushort depth, short border_top, short border_bottom, uint flags);   /* 0x57bbf0 */
 HRESULT __stdcall hal_d3d_EnumZBufferFormatsCallback(LPDDPIXELFORMAT ddpf, LPVOID context);   /* 0x57c120 */
 void __cdecl hal_d3d_ReleaseObjects(void);   /* 0x57c170 */
@@ -3781,6 +3784,7 @@ void __fastcall boot_FatalError(char *message);   /* 0x587640 */
 void __cdecl FUN_00587660(void);   /* 0x587660 */
 LRESULT __stdcall boot_MainWindowProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam);   /* 0x587670 */
 bool __fastcall boot_CreateMainWindow(char *title);   /* 0x587880 */
+void __cdecl boot_HandleScaling(void);   /* not in the original */
 void __cdecl boot_ShowMainWindow(void);   /* 0x587950 */
 void __fastcall log_OpenFile(char *path);   /* 0x587970 */
 void __fastcall log_WriteFile(char *text);   /* 0x5879d0 */
@@ -6281,7 +6285,8 @@ extern DDCAPS *hal_d3d_enumcaps;   /* 0x006d1518 */
 extern float *hal_d3d_projmatrix;   /* 0x006d151c */
 extern D3DTLVERTEX hal_d3d_primverts[4];   /* 0x006d1520 */
 extern boot_display_mode *hal_d3d_modelist;   /* 0x006d15a0 */
-extern boot_display_mode hal_d3d_modes[4][32];   /* 0x006d15a8 */
+extern boot_display_mode hal_d3d_modes[4][255];   /* 0x006d15a8, 32 for each in the original */
+extern uint hal_d3d_max_screen;   /* not in the original */
 extern short hal_d3d_sorttri_cur;   /* 0x006d18a8 */
 extern short hal_d3d_sorttri_prev;   /* 0x006d18aa */
 extern short hal_d3d_sorttri_num;   /* 0x006d18ac */
@@ -6421,7 +6426,8 @@ extern int video_tile_rows;   /* 0x0070355c */
 extern int video_bytes_per_pixel;   /* 0x00703560 */
 extern uchar FettQuitRequested;   /* 0x00703564 */
 extern boot_config FrontendBootConfig;   /* 0x00703580 */
-extern ushort ResModeMask;   /* 0x007035cc */
+extern ResModeInfo UsableResModes[64];   /* not in the original, which has the bits of ResModeMask at 0x007035cc */
+extern int FirstResMode;   /* not in the original */
 extern PlayerSettings CurrentSettings;   /* 0x007035e0 */
 extern int NumPlayers;   /* 0x00703968 */
 extern char CurrentPlayer;   /* 0x0070396c */

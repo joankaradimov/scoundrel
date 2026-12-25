@@ -19,7 +19,8 @@ static HRESULT (WINAPI *real_create)(GUID *, LPDIRECTDRAW *, IUnknown *);
 static HRESULT (WINAPI *real_enum)(LPDDENUMCALLBACKEXA, LPVOID, DWORD);
 static HMODULE real;
 static HWND window;
-static int hardware = -1, width = 640, height = 480, depth = 16, scale;   /* scale: DSHIM_SCALE, the window's size against the picture's */
+static int hardware = -1, width = 640, height = 480, depth = 16;
+static int out_w, out_h;        /* how large the picture is in the window */
 static LPDIRECTDRAWSURFACE4 front, back;
 static unsigned flips, unlocks;
 
@@ -65,8 +66,11 @@ static void present(void)
     HDC from, to;
     if (!front || !window || front->lpVtbl->GetDC(front, &from)) return;
     to = GetDC(window);
-    if (scale > 1) { SetStretchBltMode(to, COLORONCOLOR); StretchBlt(to, 0, 0, width * scale, height * scale, from, 0, 0, width, height, SRCCOPY); }
-    else BitBlt(to, 0, 0, width, height, from, 0, 0, SRCCOPY);
+    if (out_w == width && out_h == height) BitBlt(to, 0, 0, width, height, from, 0, 0, SRCCOPY);
+    else {      /* whole multiples stay sharp; anything else would get pixels of uneven size */
+        SetStretchBltMode(to, out_w % width || out_h % height ? HALFTONE : COLORONCOLOR);
+        StretchBlt(to, 0, 0, out_w, out_h, from, 0, 0, width, height, SRCCOPY);
+    }
     ReleaseDC(window, to);
     front->lpVtbl->ReleaseDC(front, from);
     if (GetForegroundWindow() == window) {      /* a click outside would take the keys away from the game */
@@ -143,7 +147,7 @@ static void fake_caps(LPDDCAPS hw)
 {
     if (!hw || hardware) return;
     hw->dwCaps |= DDCAPS_3D;
-    if (hw->dwVidMemTotal < 0x4000000) hw->dwVidMemTotal = hw->dwVidMemFree = 0x4000000;
+    if (hw->dwVidMemTotal < 0x20000000) hw->dwVidMemTotal = hw->dwVidMemFree = 0x20000000;     /* the game leaves out sizes that need more */
 }
 static HRESULT WINAPI my_caps(LPDIRECTDRAW4 d, LPDDCAPS hw, LPDDCAPS em) { HRESULT hr = d_caps(d, hw, em); if (!hr) fake_caps(hw); return hr; }
 static HRESULT WINAPI my_caps1(LPDIRECTDRAW d, LPDDCAPS hw, LPDDCAPS em) { HRESULT hr = d1_caps(d, hw, em); if (!hr) fake_caps(hw); return hr; }
@@ -194,27 +198,50 @@ static HRESULT WINAPI my_surface(LPDIRECTDRAW4 d, LPDDSURFACEDESC2 want, LPDIREC
     return hr;
 }
 
+/* The sizes the game is told of: the usual ones that fit the screen, the screen's own, and DSHIM_SIZE (such as 1720x720), which
+   may be larger than the screen. */
 static HRESULT WINAPI my_modes(LPDIRECTDRAW4 d, DWORD flags, LPDDSURFACEDESC2 like, LPVOID context, LPDDENUMMODESCALLBACK2 say_mode)
 {
-    static const int sizes[][2] = {{640, 480}, {800, 600}, {1024, 768}};
-    int i;
-    for (i = 0; i < 3; i++) {
+    static const int usual[][2] = {
+        {640, 480}, {800, 600}, {1024, 768}, {1152, 864}, {1280, 720}, {1280, 800}, {1280, 960}, {1280, 1024}, {1366, 768},
+        {1440, 900}, {1600, 900}, {1600, 1200}, {1680, 1050}, {1720, 720}, {1920, 1080}, {1920, 1200}, {1920, 1440}, {2048, 1152},
+        {2048, 1536}, {2560, 1080}, {2560, 1440}, {2560, 1600}, {3440, 1440}, {3840, 1080}, {3840, 1600}, {3840, 2160},
+        {5120, 1440}, {5120, 2160}};
+    const int n = sizeof usual / sizeof *usual, screen_w = GetSystemMetrics(SM_CXSCREEN), screen_h = GetSystemMetrics(SM_CYSCREEN);
+    const char *own = getenv("DSHIM_SIZE");
+    int i, w, h;
+    for (i = 0; i < n + 2; i++) {
         DDSURFACEDESC2 m = {sizeof m};
+        if (i < n) {
+            w = usual[i][0]; h = usual[i][1];
+            if (i && (w > screen_w || h > screen_h || (w == screen_w && h == screen_h))) continue;
+        } else if (i == n) { w = screen_w; h = screen_h; }
+        else if (!own || sscanf(own, "%dx%d", &w, &h) != 2 || w < 320 || h < 200 || w > 8192 || h > 8192) break;
         m.dwFlags = DDSD_WIDTH | DDSD_HEIGHT | DDSD_PIXELFORMAT | DDSD_PITCH | DDSD_REFRESHRATE;
-        m.dwWidth = sizes[i][0]; m.dwHeight = sizes[i][1]; m.lPitch = m.dwWidth * 2; m.dwRefreshRate = 60;
+        m.dwWidth = w; m.dwHeight = h; m.lPitch = w * 2; m.dwRefreshRate = 60;
         format(&m.ddpfPixelFormat, 16);
         if (say_mode(&m, context) != DDENUMRET_OK) break;
     }
     return DD_OK;
 }
 
+/* The window gets the picture's size times DSHIM_SCALE, or as much of that as the screen has room for. */
 static HRESULT WINAPI my_setmode(LPDIRECTDRAW4 d, DWORD w, DWORD h, DWORD bits, DWORD rate, DWORD flags)
 {
+    const int screen_w = GetSystemMetrics(SM_CXSCREEN), screen_h = GetSystemMetrics(SM_CYSCREEN);
+    int x = 0, y = 0, scale;
     width = w; height = h; depth = bits;
-    if (!scale) { scale = getenv("DSHIM_SCALE") ? atoi(getenv("DSHIM_SCALE")) : 1; if (scale < 1 || scale > 8) scale = 1; }
-    if (window) SetWindowPos(window, NULL, scale > 1 ? max(0, (GetSystemMetrics(SM_CXSCREEN) - (int)w * scale) / 2) : 0,
-                             scale > 1 ? max(0, (GetSystemMetrics(SM_CYSCREEN) - (int)h * scale) / 2) : 0, w * scale, h * scale, SWP_NOZORDER | SWP_ASYNCWINDOWPOS);
-    say("mode %lux%lux%lu", w, h, bits);
+    scale = getenv("DSHIM_SCALE") ? atoi(getenv("DSHIM_SCALE")) : 1;
+    if (scale < 1 || scale > 8) scale = 1;
+    while (scale > 1 && (width * scale > screen_w || height * scale > screen_h)) scale--;
+    out_w = width * scale; out_h = height * scale;
+    if (out_w > screen_w || out_h > screen_h) {
+        out_w = screen_w; out_h = MulDiv(height, screen_w, width);
+        if (out_h > screen_h) { out_h = screen_h; out_w = MulDiv(width, screen_h, height); }
+    }
+    if (getenv("DSHIM_SCALE") && atoi(getenv("DSHIM_SCALE")) > 1) { x = (screen_w - out_w) / 2; y = (screen_h - out_h) / 2; }
+    if (window) SetWindowPos(window, NULL, x, y, out_w, out_h, SWP_NOZORDER | SWP_ASYNCWINDOWPOS);
+    say("mode %lux%lux%lu, shown at %d,%d %dx%d", w, h, bits, x, y, out_w, out_h);
     return DD_OK;
 }
 static HRESULT WINAPI my_restore(LPDIRECTDRAW4 d) { say("mode restored"); return DD_OK; }
