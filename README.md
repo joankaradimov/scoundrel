@@ -31,6 +31,7 @@ The code and the data come from the original program, so keep this repository pr
 | `src/intrinsics.c` | six small functions that a modern compiler calls; the original compiler put their code directly where it was needed |
 | `include` | the headers for everything: types, functions and variables with their addresses in the original program, and the Windows functions the game uses |
 | `lib` | what the build needs to copy the libraries out of your own copy of the game (see "What `lib/` is") |
+| `window` | a replacement for DirectDraw that shows the game in a window |
 | `proof.tsv` | one line per function: address and size in the original, name, file, and the result of the proof |
 
 For 139 modules, the original program contains the name of the source file, and the file has the same place here. The other
@@ -54,11 +55,11 @@ cmake --preset vs2026 -DSCOUNDREL_ORIGINAL="C:/Games/Rogue Squadron 3D/ROGUE/Rog
 cmake --build --preset vs2026
 ```
 
-You get `scoundrel.exe` in `build/Release`. The build only reads the original file and does not change it. If you leave out
-`SCOUNDREL_ORIGINAL`, the source files are compiled but no program is made.
+You get `scoundrel.exe`, and `scoundrel-window.exe` with its `dshim.dll`, in `build/Release`. The build only reads the original
+file and does not change it. If you leave out `SCOUNDREL_ORIGINAL`, the source files are compiled but no program is made.
 
 There are two more presets. `vs2022` is for Visual Studio 2022. `ninja` is the fastest (about ten seconds), but you have to run
-it from the "x86 Native Tools" command prompt, and it puts the program directly in `build`.
+it from the "x86 Native Tools" command prompt, and it puts the programs directly in `build`.
 
 You can add these options to the first command:
 
@@ -75,7 +76,7 @@ also compile with clang (`--target=i686-pc-windows-msvc -fms-extensions -std=c17
 
 The game looks for its files in the folder it is started from. That folder needs `BUNDLE.000` to `BUNDLE.003`, `DATA`,
 `IFORCE2.DLL` and a folder called `PlayerProfiles`, like the `ROGUE` folder of the original game. This command copies the
-program there, together with `start.cmd`. It does not replace any file of the original game:
+programs there, together with `start.cmd` and `start-window.cmd`. It does not replace any file of the original game:
 
 ```
 cmake --install build --prefix <that folder>
@@ -93,6 +94,15 @@ Good to know:
   the name of the program file.
 - **One game at a time:** two running copies disturb each other and quit, because they use the same names for their
   semaphores.
+
+`scoundrel-window.exe` is the same game with `dshim.dll` instead of DirectDraw. It shows the game in a window and never changes
+the display mode. Three environment variables control it, and `start-window.cmd` is an example:
+
+| Variable | What it does |
+|---|---|
+| `DSHIM_SCALE` | makes the window this many times larger |
+| `DSHIM_SOFTWARE=1` | draws without the graphics card |
+| `DSHIM_RATE` | frames per second (60 if not set) |
 
 ## What is different from the original
 
@@ -119,6 +129,7 @@ Each change has its own commit, and a comment marks every changed place in the s
   `camera_UpdatePosition` remembers the shortest frame time it has ever seen and uses that to decide how much faster the camera
   may get. On today's computers, a level starts with a frame shorter than a thousandth of a second, and after that the camera
   could only slow down. Now the gain in speed depends on the real frame time. At a steady 30 frames per second nothing changes.
+- **Window version:** it shows the game in a window at 60 frames per second. The game code is the same.
 
 ## What the proof says
 
@@ -197,5 +208,5 @@ here defines.
 - `cut.c`, a small program that copies the parts out; it stops if your program file is not the version the lists were made for
 - `imports.c` and the `.def` files, which replace two import libraries that the Windows SDK no longer has
 
-**Do not pass on the finished program or the files the build copies out of the original.** Both contain parts of the original
+**Do not pass on the finished programs or the files the build copies out of the original.** Both contain parts of the original
 game.

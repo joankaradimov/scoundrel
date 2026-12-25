@@ -1,0 +1,4 @@
+LIBRARY dshim.dll
+EXPORTS
+  DirectDrawCreate
+  DirectDrawEnumerateExA

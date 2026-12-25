@@ -100,3 +100,16 @@ target_link_options(scoundrel PRIVATE ${link_options} "/MAP:$<TARGET_FILE_DIR:sc
 # cmake --install build --prefix <the game's ROGUE folder>
 install(TARGETS scoundrel RUNTIME DESTINATION .)
 install(PROGRAMS run/start.cmd DESTINATION .)
+
+# ---- the same program in a window: window/dshim.c takes DirectDraw's place
+add_library(dshim SHARED window/dshim.c window/dshim.def)
+target_compile_definitions(dshim PRIVATE _CRT_SECURE_NO_WARNINGS)
+target_compile_options(dshim PRIVATE /O2)
+target_link_libraries(dshim PRIVATE gdi32 user32 winmm)
+add_executable(scoundrel-window WIN32 ${objects})
+set_target_properties(scoundrel-window PROPERTIES LINKER_LANGUAGE C)
+target_link_libraries(scoundrel-window PRIVATE advapi32 gdi32 ole32 user32 winmm dshim ${libraries})
+target_link_options(scoundrel-window PRIVATE ${link_options} "/MAP:$<TARGET_FILE_DIR:scoundrel-window>/scoundrel-window.map")
+add_dependencies(scoundrel-window scoundrel)       # so that the parts are cut once, not twice at the same time
+install(TARGETS scoundrel-window RUNTIME DESTINATION .)
+install(PROGRAMS $<TARGET_FILE:dshim> run/start-window.cmd DESTINATION .)
