@@ -1,0 +1,162 @@
+# Star Wars: Rogue Squadron 3D, rewritten in C
+
+This is the complete source code of the game, rewritten from the original program `Rogue Squadron.EXE`. It has 332 modules
+with 3888 functions: 177,400 lines in 332 source files and 16,800 lines in 215 data files. It covers all of the game's own
+code: the game itself, its menus, the libraries its developers brought along (INSANE, HAL and GSYS), and the decoder for
+the speech.
+
+The original source code was not available. Everything comes from the program file: its machine code, its texts and its
+data. Other versions of the game, the public headers of Windows, DirectX and Glide, and the public source code of the
+libraries in the game only helped with names and types.
+
+The game builds and links. A proof compares nearly every function with the original (see "What the proof says").
+
+The code and the data come from the original program, so keep this repository private.
+
+## Folders
+
+| Folder | What is in it |
+|---|---|
+| `src/RoguePC` | the game: main loop, craft, level scripts, objects, world, menus |
+| `src/Fett` | the forms used in the menus (the game's own user interface library) |
+| `src/crazyBastard` | the game's side of the video player |
+| `src/INSANE` | the library for animation, bitmaps, files and windows |
+| `src/HAL` | the layer between the game and Windows: Direct3D and Glide, sound, input, files, memory |
+| `src/stream` | the decoder for the speech |
+| `src/intrinsics.c` | six small functions that a modern compiler calls; the original compiler put their code directly where it was needed |
+| `include` | the headers for everything: types, functions and variables with their addresses in the original program, and the Windows functions the game uses |
+| `lib` | what the build needs to copy the libraries out of your own copy of the game (see "What `lib/` is") |
+| `proof.tsv` | one line per function: address and size in the original, name, file, and the result of the proof |
+
+For 139 modules, the original program contains the name of the source file, and the file has the same place here. The other
+modules are next to the ones they sit beside in the original program, or directly in the folder of their part.
+
+Files with `_data` in their name hold the global variables of a module, with the values from the original program.
+`src/shared_data.c` holds the variables that do not belong to a single module.
+
+## Building it
+
+You need:
+
+- Visual Studio 2026 or 2022 with the C++ tools
+- CMake: 4.2 or newer for Visual Studio 2026, 3.21 or newer for Visual Studio 2022
+- your own copy of the original `Rogue Squadron.EXE`, version 1.2, from the CD or from GOG
+
+Run these two commands in this folder, with the path to your copy:
+
+```
+cmake --preset vs2026 -DSCOUNDREL_ORIGINAL="C:/Games/Rogue Squadron 3D/ROGUE/Rogue Squadron.EXE"
+cmake --build --preset vs2026
+```
+
+You get `scoundrel.exe` in `build/Release`. The build only reads the original file and does not change it. If you leave out
+`SCOUNDREL_ORIGINAL`, the source files are compiled but no program is made.
+
+There are two more presets. `vs2022` is for Visual Studio 2022. `ninja` is the fastest (about ten seconds), but you have to run
+it from the "x86 Native Tools" command prompt, and it puts the program directly in `build`.
+
+You can add these options to the first command:
+
+| Option | What it does |
+|---|---|
+| `-DSCOUNDREL_WARNINGS=ON` | the compiler shows all warnings |
+| `-DSCOUNDREL_CODE_OPTIONS="/O2;..."` | uses other compiler options than the proof did; the result has not been compared with the original |
+
+With the Visual Studio presets, `cmake --build build --config Debug` builds the same code with debug information. The sources
+also compile with clang (`--target=i686-pc-windows-msvc -fms-extensions -std=c17`).
+
+## Running it
+
+The game looks for its files in the folder it is started from. That folder needs `BUNDLE.000` to `BUNDLE.003`, `DATA`,
+`IFORCE2.DLL` and a folder called `PlayerProfiles`, like the `ROGUE` folder of the original game. This command copies the
+program there, together with `start.cmd`. It does not replace any file of the original game:
+
+```
+cmake --install build --prefix <that folder>
+```
+
+Good to know:
+
+- **CD:** the game needs its CD in the drive, like the original.
+- **Patches for the original:** the folder must not contain a `winmm.dll` that patches the original game, for example for wide
+  screens. Such patches write to fixed addresses of the original program.
+- **Settings:** the game reads the same registry settings as the original
+  (`HKLM\SOFTWARE\WOW6432Node\LucasArts Entertainment Company LLC\Rogue Squadron\v1.0`).
+- **Log file:** if the environment variable `SCOUNDREL_ENABLE_LOGFILE` is 1, the game writes `SCOUNDREL.LOG`. Both names follow
+  the name of the program file.
+- **One game at a time:** two running copies disturb each other and quit, because they use the same names for their
+  semaphores.
+
+## What the proof says
+
+**How it works:** each function was compiled with the options in `CMakeLists.txt` and the compiler of Visual Studio 2026 (19.52).
+A program then followed the compiled code and the original code step by step, for all possible values at once. A function counts
+as **the same** if, on every path through it, both versions make the same calls with the same arguments in the same order, write
+the same values to memory, and return the same result.
+
+The compiler of Visual Studio 2022 (19.44) produces the same code for every function except `score_HudHandler`. Its version of
+that function was not compared with the original.
+
+**The result:** 3883 of the 3888 functions are the same (1,485,331 of 1,489,142 bytes of code).
+
+The other 5 are not proven. Each has one small difference that the proof cannot handle, but that does not change what the function
+does. For each one, a copy of the source without that difference is proven to be the same:
+
+- `video_DrawTileLayer` (0x4dc896, `src/RoguePC/video_tilelayer.c`): the original calls `vid_video_Lock` and `vid_video_Unlock`
+  without an argument. Both are declared with one, but never use it. The rewrite passes NULL.
+- `vid_sprite_handler` (0x4e6f13, `src/RoguePC/vid_sprite.c`): the original passes one extra argument, a 0, to `vid_video_Lock`,
+  which never uses it. The rewrite leaves it out.
+- `hal_d3d_CreateTexture` (0x5724b0, `src/HAL/d3d_texture.c`): at 0x572687, the original looks up a surface's function table
+  first and then calls `hal_d3d_GetDDPalette`. The rewrite's compiled code does it the other way round.
+- `hal_d3d_InitTextures` (0x573190, `src/HAL/d3d_texture.c`): some loops look for the best match when they convert 4-bit indexed
+  colors to 4-bit intensity with alpha. The original writes the best match to memory once, after each loop. The rewrite writes
+  it every time it finds a better one.
+- `__gsys_FindResource` (0x587060, `src/HAL/gsys_res.c`): at 0x5871ec, the original uses the fixed distance between two local
+  arrays, `part` and `path`, to calculate an address. The proof mistakes the result for an address inside one of them. In the
+  copy that is proven, both arrays are in one struct.
+
+**A second test** works in a different way and has nothing in common with the proof except the code it looks at. It runs both
+versions of each function with the same made-up arguments, memory and call results, and compares what they do. It made 1.08
+million runs, which reached 99.0% of the original's instructions and 97.2% of its branch directions. 3835 functions never
+differed. The other 53 differed in a few runs, and only for these reasons:
+
+- the function reads a variable that nothing has set
+- one version keeps a number in a register, and the other has rounded it
+- the address of a local variable is used as a number
+- the made-up pointers overlap, or a call changes something the function has already read
+
+**What the proof does not check:**
+
+- comparisons with NaN
+- rounding, when one version keeps a number in memory and the other in a register
+- the order of two writes that cannot affect each other
+- `errno` in the math functions
+- the declared size of local arrays
+
+The proof also assumes that every function restores the registers its caller needs, which compiled code always does.
+
+One more difference: here, each global variable is defined on its own. Code that runs past the end of one variable no longer finds
+the variable that came next in the original.
+
+## Names
+
+180 functions have a name that appears in a text of the original program, for example in an error message or a script command.
+15 have a name from another version of the game. 26 have no real name, because their code gives no hint (`FUN_00573d40`). All
+other function names are guesses based on what the code does, and so are most names of types, members and variables. A member
+called `field_0x5c` is one whose purpose is unknown.
+
+## What `lib/` is
+
+The game also contains libraries that are not its own: the C runtime, zlib, the JPEG library of the Independent JPEG Group, the
+MusyX sound system and a speech library. These are not rewritten. The build copies their machine code out of your own copy of
+the original program and links it in. It does the same with the icon and version information, and with the data that no module
+here defines.
+
+`lib/` contains what the build needs for that:
+
+- one list for each part, with addresses, names and checksums, but no bytes from the original
+- `cut.c`, a small program that copies the parts out; it stops if your program file is not the version the lists were made for
+- `imports.c` and the `.def` files, which replace two import libraries that the Windows SDK no longer has
+
+**Do not pass on the finished program or the files the build copies out of the original.** Both contain parts of the original
+game.

@@ -1,0 +1,6 @@
+LIBRARY "IFORCE2.dll"
+EXPORTS
+    _IFCreateEffects@12=IFCreateEffects@12
+    _IFReleaseEffects@8=IFReleaseEffects@8
+    _IFReleaseProject@4=IFReleaseProject@4
+    _IFLoadProjectFile@8=IFLoadProjectFile@8

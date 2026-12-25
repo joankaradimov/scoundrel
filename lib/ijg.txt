@@ -1,0 +1,505 @@
+# ijg: the Independent JPEG Group's library
+# What cut.c takes out of the program file, by the addresses there; no byte of the program is in this list.
+#   section NAME FLAGS ADDRESS SIZE CRC32   (CRC32 of the bytes as they are cut, - for zero-filled ones)
+#   def NAME ADDRESS KIND                   a symbol in the section above (KIND: f a function, d data)
+#   use NAME KIND                           a symbol another object defines
+#   ref ADDRESS TYPE NAME ADDEND            a field the linker fills in (TYPE: a address, r distance)
+section .text 60500020 0053d0f0 4992 65870c5d
+def $S0053d0f0 0053d0f0 d
+def _jpeg_CreateDecompress 0053d0f0 f
+def _jpeg_destroy_decompress 0053d26a f
+def _jpeg_abort_decompress 0053d27b f
+def _jpeg_read_header 0053d28c f
+def _jpeg_consume_input 0053d33e f
+def $L0053d42b 0053d42b d
+def $L0053d443 0053d443 d
+def _default_decompress_parms 0053d44e f
+def _jpeg_input_complete 0053d747 f
+def _jpeg_has_multiple_scans 0053d798 f
+def _jpeg_finish_decompress 0053d7e9 f
+def _jpeg_set_file_services 0053d900 f
+def _jpeg_stdio_src 0053d90d f
+def _init_source 0053d9b3 f
+def _fill_input_buffer 0053d9ce f
+def _skip_input_data 0053da85 f
+def _term_source 0053dadd f
+def _jpeg_std_error 0053daf0 f
+def _error_exit 0053db7c f
+def _output_message 0053dba6 f
+def _emit_message 0053dbe2 f
+def _format_message 0053dc40 f
+def _reset_error_mgr 0053dd81 f
+def _jpeg_set_memory_services 0053dda0 f
+def _jpeg_get_small 0053ddad f
+def _jpeg_free_small 0053ddd1 f
+def _jpeg_get_large 0053ddfa f
+def _jpeg_free_large 0053de1e f
+def _jpeg_mem_available 0053de47 f
+def _jpeg_open_backing_store 0053de4f f
+def _jpeg_mem_init 0053de6e f
+def _jpeg_mem_term 0053de75 f
+def _jpeg_start_decompress 0053de80 f
+def _output_pass_setup 0053dfde f
+def _jpeg_read_scanlines 0053e10f f
+def _jpeg_read_raw_data 0053e1f4 f
+def _jpeg_start_output 0053e30d f
+def _jpeg_finish_output 0053e3a0 f
+ref 0053d18e r _memset 0
+ref 0053d1b5 r _jinit_memory_mgr 0
+ref 0053d249 r _jinit_marker_reader 0
+ref 0053d255 r _jinit_input_controller 0
+ref 0053d272 r _jpeg_destroy 0
+ref 0053d283 r _jpeg_abort 0
+ref 0053d329 r _jpeg_abort 0
+ref 0053d371 a $L0053d443 0
+ref 0053d378 a $L0053d42b 0
+ref 0053d42b a _jpeg_consume_input 3e
+ref 0053d42f a _jpeg_consume_input 6b
+ref 0053d433 a _jpeg_consume_input 9e
+ref 0053d437 a _jpeg_consume_input a7
+ref 0053d43b a _jpeg_consume_input a7
+ref 0053d43f a _jpeg_consume_input be
+ref 0053d8e3 r _jpeg_abort 0
+ref 0053d907 a _jpeg_file_services 0
+ref 0053d967 a _init_source 0
+ref 0053d971 a _fill_input_buffer 0
+ref 0053d97b a _skip_input_data 0
+ref 0053d985 a _jpeg_resync_to_restart 0
+ref 0053d98f a _term_source 0
+ref 0053d9f1 a _jpeg_file_services 0
+ref 0053daf8 a _error_exit 0
+ref 0053db02 a _emit_message 0
+ref 0053db0c a _output_message 0
+ref 0053db16 a _format_message 0
+ref 0053db20 a _reset_error_mgr 0
+ref 0053db48 a _jpeg_std_message_table 0
+ref 0053db93 r _jpeg_destroy 0
+ref 0053db9d r _exit 0
+ref 0053dbcd a $L00638f40 0
+ref 0053dbd2 a __iob 40
+ref 0053dbd7 r _fprintf 0
+ref 0053dd2c r _sprintf 0
+ref 0053dd76 r _sprintf 0
+ref 0053dda7 a _jpeg_memory_services 0
+ref 0053ddb4 a $L00638f44 0
+ref 0053ddbe a _jpeg_memory_services 0
+ref 0053dddd a $L00638f70 0
+ref 0053dde7 a _jpeg_memory_services 0
+ref 0053de01 a $L00638f9c 0
+ref 0053de0b a _jpeg_memory_services 0
+ref 0053de2a a $L00638fc8 0
+ref 0053de34 a _jpeg_memory_services 0
+ref 0053de95 r _jinit_master_decompress 0
+section .text 60700020 0053f040 70016 2ebbb6a3
+def $S0053f040 0053f040 d
+def _jinit_input_controller 0053f040 f
+def _start_input_pass 0053f0af f
+def _per_scan_setup 0053f107 f
+def _latch_quant_tables 0053f3a9 f
+def _finish_input_pass 0053f482 f
+def _consume_markers 0053f496 f
+def _initial_setup 0053f5af f
+def _reset_input_controller 0053f8ce f
+def _jpeg_resync_to_restart 0053f940 f
+def _next_marker 0053fab7 f
+def _jinit_marker_reader 0053fccb f
+def _get_interesting_appn 0053fd81 f
+def _examine_app0 0053ffa1 f
+def _examine_app14 00540368 f
+def _skip_variable 005404ba f
+def _read_markers 005405f8 f
+def $L005408f0 005408f0 d
+def $L00540944 00540944 d
+def _get_soi 00540a42 f
+def _get_sof 00540b64 f
+def _get_sos 0054114d f
+def _get_dht 0054166c f
+def _get_dqt 00541cfc f
+def _get_dri 0054215b f
+def _first_marker 00542339 f
+def _read_restart_marker 00542463 f
+def _reset_marker_reader 00542530 f
+def _jpeg_save_markers 00542596 f
+def _save_marker 0054269c f
+def _jpeg_set_marker_processor 00542a5f f
+def _jinit_memory_mgr 00542ad0 f
+def _alloc_small 00542ccd f
+def _out_of_memory 00542e93 f
+def _alloc_large 00542ebd f
+def _alloc_sarray 00542faf f
+def _alloc_barray 005430b0 f
+def _request_virt_sarray 005431c5 f
+def _request_virt_barray 0054326a f
+def _realize_virt_arrays 0054330f f
+def _access_virt_sarray 005435ea f
+def _do_sarray_io 005437d9 f
+def _access_virt_barray 0054391f f
+def _do_barray_io 00543b11 f
+def _free_pool 00543c5a f
+def _self_destruct 00543e10 f
+def _jpeg_abort 00543e70 f
+def _jpeg_destroy 00543edd f
+def _jpeg_alloc_quant_table 00543f0f f
+def _jpeg_alloc_huff_table 00543f40 f
+def _jpeg_calc_output_dimensions 00543f80 f
+def $L005442b3 005442b3 d
+def _use_merged_upsample 005442c7 f
+def _jpeg_new_colormap 005443c8 f
+def _jinit_master_decompress 00544476 f
+def _master_selection 005444c9 f
+def _prepare_range_limit_table 00544840 f
+def _prepare_for_output_pass 00544926 f
+def _finish_output_pass 00544b28 f
+def _jdiv_round_up 00544b70 f
+def _jround_up 00544b83 f
+def _jcopy_sample_rows 00544ba1 f
+def _jcopy_block_row 00544c18 f
+def _jzero_far 00544c34 f
+def _jinit_d_main_controller 00544c50 f
+def _alloc_funny_pointers 00544d83 f
+def _start_pass_main 00544e9b f
+def _make_funny_pointers 00544f50 f
+def _process_data_simple_main 005450d2 f
+def _process_data_context_main 00545177 f
+def _set_wraparound_pointers 0054534e f
+def _set_bottom_pointers 00545486 f
+def _process_data_crank_post 00545576 f
+def _jinit_d_coef_controller 005455a0 f
+def _start_input_pass_00545721 00545721 f
+def _start_iMCU_row 0054573f f
+def _start_output_pass 005457bc f
+def _decompress_onepass 00545815 f
+def _dummy_consume_data 00545ac3 f
+def _consume_data 00545aca f
+def _decompress_data 00545cfe f
+def _smoothing_ok 00545f1a f
+def _decompress_smooth_data 00546098 f
+def _jpeg_make_d_derived_tbl 00546af0 f
+def _jpeg_fill_bit_buffer 00546fae f
+def _jpeg_huff_decode 00547162 f
+def _jinit_huff_decoder 005472ac f
+def _start_pass_huff_decoder 00547324 f
+def _decode_mcu 00547513 f
+def _process_restart 00547b21 f
+def _jinit_phuff_decoder 00547be0 f
+def _start_pass_phuff_decoder 00547cbb f
+def _decode_mcu_DC_first 0054804a f
+def _process_restart_00548317 00548317 f
+def _decode_mcu_AC_first 005483df f
+def _decode_mcu_DC_refine 00548737 f
+def _decode_mcu_AC_refine 0054887e f
+def _jinit_inverse_dct 00548ed0 f
+def _start_pass 00548f79 f
+def $L0054925c 0054925c d
+def _jinit_d_post_controller 00549280 f
+def _start_pass_dpost 0054935e f
+def _post_process_1pass 0054947b f
+def _post_process_prepass 0054951c f
+def _post_process_2pass 00549619 f
+def _jinit_upsampler 00549730 f
+def _start_pass_upsample 005499f8 f
+def _sep_upsample 00549a27 f
+def _fullsize_upsample 00549b82 f
+def _noop_upsample 00549b8f f
+def _int_upsample 00549b9d f
+def _h2v1_upsample 00549cb3 f
+def _h2v2_upsample 00549d48 f
+def _h2v1_fancy_upsample 00549e15 f
+def _h2v2_fancy_upsample 00549f60 f
+def _jinit_color_deconverter 0054a170 f
+def $L0054a438 0054a438 d
+def _build_ycc_rgb_table 0054a44c f
+def _ycc_rgb_convert 0054a56d f
+def _null_convert 0054a6c2 f
+def _grayscale_convert 0054a776 f
+def _gray_rgb_convert 0054a79e f
+def _ycck_cmyk_convert 0054a837 f
+def _start_pass_dcolor 0054a9be f
+def _jinit_merged_upsampler 0054a9d0 f
+def _build_ycc_rgb_table_0054aa8b 0054aa8b f
+def _start_pass_merged_upsample 0054abac f
+def _merged_2v_upsample 0054abd6 f
+def _merged_1v_upsample 0054acec f
+def _h2v1_merged_upsample 0054ad3d f
+def _h2v2_merged_upsample 0054af68 f
+def _jinit_2pass_quantizer 0054b290 f
+def _init_error_limit 0054b45a f
+def _start_pass_2_quant 0054b558 f
+def _prescan_quantize 0054b6f6 f
+def _pass2_no_dither 0054b7cc f
+def _fill_inverse_cmap 0054b8e8 f
+def _find_nearby_colors 0054bac6 f
+def _find_best_colors 0054bfff f
+def _pass2_fs_dither 0054c267 f
+def _finish_pass1 0054c644 f
+def _select_colors 0054c684 f
+def _update_box 0054c782 f
+def _median_cut 0054cc79 f
+def _find_biggest_color_pop 0054ce53 f
+def _find_biggest_volume 0054cebc f
+def _compute_color 0054cf1c f
+def _finish_pass2 0054d0ca f
+def _new_color_map_2_quant 0054d0cf f
+def _jinit_1pass_quantizer 0054d0f0 f
+def _create_colormap 0054d1d9 f
+def _select_ncolors 0054d39a f
+def _output_value 0054d511 f
+def _create_colorindex 0054d52d f
+def _largest_input_value 0054d6da f
+def _alloc_fs_workspace 0054d6f7 f
+def _start_pass_1_quant 0054d759 f
+def _create_odither_tables 0054d8b5 f
+def _make_odither_array 0054d961 f
+def _color_quantize 0054da22 f
+def _color_quantize3 0054db01 f
+def _quantize_ord_dither 0054dc03 f
+def _quantize3_ord_dither 0054dd42 f
+def _quantize_fs_dither 0054deca f
+def _finish_pass_1_quant 0054e10b f
+def _new_color_map_1_quant 0054e110 f
+def _jpeg_idct_float 0054e130 f
+def _jpeg_idct_ifast 0054e850 f
+def _jpeg_idct_islow 0054eff0 f
+def _jpeg_idct_4x4 0054f960 f
+def _jpeg_idct_2x2 0054fe9f f
+def _jpeg_idct_1x1 0055015c f
+ref 0053f06b a _consume_markers 0
+ref 0053f075 a _reset_input_controller 0
+ref 0053f07f a _start_input_pass 0
+ref 0053f089 a _finish_input_pass 0
+ref 0053f469 r _memcpy 0
+ref 0053f490 a _consume_markers 0
+ref 0053f8e3 a _consume_markers 0
+ref 0053fcfb a _reset_marker_reader 0
+ref 0053fd05 a _read_markers 0
+ref 0053fd0f a _read_restart_marker 0
+ref 0053fd19 a _skip_variable 0
+ref 0053fd49 a _skip_variable 0
+ref 0053fd63 a _get_interesting_appn 0
+ref 0053fd6d a _get_interesting_appn 0
+ref 00540670 a $L00540944 0
+ref 00540677 a $L005408f0 0
+ref 005408f0 a _read_markers 271
+ref 005408f4 a _read_markers 9f
+ref 005408f8 a _read_markers bf
+ref 005408fc a _read_markers 11f
+ref 00540900 a _read_markers 1cd
+ref 00540904 a _read_markers 11f
+ref 00540908 a _read_markers df
+ref 0054090c a _read_markers ff
+ref 00540910 a _read_markers 11f
+ref 00540914 a _read_markers 1b1
+ref 00540918 a _read_markers 11f
+ref 0054091c a _read_markers 271
+ref 00540920 a _read_markers 83
+ref 00540924 a _read_markers 17d
+ref 00540928 a _read_markers 14f
+ref 0054092c a _read_markers 1e9
+ref 00540930 a _read_markers 2a1
+ref 00540934 a _read_markers 205
+ref 00540938 a _read_markers 221
+ref 0054093c a _read_markers 251
+ref 00540940 a _read_markers 2b7
+ref 00541c87 r _memcpy 0
+ref 00541ca7 r _memcpy 0
+ref 00541ff8 a _jpeg_natural_order 0
+ref 005425ce a _save_marker 0
+ref 00542605 a _skip_variable 0
+ref 0054261e a _get_interesting_appn 0
+ref 00542b35 r _jpeg_mem_init 0
+ref 00542b46 r _jpeg_get_small 0
+ref 00542b5b r _jpeg_mem_term 0
+ref 00542b8d a _alloc_small 0
+ref 00542b97 a _alloc_large 0
+ref 00542ba1 a _alloc_sarray 0
+ref 00542bab a _alloc_barray 0
+ref 00542bb5 a _request_virt_sarray 0
+ref 00542bbf a _request_virt_barray 0
+ref 00542bc9 a _realize_virt_arrays 0
+ref 00542bd3 a _access_virt_sarray 0
+ref 00542bdd a _access_virt_barray 0
+ref 00542be7 a _free_pool 0
+ref 00542bf1 a _self_destruct 0
+ref 00542c66 a $L00639024 0
+ref 00542c6b r _getenv 0
+ref 00542c88 a $L0063902c 0
+ref 00542c91 r _sscanf 0
+ref 00542d9f a _first_pool_slop 0
+ref 00542dae a _extra_pool_slop 0
+ref 00542dd9 r _jpeg_get_small 0
+ref 00542f45 r _jpeg_get_large 0
+ref 005433ed r _jpeg_mem_available 0
+ref 005434a0 r _jpeg_open_backing_store 0
+ref 00543585 r _jpeg_open_backing_store 0
+ref 00543d87 r _jpeg_free_large 0
+ref 00543dee r _jpeg_free_small 0
+ref 00543e4c r _jpeg_free_small 0
+ref 00543e62 r _jpeg_mem_term 0
+ref 00544226 a $L005442b3 0
+ref 005442b3 a _jpeg_calc_output_dimensions 2aa
+ref 005442b7 a _jpeg_calc_output_dimensions 2b6
+ref 005442bb a _jpeg_calc_output_dimensions 2b6
+ref 005442bf a _jpeg_calc_output_dimensions 2c2
+ref 005442c3 a _jpeg_calc_output_dimensions 2c2
+ref 005444a1 a _prepare_for_output_pass 0
+ref 005444ab a _finish_output_pass 0
+ref 00544887 r _memset 0
+ref 005448fa r _memset 0
+ref 0054491b r _memcpy 0
+ref 00544c0b r _memcpy 0
+ref 00544c2b r _memcpy 0
+ref 00544c42 r _memset 0
+ref 00544c7d a _start_pass_main 0
+ref 00544ed6 a _process_data_context_main 0
+ref 00544f0c a _process_data_simple_main 0
+ref 00544f2c a _process_data_crank_post 0
+ref 005455cd a _start_input_pass_00545721 0
+ref 005455d7 a _start_output_pass 0
+ref 0054569a a _consume_data 0
+ref 005456a4 a _decompress_data 0
+ref 00545705 a _dummy_consume_data 0
+ref 0054570f a _decompress_onepass 0
+ref 005457f4 a _decompress_smooth_data 0
+ref 00545800 a _decompress_data 0
+ref 00546e1f r _memset 0
+ref 005472dc a _start_pass_huff_decoder 0
+ref 005472e6 a _decode_mcu 0
+ref 00547728 a _extend_test 0
+ref 00547737 a _extend_offset 0
+ref 0054790c a _extend_test 0
+ref 0054791b a _extend_offset 0
+ref 00547936 a _jpeg_natural_order 0
+ref 00547c0d a _start_pass_phuff_decoder 0
+ref 00547f2a a _decode_mcu_DC_first 0
+ref 00547f36 a _decode_mcu_AC_first 0
+ref 00547f48 a _decode_mcu_DC_refine 0
+ref 00547f54 a _decode_mcu_AC_refine 0
+ref 00548276 a _extend_test_005e2bb8 0
+ref 00548285 a _extend_offset_005e2bf8 0
+ref 00548611 a _extend_test_005e2bb8 0
+ref 00548620 a _extend_offset_005e2bf8 0
+ref 00548643 a _jpeg_natural_order 0
+ref 00548c04 a _jpeg_natural_order 0
+ref 00548d02 a _jpeg_natural_order 0
+ref 00548d7a a _jpeg_natural_order 0
+ref 00548efd a _start_pass 0
+ref 00548f5e r _memset 0
+ref 00548ff1 a $L0054925c 0
+ref 00548ff8 a _jpeg_idct_1x1 0
+ref 0054900b a _jpeg_idct_2x2 0
+ref 0054901e a _jpeg_idct_4x4 0
+ref 0054904e a _jpeg_idct_islow 0
+ref 0054905e a _jpeg_idct_ifast 0
+ref 0054906e a _jpeg_idct_float 0
+ref 0054919c a _aanscales 0
+ref 00549213 a _aanscalefactor 0
+ref 0054921d a _aanscalefactor 0
+ref 0054925c a _start_pass 7c
+ref 00549260 a _start_pass 8f
+ref 00549264 a _start_pass 11e
+ref 00549268 a _start_pass a2
+ref 0054926c a _start_pass 11e
+ref 00549270 a _start_pass 11e
+ref 00549274 a _start_pass 11e
+ref 00549278 a _start_pass b5
+ref 005492ab a _start_pass_dpost 0
+ref 005493a0 a _post_process_1pass 0
+ref 00549414 a _post_process_prepass 0
+ref 00549443 a _post_process_2pass 0
+ref 00549761 a _start_pass_upsample 0
+ref 0054976b a _sep_upsample 0
+ref 00549877 a _noop_upsample 0
+ref 005498a1 a _fullsize_upsample 0
+ref 005498dc a _h2v1_fancy_upsample 0
+ref 005498ec a _h2v1_upsample 0
+ref 00549922 a _h2v2_fancy_upsample 0
+ref 0054993c a _h2v2_upsample 0
+ref 00549962 a _int_upsample 0
+ref 0054a19d a _start_pass_dcolor 0
+ref 0054a1bf a $L0054a438 0
+ref 0054a29f a _grayscale_convert 0
+ref 0054a313 a _ycc_rgb_convert 0
+ref 0054a334 a _gray_rgb_convert 0
+ref 0054a352 a _null_convert 0
+ref 0054a390 a _ycck_cmyk_convert 0
+ref 0054a3b1 a _null_convert 0
+ref 0054a3f3 a _null_convert 0
+ref 0054a438 a _jinit_color_deconverter 53
+ref 0054a43c a _jinit_color_deconverter 78
+ref 0054a440 a _jinit_color_deconverter 78
+ref 0054a444 a _jinit_color_deconverter 9d
+ref 0054a448 a _jinit_color_deconverter 9d
+ref 0054a9fb a _start_pass_merged_upsample 0
+ref 0054aa2e a _merged_2v_upsample 0
+ref 0054aa38 a _h2v2_merged_upsample 0
+ref 0054aa63 a _merged_1v_upsample 0
+ref 0054aa6d a _h2v1_merged_upsample 0
+ref 0054b2bd a _start_pass_2_quant 0
+ref 0054b2c7 a _new_color_map_2_quant 0
+ref 0054b592 a _prescan_quantize 0
+ref 0054b59c a _finish_pass1 0
+ref 0054b5be a _pass2_fs_dither 0
+ref 0054b5ca a _pass2_no_dither 0
+ref 0054b5d4 a _finish_pass2 0
+ref 0054d11b a _start_pass_1_quant 0
+ref 0054d125 a _finish_pass_1_quant 0
+ref 0054d12f a _new_color_map_1_quant 0
+ref 0054d494 a _RGB_order 0
+ref 0054d7bc a _color_quantize3 0
+ref 0054d7c8 a _color_quantize 0
+ref 0054d7e0 a _quantize3_ord_dither 0
+ref 0054d7ec a _quantize_ord_dither 0
+ref 0054d82f a _quantize_fs_dither 0
+ref 0054d9ca a _base_dither_matrix 0
+ref 0054e384 a _FLOAT_005e2e04 0
+ref 0054e487 a _FLOAT_005e2e04 0
+ref 0054e496 a _FLOAT_005e2e08 0
+ref 0054e49f a _FLOAT_005e2e0c 0
+ref 0054e4ae a _FLOAT_005e2e10 0
+ref 0054e610 a _FLOAT_005e2e04 0
+ref 0054e697 a _FLOAT_005e2e04 0
+ref 0054e6a6 a _FLOAT_005e2e08 0
+ref 0054e6af a _FLOAT_005e2e0c 0
+ref 0054e6be a _FLOAT_005e2e10 0
+ref 0054e6f6 r __ftol 0
+ref 0054e71d r __ftol 0
+ref 0054e745 r __ftol 0
+ref 0054e76d r __ftol 0
+ref 0054e798 r __ftol 0
+ref 0054e7c3 r __ftol 0
+ref 0054e7ee r __ftol 0
+ref 0054e819 r __ftol 0
+use _jpeg_file_services d
+use _jpeg_std_message_table d
+use $L00638f40 d
+use __iob d
+use _jpeg_memory_services d
+use $L00638f44 d
+use $L00638f70 d
+use $L00638f9c d
+use $L00638fc8 d
+use _memset f
+use _exit f
+use _fprintf f
+use _sprintf f
+use _jpeg_natural_order d
+use $L00639024 d
+use $L0063902c d
+use _first_pool_slop d
+use _extra_pool_slop d
+use _extend_test d
+use _extend_offset d
+use _extend_test_005e2bb8 d
+use _extend_offset_005e2bf8 d
+use _aanscales d
+use _aanscalefactor d
+use _RGB_order d
+use _base_dither_matrix d
+use _FLOAT_005e2e04 d
+use _FLOAT_005e2e08 d
+use _FLOAT_005e2e0c d
+use _FLOAT_005e2e10 d
+use _memcpy f
+use _getenv f
+use _sscanf f
+use __ftol f

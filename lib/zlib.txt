@@ -1,0 +1,413 @@
+# zlib: zlib
+# What cut.c takes out of the program file, by the addresses there; no byte of the program is in this list.
+#   section NAME FLAGS ADDRESS SIZE CRC32   (CRC32 of the bytes as they are cut, - for zero-filled ones)
+#   def NAME ADDRESS KIND                   a symbol in the section above (KIND: f a function, d data)
+#   use NAME KIND                           a symbol another object defines
+#   ref ADDRESS TYPE NAME ADDEND            a field the linker fills in (TYPE: a address, r distance)
+section .text 60500020 005211d0 46032 9941b44d
+def $S005211d0 005211d0 d
+def _gzgetfile 005211d0 f
+def _gzopen 005211e4 f
+def _gz_open 005211fb f
+def _gzdopen 005215cf f
+def _gzsetparams 0052160c f
+def _check_header 00521696 f
+def _get_byte 0052188e f
+def _destroy 00521937 f
+def _gzread 00521a4b f
+def _gzgetc 00521d4d f
+def _gzgets 00521d86 f
+def _gzwrite 00521e08 f
+def _gzprintf 00521ee6 f
+def _gzputc 00521f57 f
+def _gzputs 00521f95 f
+def _gzflush 00521fb7 f
+def _do_flush 00522016 f
+def _gzseek 00522148 f
+def _gzrewind 0052234d f
+def _gztell 005223df f
+def _gzeof 005223f4 f
+def _getLong 0052242b f
+def _gzclose 005224a2 f
+def _putLong 00522528 f
+def _gzerror 00522577 f
+def _inflateReset 00522690 f
+def _inflateEnd 005226fb f
+def _inflateInit2_ 00522764 f
+def _inflateInit_ 005228ca f
+def _inflate 005228e5 f
+def $L00522f78 00522f78 d
+def _inflateSetDictionary 00522fb0 f
+def _inflateSync 0052306e f
+def _inflateSyncPoint 005231ca f
+def _deflateInit_ 00523210 f
+def _deflateInit2_ 00523235 f
+def _deflateSetDictionary 00523521 f
+def _deflateReset 005236c1 f
+def _deflateParams 00523792 f
+def _deflate 005238ae f
+def _putShortMSB 00523c30 f
+def _flush_pending 00523c80 f
+def _deflateEnd 00523d45 f
+def _deflateCopy 00523e56 f
+def _lm_init 0052409f f
+def _deflate_stored 0052418d f
+def _fill_window 005243cd f
+def _read_buf 00524608 f
+def _deflate_fast 005246a0 f
+def _longest_match 00524a79 f
+def _deflate_slow 00524da8 f
+def _get_crc_table 005252a0 f
+def _crc32 005252aa f
+def _zlibVersion 00525490 f
+def _zError 0052549a f
+def _zcalloc 005254ae f
+def _zcfree 005254d7 f
+def _inflate_blocks_reset 005254f0 f
+def _inflate_blocks_new 005255a7 f
+def _inflate_blocks 0052569f f
+def $L005269fb 005269fb d
+def $L00526a23 00526a23 d
+def _inflate_blocks_free 00526a33 f
+def _inflate_set_dictionary 00526a8e f
+def _inflate_blocks_sync_point 00526ac5 f
+def _adler32 00526ae0 f
+def __tr_init 00526d60 f
+def _tr_static_init 00526e06 f
+def _init_block 00526e0b f
+def __tr_stored_block 00526ed4 f
+def __tr_align 00527044 f
+def __tr_flush_block 0052755d f
+def _build_tree 00527978 f
+def _pqdownheap 00527d18 f
+def _gen_bitlen 00527eb7 f
+def _gen_codes 005281ea f
+def _build_bl_tree 005282af f
+def _scan_tree 00528366 f
+def _send_all_trees 00528503 f
+def _send_tree 00528a26 f
+def __tr_tally 005294fe f
+def _compress_block 005296e2 f
+def _set_data_type 00529f2a f
+def _bi_reverse 00529fdc f
+def _bi_flush 0052a01d f
+def _bi_windup 0052a106 f
+def _copy_block 0052a1c2 f
+def _inflate_codes_new 0052a2e0 f
+def _inflate_codes 0052a335 f
+def $L0052b04e 0052b04e d
+def _inflate_codes_free 0052b076 f
+def _inflate_trees_bits 0052b090 f
+def _huft_build 0052b138 f
+def _inflate_trees_dynamic 0052b9fc f
+def _inflate_trees_fixed 0052bb81 f
+def _inflate_flush 0052bda0 f
+def _inflate_fast 0052bf80 f
+ref 00521231 r _malloc 0
+ref 005212ec r _strlen 0
+ref 005212f8 r _malloc 0
+ref 0052132d r _strcpy 0
+ref 00521415 a $L00635140 0
+ref 0052143c r _malloc 0
+ref 0052147f r _malloc 0
+ref 0052149a a $L00635148 0
+ref 005214dc r __errno 0
+ref 005214f6 a _zfilio_filio 0
+ref 0052150d r __fdopen 0
+ref 0052155a a _gz_magic 4
+ref 00521560 a _gz_magic 0
+ref 00521566 a $L00635150 0
+ref 00521572 r _fprintf 0
+ref 005215b2 a _zfilio_filio 0
+ref 005215e4 a $L00635168 0
+ref 005215ed r _sprintf 0
+ref 00521659 a _zfilio_filio 0
+ref 005216d0 a _gz_magic 0
+ref 005218ac r __errno 0
+ref 005218ca a _zfilio_filio 0
+ref 00521963 r _free 0
+ref 005219bd a _zfilio_filio 0
+ref 005219c8 r __errno 0
+ref 005219fb r _free 0
+ref 00521a13 r _free 0
+ref 00521a2b r _free 0
+ref 00521a3d r _free 0
+ref 00521b0a r _memcpy 0
+ref 00521b6b a _zfilio_filio 0
+ref 00521bc8 r __errno 0
+ref 00521be7 a _zfilio_filio 0
+ref 00521e72 a _zfilio_filio 0
+ref 00521eef r __chkstk 0
+ref 00521f09 r _vsprintf 0
+ref 00521f1f r _strlen 0
+ref 00521f9d r _strlen 0
+ref 00521fea a _zfilio_filio 0
+ref 00522077 a _zfilio_filio 0
+ref 005221b9 r _malloc 0
+ref 005221d5 r _memset 0
+ref 00522283 a _zfilio_filio 0
+ref 005222ea r _malloc 0
+ref 005223a8 r _rewind 0
+ref 005223d1 a _zfilio_filio 0
+ref 0052255e a _zfilio_filio 0
+ref 00522594 a _z_errmsg 10
+ref 005225b1 a _DAT_006b90d4 0
+ref 005225c5 a _DAT_006b90d8 0
+ref 005225f8 a _z_errmsg 0
+ref 00522610 r _free 0
+ref 0052261f r _strlen 0
+ref 0052262d r _strlen 0
+ref 0052263a r _malloc 0
+ref 00522656 r _strcpy 0
+ref 0052265e a $L00635170 0
+ref 0052266a r _strcat 0
+ref 0052267d r _strcat 0
+ref 00522776 a $L00635174 0
+ref 005227b7 a _zcalloc 0
+ref 005227d4 a _zcfree 0
+ref 00522881 a _adler32 0
+ref 0052294b a $L00522f78 0
+ref 005229c6 a $L0063517c 0
+ref 00522a08 a $L00635198 0
+ref 00522aa6 a $L006351ac 0
+ref 00522cb8 a $L006351c4 0
+ref 00522f3b a $L006351d4 0
+ref 00522f78 a _inflate 6a
+ref 00522f7c a _inflate 145
+ref 00522f80 a _inflate 1fe
+ref 00522f84 a _inflate 261
+ref 00522f88 a _inflate 2cf
+ref 00522f8c a _inflate 33d
+ref 00522f90 a _inflate 3c1
+ref 00522f94 a _inflate 3ee
+ref 00522f98 a _inflate 492
+ref 00522f9c a _inflate 4f5
+ref 00522fa0 a _inflate 563
+ref 00522fa4 a _inflate 5d1
+ref 00522fa8 a _inflate 675
+ref 00522fac a _inflate 67c
+ref 00523250 a _PTR_s_1_0_9_006351ec 0
+ref 00523294 a _zcalloc 0
+ref 005232b1 a _zcfree 0
+ref 005234a2 a _z_errmsg 18
+ref 005235d0 r _memcpy 0
+ref 005237fb a _configuration_table 8
+ref 0052380d a _configuration_table 8
+ref 0052384c a _configuration_table 2
+ref 00523861 a _configuration_table 0
+ref 00523879 a _configuration_table 4
+ref 00523891 a _configuration_table 6
+ref 00523913 a _z_errmsg 10
+ref 00523932 a _z_errmsg 1c
+ref 00523a7e a _z_errmsg 1c
+ref 00523aa8 a _z_errmsg 1c
+ref 00523af8 a _configuration_table 8
+ref 00523b98 r _memset 0
+ref 00523cc5 r _memcpy 0
+ref 00523faf r _memcpy 0
+ref 00523fce r _memcpy 0
+ref 00523fed r _memcpy 0
+ref 0052400a r _memcpy 0
+ref 005240d8 r _memset 0
+ref 005240ed a _configuration_table 2
+ref 00524105 a _configuration_table 0
+ref 00524120 a _configuration_table 4
+ref 0052413b a _configuration_table 6
+ref 0052445b r _memcpy 0
+ref 00524676 r _memcpy 0
+ref 005252a4 a _crc_table 0
+ref 005252e7 a _crc_table 0
+ref 00525313 a _crc_table 0
+ref 0052533f a _crc_table 0
+ref 0052536b a _crc_table 0
+ref 00525397 a _crc_table 0
+ref 005253c3 a _crc_table 0
+ref 005253ef a _crc_table 0
+ref 0052541b a _crc_table 0
+ref 0052545c a _crc_table 0
+ref 00525494 a $L006352a0 0
+ref 005254a8 a _z_errmsg 0
+ref 005254ce r _calloc 0
+ref 005254df r _free 0
+ref 00525724 a $L005269fb 0
+ref 005257fd a $L00526a23 0
+ref 00525948 a $L006352a8 0
+ref 00525a85 a $L006352bc 0
+ref 00525d3c r _memcpy 0
+ref 00525e7f a $L006352dc 0
+ref 0052607b a _border 0
+ref 005260c0 a _border 0
+ref 005262a2 a _inflate_mask 0
+ref 00526402 a _inflate_mask 0
+ref 0052648e a $L00635300 0
+ref 005269fb a _inflate_blocks 89
+ref 005269ff a _inflate_blocks 314
+ref 00526a03 a _inflate_blocks 497
+ref 00526a07 a _inflate_blocks 6fc
+ref 00526a0b a _inflate_blocks 90b
+ref 00526a0f a _inflate_blocks b1c
+ref 00526a13 a _inflate_blocks 103d
+ref 00526a17 a _inflate_blocks 116a
+ref 00526a1b a _inflate_blocks 1233
+ref 00526a1f a _inflate_blocks 1295
+ref 00526a23 a _inflate_blocks 162
+ref 00526a27 a _inflate_blocks 19f
+ref 00526a2b a _inflate_blocks 268
+ref 00526a2f a _inflate_blocks 288
+ref 00526aa1 r _memcpy 0
+ref 00526d90 a _static_l_desc 0
+ref 00526daf a _static_d_desc 0
+ref 00526dce a _static_bl_desc 0
+ref 0052716f a _static_ltree 402
+ref 00527191 a _static_ltree 400
+ref 0052725e a _static_ltree 400
+ref 005273ff a _static_ltree 402
+ref 00527421 a _static_ltree 400
+ref 005274ee a _static_ltree 400
+ref 0052776c a _static_dtree 0
+ref 00527771 a _static_ltree 0
+ref 00528327 a _bl_order 0
+ref 005288bf a _bl_order 0
+ref 0052899b a _bl_order 0
+ref 0052959b a _length_code 0
+ref 005295b5 a _length_code 0
+ref 005295d4 a _dist_code 0
+ref 005295e7 a _dist_code 100
+ref 0052967e a _extra_dbits 0
+ref 00529881 a _length_code 0
+ref 005299d3 a _extra_lbits 0
+ref 005299ed a _base_length 0
+ref 00529b2a a _dist_code 0
+ref 00529b3d a _dist_code 100
+ref 00529c89 a _extra_dbits 0
+ref 00529ca3 a _base_dist 0
+ref 0052a3c3 a $L0052b04e 0
+ref 0052a5ae a _inflate_mask 0
+ref 0052a685 a $L00635364 0
+ref 0052a7a9 a _inflate_mask 0
+ref 0052a8b0 a _inflate_mask 0
+ref 0052a94f a $L00635380 0
+ref 0052aa73 a _inflate_mask 0
+ref 0052b04e a _inflate_codes 92
+ref 0052b052 a _inflate_codes 1bb
+ref 0052b056 a _inflate_codes 3b6
+ref 0052b05a a _inflate_codes 4bd
+ref 0052b05e a _inflate_codes 680
+ref 0052b062 a _inflate_codes 76d
+ref 0052b066 a _inflate_codes 989
+ref 0052b06a a _inflate_codes b27
+ref 0052b06e a _inflate_codes bf0
+ref 0052b072 a _inflate_codes c52
+ref 0052b0f8 a $L00635398 0
+ref 0052b112 a $L006353c0 0
+ref 0052ba48 a _cplext 0
+ref 0052ba4d a _cplens 0
+ref 0052ba83 a $L006353e4 0
+ref 0052ba95 a $L00635408 0
+ref 0052bad1 a _cpdext 0
+ref 0052bad6 a _cpdist 0
+ref 0052bb18 a $L00635428 0
+ref 0052bb2a a $L00635448 0
+ref 0052bb43 a $L00635464 0
+ref 0052bb89 a _fixed_built 0
+ref 0052bc98 a _fixed_bl 0
+ref 0052bca9 a _fixed_mem 0
+ref 0052bcae a _fixed_bl 0
+ref 0052bcb3 a _fixed_tl 0
+ref 0052bcb8 a _cplext 0
+ref 0052bcbd a _cplens 0
+ref 0052bd00 a _fixed_bd 0
+ref 0052bd11 a _fixed_mem 0
+ref 0052bd16 a _fixed_bd 0
+ref 0052bd1b a _fixed_td 0
+ref 0052bd20 a _cpdext 0
+ref 0052bd25 a _cpdist 0
+ref 0052bd63 a _fixed_built 0
+ref 0052bd70 a _fixed_bl 0
+ref 0052bd7a a _fixed_bd 0
+ref 0052bd85 a _fixed_tl 0
+ref 0052bd90 a _fixed_td 0
+ref 0052be65 r _memcpy 0
+ref 0052bf41 r _memcpy 0
+ref 0052bfe6 a _inflate_mask 0
+ref 0052bff3 a _inflate_mask 0
+ref 0052c0d6 a _inflate_mask 0
+ref 0052c1c6 a _inflate_mask 0
+ref 0052c2fa a _inflate_mask 0
+ref 0052c31c a $L006354cc 0
+ref 0052c3b5 a _inflate_mask 0
+ref 0052c49c a $L006354e4 0
+use $L00635140 d
+use $L00635148 d
+use _zfilio_filio d
+use _gz_magic d
+use $L00635150 d
+use $L00635168 d
+use _z_errmsg d
+use _DAT_006b90d4 d
+use _DAT_006b90d8 d
+use $L00635170 d
+use $L00635174 d
+use $L0063517c d
+use $L00635198 d
+use $L006351ac d
+use $L006351c4 d
+use $L006351d4 d
+use _PTR_s_1_0_9_006351ec d
+use _configuration_table d
+use _crc_table d
+use $L006352a0 d
+use $L006352a8 d
+use $L006352bc d
+use $L006352dc d
+use _border d
+use _inflate_mask d
+use $L00635300 d
+use _static_l_desc d
+use _static_d_desc d
+use _static_bl_desc d
+use _static_ltree d
+use _static_dtree d
+use _bl_order d
+use _length_code d
+use _dist_code d
+use _extra_dbits d
+use _extra_lbits d
+use _base_length d
+use _base_dist d
+use $L00635364 d
+use $L00635380 d
+use $L00635398 d
+use $L006353c0 d
+use _cplext d
+use _cplens d
+use $L006353e4 d
+use $L00635408 d
+use _cpdext d
+use _cpdist d
+use $L00635428 d
+use $L00635448 d
+use $L00635464 d
+use _fixed_built d
+use _fixed_bl d
+use _fixed_mem d
+use _fixed_tl d
+use _fixed_bd d
+use _fixed_td d
+use $L006354cc d
+use $L006354e4 d
+use _malloc f
+use _strlen f
+use _strcpy f
+use __errno f
+use __fdopen f
+use _fprintf f
+use _sprintf f
+use _free f
+use _memcpy f
+use __chkstk f
+use _vsprintf f
+use _memset f
+use _rewind f
+use _strcat f
+use _calloc f

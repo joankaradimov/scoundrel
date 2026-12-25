@@ -1,0 +1,10 @@
+# pad: a few bytes linked first in every section, so that no global of the program stands at a section's very start
+#   fill NAME FLAGS SIZE BYTE
+fill .text 60300020 36 cc
+def $padtext 0 d
+fill .rdata 40300040 36 00
+def $padrdata 0 d
+fill .data c0300040 36 00
+def $paddata 0 d
+fill .bss c0300080 36 -
+def $padbss 0 d
