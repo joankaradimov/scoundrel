@@ -149,6 +149,8 @@ Each change has its own commit, and a comment marks every changed place in the s
 - **Displays, subtitles and pause menu:** the radar and the other displays keep their shape on every screen and stay near its
   corners. The subtitles and the pause menu grow with the screen. In the original, their letters have the same number of
   pixels at every size and are tiny on a large screen.
+- **End of a mission:** the original can crash when a mission ends and the choice of missions comes back. It then puts a picture
+  for the whole screen 70 lines too low, past the end of the screen's memory. Now the picture starts at the top.
 - **Window version:** it shows the game in a window, or in one that covers the whole screen, at 60 frames per second. The game
   code is the same.
 

@@ -148,7 +148,11 @@ int __cdecl vid_video_IsFrameBufferLocked(void)
 }
 
 /* Locks the HAL's frame buffer into lockInfo and keeps its width and height, unless it is locked
-   already. Returns 0, or 1 when the lock fails. */
+   already. Returns 0, or 1 when the lock fails.
+   Not in the original: base goes back to the screen's first line. The HAL gives the first line below the
+   top border, but the bitmaps here are for the whole screen of 640 by 480. When a mission ends, the front
+   end starts again under the mission choice, which has a border of 70 lines; its first picture then
+   reached 70 lines past the end of the screen's memory, and the program crashed. */
 int __cdecl vid_video_LockFrameBuffer(void)
 {
     if (video_fb_locked != 0) {
@@ -157,6 +161,7 @@ int __cdecl vid_video_LockFrameBuffer(void)
     if (!hal_LockFrameBuffer(0, &lockInfo)) {
         return 1;
     }
+    lockInfo.base -= hal_border_top * lockInfo.pitch; /* not in the original */
     video_fb_width = lockInfo.width;
     video_fb_height = lockInfo.height;
     video_fb_locked = 1;
