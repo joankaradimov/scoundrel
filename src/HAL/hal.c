@@ -1862,6 +1862,13 @@ bool __fastcall hal_DrawNodes(hal_node *node, hal_matrix *parent, hal_matrix *pa
     return ok;
 }
 
+/* Not in the original, which has the calculation in hal_DrawView. Returns how much wider than high the view is on the
+   screen. */
+float __cdecl hal_GetViewAspect(hal_view *view)
+{
+    return (float)view->width / (float)view->height * ((float)hal_display_height / (float)hal_screen_width) * hal_aspect;
+}
+
 /* Draws one view: emits its first list (view box, projection, clears, viewport and lights), draws its
    nodes, then its back and its front layers, and goes on to the next view and pass. Returns what
    hal_DrawNodes does, true for a view without nodes. */
@@ -1905,8 +1912,7 @@ bool __fastcall hal_DrawView(hal_view *view)
 
     projection = hal_matrix_next;
     hal_mtx_SetPerspective(projection, view->fov,
-                           (float)view->width / (float)view->height * ((float)hal_display_height / (float)hal_screen_width)
-                               * hal_aspect,
+                           hal_GetViewAspect(view),
                            view->near_clip, view->far_clip);
     HAL_DL_RESERVE(dl, sizeof(hal_dl_projection));
     projection_op = (hal_dl_projection *)dl;
@@ -2735,7 +2741,9 @@ bool __fastcall hal_InitLogicLevel(ushort width, ushort height, ushort depth, us
     hal_border_top = border_top;
     hal_display_height = height + border_top + border_bottom;
     hal_screen_depth = depth;
-    hal_aspect = 4.0f / 3.0f;
+    /* 4 / 3 for every size in the original. The sizes with fewer than 480 lines, such as 320x200 and 640x400, still fill a
+       screen of 4 to 3; the pixels of the others are taken to be square */
+    hal_aspect = hal_display_height < 480 ? 4.0f / 3.0f : (float)hal_screen_width / (float)hal_display_height;
     hal_driver = driver;
     hal_frame_index = 0;
     hal_restored = false;

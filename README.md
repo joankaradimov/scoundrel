@@ -138,6 +138,9 @@ Each change has its own commit, and a comment marks every changed place in the s
 - **Display scaling:** where Windows' display settings enlarge everything, for example to 125%, Windows also enlarges the
   original's full-screen picture at many sizes. Its right and lower parts are then not on the screen. Now the game tells
   Windows that it does not need this.
+- **Wide screens:** the original always draws a picture for a 4:3 screen and stretches it on any other. Now the picture has the
+  shape of the screen. A wide screen shows more at the sides and just as much above and below; a 5:4 screen shows a little less
+  at the sides. The ground and the sky reach to the edges, and the crosshairs point where the shots go.
 - **Window version:** it shows the game in a window at 60 frames per second. The game code is the same.
 
 ## What the proof says

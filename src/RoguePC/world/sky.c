@@ -755,8 +755,8 @@ void __cdecl sky_BuildHorizon(sky_vars *sv)
 }
 
 /* Chains the dome's meshes that can be in view and hangs the chain on the sky's node: the slice cam
-   looks at and two to each side of it, or all eight where cam looks steeply up or down. Each slice's
-   mesh is followed by the one with the quads at its lower edge. */
+   looks at and two to each side of it, or all eight where cam looks steeply up or down or the screen is
+   wider than 4 to 3. Each slice's mesh is followed by the one with the quads at its lower edge. */
 void __cdecl sky_LinkPieMeshes(obj_common *cam, sky_vars *sv)
 {
     hal_mesh *meshes;
@@ -766,7 +766,8 @@ void __cdecl sky_LinkPieMeshes(obj_common *cam, sky_vars *sv)
     int slice;
 
     meshes = sv->pie_meshes;
-    if (fabs(cam->dir.y) > 0.7f) {
+    /* the second test is not in the original: a wide screen, held at an angle, shows more than the five slices */
+    if (fabs(cam->dir.y) > 0.7f || hal_aspect > 1.34f) {
         first_slice = 0;
         last_slice = 7;
     } else {
@@ -867,7 +868,7 @@ void __cdecl sky_AddHorizonRects(DRAW_MSG *draw, sky_vars *sv, obj_common *cam)
                           sv->inst->parts[0].matrix.pos[2]);
         hal_mtx_TransformPoint(&rot_mtx, &horizon_pt, &world_pt);
         hal_mtx_TransformPoint(&draw->view->matrix, &world_pt, &view_pt);
-        screen_pts[pt].x = view_pt.x * zoom / view_pt.z * 0.75f;
+        screen_pts[pt].x = view_pt.x * zoom / view_pt.z / hal_GetViewAspect(draw->view); /* * 0.75f in the original */
         screen_pts[pt].y = view_pt.y * zoom / view_pt.z;
         screen_pts[pt].z = view_pt.z;
     }

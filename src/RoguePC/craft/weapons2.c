@@ -954,6 +954,7 @@ void __cdecl weapons2_Draw(uchar slot, DRAW_MSG *draw, obj_common *common)
     float proj;
     float lock_scale;
     float lock_scale_y;
+    float aspect; /* not in the original, which has * 0.75f where this has / aspect */
     bool on_screen;
     uint i;
 
@@ -966,6 +967,7 @@ void __cdecl weapons2_Draw(uchar slot, DRAW_MSG *draw, obj_common *common)
     }
     scale_x = draw->view->width / 640.0f;
     scale_y = draw->view->height / 480.0f;
+    aspect = hal_GetViewAspect(draw->view);
 
     if (vars->show_crosshair) {
         if (add_craft_GetPlayerCraft(0) == CRAFT_SPEEDER) {
@@ -1008,7 +1010,7 @@ void __cdecl weapons2_Draw(uchar slot, DRAW_MSG *draw, obj_common *common)
         proj = (float)(cos(half_fov) / sin(half_fov));
         for (i = 0; i < 2; i++) {
             hal_mtx_TransformPoint(&draw->view->matrix, &pts[i], &vec);
-            pts[i].x = vec.x * proj / vec.z * 0.75f;
+            pts[i].x = vec.x * proj / vec.z / aspect;
             pts[i].y = vec.y * proj / vec.z;
             pts[i].z = vec.z;
         }
@@ -1065,7 +1067,7 @@ void __cdecl weapons2_Draw(uchar slot, DRAW_MSG *draw, obj_common *common)
         proj = (float)(cos(half_fov) / sin(half_fov));
         for (i = 0; i < 2; i++) {
             hal_mtx_TransformPoint(&draw->view->matrix, &pts[i], &vec);
-            pts[i].x = vec.x * proj / vec.z * 0.75f;
+            pts[i].x = vec.x * proj / vec.z / aspect;
             pts[i].y = vec.y * proj / vec.z;
             pts[i].z = vec.z;
         }
@@ -1093,7 +1095,7 @@ void __cdecl weapons2_Draw(uchar slot, DRAW_MSG *draw, obj_common *common)
         hal_mtx_TransformPoint(&draw->view->matrix, &pts[0], &vec);
         on_screen = false;
         if (vec.z >= 0.1f) {
-            pts[0].x = vec.x * proj / vec.z * 0.75f;
+            pts[0].x = vec.x * proj / vec.z / aspect;
             pts[0].y = vec.y * proj / vec.z;
             pts[0].z = vec.z;
             on_screen = fabs(pts[0].x) <= 1.1f && fabs(pts[0].y) <= 1.1f;
@@ -1130,7 +1132,7 @@ void __cdecl weapons2_Draw(uchar slot, DRAW_MSG *draw, obj_common *common)
         proj = (float)(cos(half_fov) / sin(half_fov));
         hal_mtx_TransformPoint(&draw->view->matrix, &vars->lock_pos, &pts[0]);
         if (pts[0].z > draw->view->near_clip && pts[0].z < draw->view->far_clip) {
-            pts[0].x = pts[0].x * proj / pts[0].z * 0.75f;
+            pts[0].x = pts[0].x * proj / pts[0].z / aspect;
             pts[0].y = pts[0].y * proj / pts[0].z;
             if (fabs(pts[0].x) < 1.1f && fabs(pts[0].y) < 1.1f) {
                 vars->layers[OVERLAY_BOMB].x = draw->view->width / 2 * pts[0].x - 20.0f * scale_x;

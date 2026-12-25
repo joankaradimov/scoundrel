@@ -434,6 +434,9 @@ hal_hmtile * __cdecl world_BuildVisibleTiles(hal_vec3 *origin, hal_hmtile **face
     corner.x *= world_view_corner_dist;
     corner.y *= world_view_corner_dist;
     corner.z *= world_view_corner_dist;
+    /* not in the original: as far to the sides as this screen shows, and as far ahead as on one of 4 to 3. Beyond 6 to 1
+       the volume could be larger than the world_scan arrays */
+    corner.x *= (hal_aspect < 6.0f ? hal_aspect : 6.0f) / (4.0f / 3.0f);
 
     memcpy(&tile_mtx, cam_mtx, sizeof(hal_matrix));
     tile_mtx.pos[0] = world_view_volume[0].x;

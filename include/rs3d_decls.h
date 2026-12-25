@@ -5371,23 +5371,23 @@ extern uint lngm_num_lines;   /* 0x0064c728 */
 extern void **NonGridObjects;   /* 0x0064c72c */
 extern int NonGridObjects_num;   /* 0x0064c730 */
 extern int cached_tiles_num;   /* 0x0064c734 */
-extern world_sorted_tile *world_scan_tiles[64][64];   /* 0x0064c738 */
+extern world_sorted_tile *world_scan_tiles[256][256];   /* 0x0064c738, 64 by 64 in the original, as are the two of the heights */
 extern int world_scan_x0;   /* 0x00650738 */
 extern int world_scan_z0;   /* 0x0065073c */
 extern ushort sorted_pool_num;   /* 0x00650740 */
 extern float world_view_dist_cam_y_hi;   /* 0x00650744 */
 extern float world_view_dist_cam_y_lo;   /* 0x00650748 */
 extern float world_view_cam_y_lo;   /* 0x0065074c */
-extern short world_scan_min_x[80];   /* 0x00650750 */
+extern short world_scan_min_x[272];   /* 0x00650750, 80 in the original */
 extern float world_view_cam_y_hi;   /* 0x006507f0 */
 extern float world_view_scale;   /* 0x006507f4 */
-extern short world_scan_max_x[80];   /* 0x006507f8 */
+extern short world_scan_max_x[272];   /* 0x006507f8, 80 in the original */
 extern hal_vec3 world_view_volume[5];   /* 0x00650898 */
 extern int world_scan_width;   /* 0x006508d4 */
 extern int world_scan_height;   /* 0x006508d8 */
 extern float *world_lod_dists;   /* 0x006508dc */
-extern char world_scan_max_height[64][64];   /* 0x006508e0 */
-extern char world_scan_min_height[64][64];   /* 0x006518e0 */
+extern char world_scan_max_height[256][256];   /* 0x006508e0 */
+extern char world_scan_min_height[256][256];   /* 0x006518e0 */
 extern float world_split_dist2;   /* 0x006528e4 */
 extern ushort water_grid[16];   /* 0x006528e8 */
 extern water_tex_anim water_tex_anims[16];   /* 0x00652908 */
@@ -6763,6 +6763,7 @@ extern short hal_screen_height;   /* 0x007907e2 */
 extern short hal_border_top;   /* 0x007907e4 */
 extern short hal_display_height;   /* 0x007907e6 */
 extern float hal_aspect;   /* 0x007907e8 */
+float __cdecl hal_GetViewAspect(hal_view *view);   /* not in the original */
 extern ushort hal_screen_depth;   /* 0x007907ec */
 extern uint hal_dither_mode;   /* 0x007907f0 */
 extern hal_hook hal_hooks[8];   /* 0x007907f4 */
