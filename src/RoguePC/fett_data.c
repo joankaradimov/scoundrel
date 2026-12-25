@@ -2,7 +2,11 @@
 
 #include "rs3d_decls.h"
 
-byte CDCheckEnabled = 1;
+/* SCOUNDREL_DISC_CHECK=OFF makes it 0 (CMakeLists.txt) */
+#ifndef CD_CHECK_ENABLED
+#define CD_CHECK_ENABLED 1
+#endif
+byte CDCheckEnabled = CD_CHECK_ENABLED;
 int FirstInitialize = 1;
 int LastInputFrame = -1;
 int ViewHistoryIndex = -1;

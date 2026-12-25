@@ -11,6 +11,7 @@ endif()
 set(SCOUNDREL_ORIGINAL "" CACHE FILEPATH "Your own copy of the original program file, Rogue Squadron.EXE, version 1.2")
 set(SCOUNDREL_CODE_OPTIONS "/Od;/Oi-;/arch:IA32;/fp:fast;/GS-" CACHE STRING
     "How the code is made. With these options each function's object code is the code that was compared with the original's")
+option(SCOUNDREL_DISC_CHECK "Look for the game's CD-ROM at the start, as the original does" ON)
 option(SCOUNDREL_WARNINGS "Compile with every warning on" OFF)
 
 # CMake's own choices are for programs that begin today; everything that matters here is said below
@@ -36,6 +37,9 @@ if(SCOUNDREL_WARNINGS)
                                       /we4098 /we4113 /we4133 /we4700 /we4715 /we4716)
 else()
   target_compile_options(game PRIVATE /w)
+endif()
+if(NOT SCOUNDREL_DISC_CHECK)
+  set_source_files_properties(src/RoguePC/fett_data.c PROPERTIES COMPILE_DEFINITIONS CD_CHECK_ENABLED=0)
 endif()
 if(CMAKE_GENERATOR MATCHES "Visual Studio")
   target_compile_options(game PRIVATE /MP)

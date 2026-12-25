@@ -13,7 +13,8 @@ The game builds and runs. A proof compares nearly every function with the origin
 
 The tag `faithful` marks the game as it was written in 1998, including its bugs. You cannot really play that version: the
 craft does not steer. The default control settings depend on a variable that nothing sets. In the original it happens to
-hold a usable value, but here it does not.
+hold a usable value, but here it does not. Later commits fix this and other problems. They are listed under "What is
+different from the original", and `git diff faithful -- src include` shows them in the code.
 
 The code and the data come from the original program, so keep this repository private.
 
@@ -63,6 +64,7 @@ You can add these options to the first command:
 
 | Option | What it does |
 |---|---|
+| `-DSCOUNDREL_DISC_CHECK=OFF` | the game does not look for its CD-ROM |
 | `-DSCOUNDREL_WARNINGS=ON` | the compiler shows all warnings |
 | `-DSCOUNDREL_CODE_OPTIONS="/O2;..."` | uses other compiler options than the proof did; the result has not been compared with the original |
 
@@ -81,7 +83,8 @@ cmake --install build --prefix <that folder>
 
 Good to know:
 
-- **CD:** the game needs its CD in the drive, like the original.
+- **CD:** the game needs its CD in the drive, like the original. If you build with `SCOUNDREL_DISC_CHECK=OFF`, it does not, like
+  the GOG version.
 - **Patches for the original:** the folder must not contain a `winmm.dll` that patches the original game, for example for wide
   screens. Such patches write to fixed addresses of the original program.
 - **Settings:** the game reads the same registry settings as the original
@@ -90,6 +93,12 @@ Good to know:
   the name of the program file.
 - **One game at a time:** two running copies disturb each other and quit, because they use the same names for their
   semaphores.
+
+## What is different from the original
+
+Each change has its own commit, and a comment marks every changed place in the source.
+
+- **CD check:** you can turn it off with `SCOUNDREL_DISC_CHECK=OFF`. By default it is on.
 
 ## What the proof says
 
