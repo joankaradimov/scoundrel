@@ -282,7 +282,8 @@ int __cdecl game_get_game_data(int kind, int p2, int p3, int p4, void *dst)
             } else {
                 /* note: present stays unset for the joystick's entries other than MISC_ENABLED and
                    FORCE_FEEDBACK_ENABLED and for the mouse's other than MISC_ENABLED: whether they get their
-                   default or 0 depends on what the stack holds there */
+                   default or 0 depends on what the stack holds there. In the original's program that is not 0 */
+                present = 1; /* not in the original */
                 switch (index) {
                 case JOYSTICK:
                     switch (entry) {

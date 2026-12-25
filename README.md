@@ -101,6 +101,9 @@ Each change has its own commit, and a comment marks every changed place in the s
 - **CD check:** you can turn it off with `SCOUNDREL_DISC_CHECK=OFF`. By default it is on.
 - **Enter and letter keys in the menus** did not work. `rogue_keyboard_TranslateKey` reads two bytes from `ToAscii`, but today's
   Windows fills in only one. The original has this bug too.
+- **Steering** did not work. `game_get_game_data` returns the default setting of a control only if `present` is set, and for most
+  controls nothing sets it. In the original it happens to hold something other than 0. Here it was 0, so the mouse sensitivity
+  was 0 and the game divided 0 by 0 for every turn.
 
 ## What the proof says
 
