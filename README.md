@@ -9,7 +9,7 @@ The original source code was not available. Everything comes from the program fi
 data. Other versions of the game, the public headers of Windows, DirectX and Glide, and the public source code of the
 libraries in the game only helped with names and types.
 
-The game builds and links. A proof compares nearly every function with the original (see "What the proof says").
+The game builds and runs. A proof compares nearly every function with the original (see "What the proof says").
 
 The code and the data come from the original program, so keep this repository private.
 
@@ -89,6 +89,9 @@ Good to know:
 
 ## What the proof says
 
+The proof was made for the first commit in this repository. It does not cover the later commits; their messages say how each
+change was tested.
+
 **How it works:** each function was compiled with the options in `CMakeLists.txt` and the compiler of Visual Studio 2026 (19.52).
 A program then followed the compiled code and the original code step by step, for all possible values at once. A function counts
 as **the same** if, on every path through it, both versions make the same calls with the same arguments in the same order, write
@@ -132,8 +135,11 @@ differed. The other 53 differed in a few runs, and only for these reasons:
 - the order of two writes that cannot affect each other
 - `errno` in the math functions
 - the declared size of local arrays
+- what comes after the end of a text in a block of data
+- variables that are read without being set; these count as the same in both versions
 
-The proof also assumes that every function restores the registers its caller needs, which compiled code always does.
+The last two are how some bugs got past the proof and showed up only when the game was run. The proof also assumes that every
+function restores the registers its caller needs, which compiled code always does.
 
 One more difference: here, each global variable is defined on its own. Code that runs past the end of one variable no longer finds
 the variable that came next in the original.

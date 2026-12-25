@@ -46,7 +46,7 @@ int __cdecl swe_GuiInitialize(bitmap *bitmap, int with_menus)
     int status = 0;
 
     app_video->GetSize(&width, &height);
-    app_text->open(&EditorFont, 4, "PRes", "PRes", "PRes", "PRes");
+    app_text->open(&EditorFont, 4, swe_font_pres_0, swe_font_pres_1, swe_font_pres_2, swe_font_pres_3);
     app_gui->set_font(EditorFont);
 
     status = app_gui->create_window(&EditorWindow, GUI_TYPE_WINDOW, NULL, 0, 0, width, height, HandleInputProc, NULL,

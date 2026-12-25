@@ -4685,6 +4685,10 @@ extern LecShare_ModuleInterface animplay_lecmodule_interface;   /* 0x0062daa0 */
 extern animplay_services animplay_interface;   /* 0x0062dab0 */
 extern debug_services animplay_debug_interface;   /* 0x0062dae8 */
 extern int animplay_fill_blocks;   /* 0x0062daf4 */
+extern char swe_font_pres_0[18436];   /* 0x0061a648 */
+extern char swe_font_pres_1[21068];   /* 0x0061ee50 */
+extern char swe_font_pres_2[23228];   /* 0x006240a0 */
+extern char swe_font_pres_3[12044];   /* 0x00629b60 */
 extern char pageres_builtin_pres[18435];   /* 0x0062df68 */
 extern LecShare_ModuleInterface pageres_lecmodule_interface;   /* 0x00632770 */
 extern animres_services pageres_interface;   /* 0x00632780 */
