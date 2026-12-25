@@ -58,6 +58,8 @@ short hal_screen_height;
 short hal_border_top;
 short hal_display_height;
 float hal_aspect;
+float hal_layer_scale_x = 1.0f; /* the two are not in the original: see hal_ScaleTileAxis */
+float hal_layer_scale_y = 1.0f;
 ushort hal_screen_depth;
 uint hal_dither_mode;
 uchar hal_frame_index;

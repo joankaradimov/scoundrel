@@ -152,7 +152,9 @@ int __cdecl vid_video_IsFrameBufferLocked(void)
    Not in the original: base goes back to the screen's first line. The HAL gives the first line below the
    top border, but the bitmaps here are for the whole screen of 640 by 480. When a mission ends, the front
    end starts again under the mission choice, which has a border of 70 lines; its first picture then
-   reached 70 lines past the end of the screen's memory, and the program crashed. */
+   reached 70 lines past the end of the screen's memory, and the program crashed.
+   video_bitmap.pitch is not set here in the original either, only by video_Initialize. That is not enough where the
+   mission choice has another size than the menus. */
 int __cdecl vid_video_LockFrameBuffer(void)
 {
     if (video_fb_locked != 0) {
@@ -164,6 +166,7 @@ int __cdecl vid_video_LockFrameBuffer(void)
     lockInfo.base -= hal_border_top * lockInfo.pitch; /* not in the original */
     video_fb_width = lockInfo.width;
     video_fb_height = lockInfo.height;
+    video_bitmap.pitch = lockInfo.pitch; /* not in the original */
     video_fb_locked = 1;
     return 0;
 }

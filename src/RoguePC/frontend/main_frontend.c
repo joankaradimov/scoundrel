@@ -326,6 +326,32 @@
 #define DEVICE_DRIVER_GLIDE 1
 #endif
 
+/* Not in the original, where these screens too have 640x480 pixels. Says whether screen takes the size that the player
+   chose for the missions: the briefing room, the hangar and the text that leads into a mission, unless that size is below
+   640x480, where their letters could not be read. */
+static bool main_frontend_TakesChosenSize(uchar screen)
+{
+    return (screen == FRONTEND_SCREEN_SELECT_LEVEL || screen == FRONTEND_SCREEN_SELECT_CRAFT
+            || screen == FRONTEND_SCREEN_CRAWL)
+           && main_frontend_saved_config.display.width >= 640 && main_frontend_saved_config.display.height >= 480;
+}
+
+/* Not in the original. Puts the chosen size into game_boot_config for screen. The borders above and below are as large a
+   part of the picture as in main_frontend_screen_configs; on a screen narrower than 4 to 3 they are larger, so that the
+   picture still shows everything that it shows at 640x480. */
+static void main_frontend_SetChosenSize(uchar screen)
+{
+    int width = main_frontend_saved_config.display.width;
+    int height = main_frontend_saved_config.display.height;
+    int fit = width * 3 / 4 < height ? width * 3 / 4 : height;
+    int view_height = fit * main_frontend_screen_configs[screen].Height / 480;
+
+    game_boot_config.display.width = (ushort)width;
+    game_boot_config.display.height = (ushort)view_height;
+    game_boot_config.hal.border_top = (ushort)((height - view_height) / 2);
+    game_boot_config.hal.border_bottom = (ushort)(height - view_height - game_boot_config.hal.border_top);
+}
+
 /* Runs the front end from screen, a FRONTEND_SCREEN_ value, through the screens that follow from what
    the player does, until one leads to FRONTEND_SCREEN_START_LEVEL or FRONTEND_SCREEN_LEAVE. The display
    and the sound are restarted for each screen with its entry of main_frontend_screen_configs. The choices go
@@ -355,6 +381,9 @@ void __cdecl main_frontend_Run(game_state *game, uchar screen, int mode)
         game_boot_config.display.height = main_frontend_screen_configs[main_frontend_screen].Height;
         game_boot_config.hal.border_top = main_frontend_screen_configs[main_frontend_screen].BorderTop;
         game_boot_config.hal.border_bottom = main_frontend_screen_configs[main_frontend_screen].BorderBottom;
+        if (main_frontend_TakesChosenSize(main_frontend_screen)) { /* not in the original */
+            main_frontend_SetChosenSize(main_frontend_screen);
+        }
         game_boot_config.sound.voices = main_frontend_screen_configs[main_frontend_screen].Voices;
         game_boot_config.sound.music = main_frontend_screen_configs[main_frontend_screen].Music;
         game_boot_config.sound.sfx = main_frontend_screen_configs[main_frontend_screen].Sfx;
@@ -372,6 +401,11 @@ void __cdecl main_frontend_Run(game_state *game, uchar screen, int mode)
             game_boot_config.hal.flags &= ~HAL_CONFIG_VSYNC;
         }
         boot_ResetHALAndSound(&game_boot_config.display, &game_boot_config.hal, &game_boot_config.sound);
+        /* not in the original: the texts and pictures of these screens are laid out for 640x480 */
+        hal_layer_scale_x = hal_layer_scale_y = 1.0f;
+        if (main_frontend_TakesChosenSize(main_frontend_screen) && game_boot_config.display.width != 640) {
+            params_GetOverlayScale(&hal_layer_scale_x, &hal_layer_scale_y);
+        }
 
         FUN_00488860(1);
         game_resource_file = gsys_RegisterResource("data");
@@ -553,6 +587,7 @@ void __cdecl main_frontend_Run(game_state *game, uchar screen, int mode)
     if (!legal_shown) {
         FettMain_ShutdownFett();
     }
+    hal_layer_scale_x = hal_layer_scale_y = 1.0f; /* not in the original */
     game->Weapon = main_frontend_GetCraftWeapon(game->Level, game->Craft, 0);
     gsys_memcpy(&game_boot_config, &main_frontend_saved_config, sizeof(boot_config));
     main_frontend_running = false;

@@ -528,10 +528,10 @@ void __cdecl select_craft_InitHangar(uchar player, uchar craft, uint craft_mask,
     hangar_view.lights = NULL;
     hangar_view.front_layers = NULL;
     hangar_view.back_layers = NULL;
-    hangar_view.width = SCREEN_WIDTH;
-    hangar_view.height = 340;
-    hangar_view.center_x = 320;
-    hangar_view.center_y = 170;
+    hangar_view.width = game_boot_config.display.width; /* always 640 by 340 in the original */
+    hangar_view.height = game_boot_config.display.height;
+    hangar_view.center_x = hangar_view.width / 2;
+    hangar_view.center_y = hangar_view.height / 2;
     hangar_view.fov = 45.0f;
     hangar_view.near_clip = 0.1171875f;
     hangar_view.far_clip = 93.75f;

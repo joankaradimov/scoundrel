@@ -221,6 +221,46 @@
 #define FX_NABOO_ENGINE 0x6f
 #endif
 
+/* Not in the original. The sky behind the text is a flat piece that is as wide as the view of a 4 to 3 screen. These are more
+   of it, for both sides of a wide screen. */
+#define SCROLLER_MAX_SIDE_SKIES 4
+static object_inst *scroller_side_skies[SCROLLER_MAX_SIDE_SKIES];
+static int scroller_num_side_skies;
+
+/* Not in the original. Puts as many pieces beside the sky as the screen's width needs. */
+static void scroller_AddSideSkies(void)
+{
+    scroller_obj *sky = &scroller_objs[SCROLLER_OBJ_BACKGROUND];
+    hal_vec3 *min = &sky->Inst->obj->bound_min;
+    hal_vec3 *max = &sky->Inst->obj->bound_max;
+    float *rot = sky->Inst->parts[0].matrix.rot;
+    float width = (float)(fabs(rot[0]) * (max->x - min->x) + fabs(rot[1]) * (max->y - min->y)
+                          + fabs(rot[2]) * (max->z - min->z));
+    object_inst *inst;
+    int i;
+
+    scroller_num_side_skies = 0;
+    for (i = 0; i < SCROLLER_MAX_SIDE_SKIES && hal_aspect > (4.0f / 3.0f) * (i / 2 * 2 + 1.001f); i++) {
+        inst = object_CreateInstance(select_craft_GetModelName(sky->Name));
+        inst->parts[0].matrix = sky->Inst->parts[0].matrix;
+        hal_mtx_Translate(&inst->parts[0].matrix, (i & 1 ? -width : width) * (i / 2 + 1), 0.0f, 0.0f);
+        scroller_side_skies[i] = inst;
+        scroller_num_side_skies++;
+    }
+}
+
+/* Not in the original. Makes the planet's picture as wide as the view, where that is wider than the 640 pixels it is made
+   for, and keeps its shape. */
+static void scroller_WidenPlanet(layer *planet_layer)
+{
+    float view_width = scroller_view.width / hal_layer_scale_x;
+
+    if (view_width > 640.0f) {
+        planet_layer->x = -view_width / 2.0f;
+        planet_layer->scale_x = planet_layer->scale_y = view_width / 640.0f;
+    }
+}
+
 /* Shows the opening crawl number crawl, 0 to 3, from the logo to the end of the fly-by, and returns
    when it has faded out: the logo flies away, the text scrolls and vanishes in the fog, the camera
    moves down while the planet's picture moves up, and the crawl's craft fly by.
@@ -267,6 +307,7 @@ void __cdecl scroller_Run(uchar player, uchar crawl)
     }
     backdrop_SetPos(planet, SCREEN_LEFT, 150);
     planet_layer = backdrop_GetLayer(planet);
+    scroller_WidenPlanet(planet_layer); /* not in the original */
     layer_util_AddLayer(scroller_back_pool, planet_layer, 10);
     object_Init();
     object_LoadHMTAndHOB("frontend/starwars/starwars", NULL, 0, 0);
@@ -306,6 +347,9 @@ void __cdecl scroller_Run(uchar player, uchar crawl)
         scroller_SetCamera(camera_y);
         scroller_UpdateSound(dt, camera_y, crawl);
         ADD_NODE(&scroller_objs[SCROLLER_OBJ_BACKGROUND].Inst->parts[0]);
+        for (i = 0; i < scroller_num_side_skies; i++) { /* not in the original */
+            ADD_NODE(&scroller_side_skies[i]->parts[0]);
+        }
         hal_EnableClear(true);
         hal_DrawView(&scroller_view);
         hal_FlushLists();
@@ -358,6 +402,7 @@ void __cdecl scroller_Run(uchar player, uchar crawl)
             camera_y = math_utility_EaseInOut(pan) * 5.0f;
             planet_y = 150.0f - (camera_y > 2.1f ? (camera_y - 2.1f) * 128.0f / 2.9f : 0.0f);
             backdrop_SetPos(planet, SCREEN_LEFT, (short)planet_y);
+            scroller_WidenPlanet(backdrop_GetLayer(planet)); /* not in the original */
             if (pan == 1.0f) {
                 fog_density = 1.5f;
                 fog_start = 20.0f;
@@ -462,10 +507,10 @@ void __cdecl scroller_Init(void)
     scroller_view.lights = NULL;
     scroller_view.front_layers = NULL;
     scroller_view.back_layers = NULL;
-    scroller_view.width = SCREEN_WIDTH;
-    scroller_view.height = 300;
-    scroller_view.center_x = SCREEN_WIDTH / 2;
-    scroller_view.center_y = 150;
+    scroller_view.width = game_boot_config.display.width; /* always 640 by 300 in the original */
+    scroller_view.height = game_boot_config.display.height;
+    scroller_view.center_x = scroller_view.width / 2;
+    scroller_view.center_y = scroller_view.height / 2;
     scroller_view.fov = 45.0f;
     scroller_view.near_clip = 0.1171875f;
     scroller_view.far_clip = 78.125f;
@@ -979,6 +1024,7 @@ void __cdecl scroller_LoadModels(uchar crawl)
         hal_mtx_RotateZ(mtx, obj->Rot.z);
         hal_mtx_Translate(mtx, obj->Pos.x, obj->Pos.y, obj->Pos.z);
     }
+    scroller_AddSideSkies(); /* not in the original */
     object_SetMeshFormat(scroller_objs[SCROLLER_OBJ_BACKGROUND].Inst, NULL,
                          HAL_MESH_NO_DEPTH_TEST | HAL_MESH_NO_DEPTH_WRITE, 0);
     object_SetMeshFormat(scroller_objs[SCROLLER_OBJ_LOGO].Inst, NULL,
@@ -1022,6 +1068,9 @@ void __cdecl scroller_FreeModels(uchar crawl)
         if (scroller_objs[i].Inst != NULL) {
             object_FreeInstance(scroller_objs[i].Inst);
         }
+    }
+    for (i = 0; i < scroller_num_side_skies; i++) { /* not in the original */
+        object_FreeInstance(scroller_side_skies[i]);
     }
     for (i = 0; i < fly_obj_counts[crawl]; i++) {
         object_FreeInstance(fly_objs[i].Inst);

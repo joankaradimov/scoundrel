@@ -309,10 +309,10 @@ void __cdecl select_level_InitBridge(int player, uint level_bit, uint level_mask
     level_view.lights = select_level_lights;
     level_view.front_layers = NULL;
     level_view.back_layers = NULL;
-    level_view.width = SCREEN_WIDTH;
-    level_view.height = 340;
-    level_view.center_x = 320;
-    level_view.center_y = 170;
+    level_view.width = game_boot_config.display.width; /* always 640 by 340 in the original */
+    level_view.height = game_boot_config.display.height;
+    level_view.center_x = level_view.width / 2;
+    level_view.center_y = level_view.height / 2;
     level_view.fov = 45.0f;
     level_view.near_clip = 0.1171875f;
     level_view.far_clip = 97.65625f;

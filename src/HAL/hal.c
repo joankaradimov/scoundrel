@@ -2071,6 +2071,38 @@ void __fastcall hal_DrawLayers(layer *layers, hal_view *view, bool front)
     }
 }
 
+/* Not in the original. While hal_layer_scale_x and hal_layer_scale_y are not 1, hal_DrawLayer draws every layer that much
+   larger, and its distance from the view's middle grows with it. So a screen that is laid out for 640x480 fills a larger
+   one. This gives a tile its place and its size on one axis: it begins offset texels from start and reaches to where the
+   next one begins, so that rounding leaves no gap between them. */
+static void hal_ScaleTileAxis(short *pos, ushort *size, short start, float offset, float length, float scale)
+{
+    int first = (int)floor(offset * scale + 0.5f);
+    int end = (int)floor((offset + length) * scale + 0.5f);
+
+    *pos = (short)(start + first);
+    *size = (ushort)(end > first ? end - first : 1);
+}
+
+/* Not in the original. The place and the size of tile index of l, which begins at x0, y0, on a screen with larger layers.
+   grid_w and grid_h are the size of a tile without LAYER_TILE_OFFSETS. */
+static void hal_ScaleTile(layer *l, int index, short x0, short y0, float grid_w, float grid_h,
+                          short *x, short *y, ushort *tile_w, ushort *tile_h)
+{
+    float left = index % l->width * grid_w;
+    float top = index / l->width * grid_h;
+
+    if (l->flags & LAYER_TILE_OFFSETS) {
+        left = l->offsets[index].x;
+        top = l->offsets[index].y;
+        hal_GetMaterialTexSize(l->map[index], tile_w, tile_h);
+        grid_w = *tile_w;
+        grid_h = *tile_h;
+    }
+    hal_ScaleTileAxis(x, tile_w, x0, left, grid_w, l->scale_x * hal_layer_scale_x);
+    hal_ScaleTileAxis(y, tile_h, y0, top, grid_h, l->scale_y * hal_layer_scale_y);
+}
+
 /* Compiles a layer, a map of width x height tiles each with a material, into a display list of its
    own, one rectangle per tile that has a material. An opaque layer's list goes to hal_layer_dls, in
    drawing order; a translucent one's into one of the current view's 32 layer buckets, by its depth,
@@ -2088,8 +2120,8 @@ void __fastcall hal_DrawLayer(layer *l, hal_view *view)
     short y;
     ushort tile_w;
     ushort tile_h;
-    float width;
-    float height;
+    float width = 0.0f; /* in the original the two are not set here */
+    float height = 0.0f;
     float u1;
     float v1;
     layer_pos *offsets;
@@ -2098,6 +2130,7 @@ void __fastcall hal_DrawLayer(layer *l, hal_view *view)
     ushort col;
     ushort row;
     int index;
+    bool scaled = hal_layer_scale_x != 1.0f || hal_layer_scale_y != 1.0f; /* not in the original */
 
     list = hal_dl_NewChunk()->data;
     hal_dl_limit = list + HAL_DL_CHUNK_SIZE - 1;
@@ -2109,7 +2142,7 @@ void __fastcall hal_DrawLayer(layer *l, hal_view *view)
     if ((l->flags & LAYER_DEPTH_TEST) == 0) {
         format |= HAL_MESH_NO_DEPTH_TEST;
     }
-    if (l->flags & LAYER_POINT_SAMPLED) {
+    if ((l->flags & LAYER_POINT_SAMPLED) && !scaled) { /* the original does not test scaled */
         format |= HAL_MESH_POINT_SAMPLED;
     }
     /* the dither mode and the three bits above it have the same places in both words */
@@ -2132,8 +2165,8 @@ void __fastcall hal_DrawLayer(layer *l, hal_view *view)
     dl[1] = false;
     dl += 4;
 
-    x0 = (short)(int)((float)view->center_x + l->x);
-    y0 = (short)(int)((float)view->center_y + l->y);
+    x0 = (short)(int)((float)view->center_x + l->x * hal_layer_scale_x);
+    y0 = (short)(int)((float)view->center_y + l->y * hal_layer_scale_y);
     /* note: with LAYER_TILE_OFFSETS tile_w, tile_h, u1 and v1 stay unset here, and each tile that has a
        material sets its own below; without it offsets stays unset, and nothing reads it */
     if (l->flags & LAYER_TILE_OFFSETS) {
@@ -2178,6 +2211,11 @@ void __fastcall hal_DrawLayer(layer *l, hal_view *view)
                         tile_h = (ushort)(height * l->scale_y);
                         x = (short)((int)(offsets[index].x * l->scale_x) + x0);
                         y = (short)((int)(offsets[index].y * l->scale_y) + y0);
+                    }
+                    if (scaled) { /* not in the original */
+                        hal_ScaleTile(l, index, x0, y0, width, height, &x, &y, &tile_w, &tile_h);
+                        u1 = 1.0f / tile_w + 1.0f;
+                        v1 = 1.0f / tile_h + 1.0f;
                     }
                     if (l->flags & LAYER_COLORED) {
                         DL_FLATTEXRECT(dl, x, y, tile_w, tile_h, u1, v1, l->r, l->g, l->b, l->a);
@@ -2239,6 +2277,11 @@ void __fastcall hal_DrawLayer(layer *l, hal_view *view)
                         v1 = 1.0f / tile_h + 1.0f;
                         x = (short)((int)(offsets[index].x * l->scale_x) + x0);
                         y = (short)((int)(offsets[index].y * l->scale_y) + y0);
+                    }
+                    if (scaled) { /* not in the original */
+                        hal_ScaleTile(l, index, x0, y0, width, height, &x, &y, &tile_w, &tile_h);
+                        u1 = 1.0f / tile_w + 1.0f;
+                        v1 = 1.0f / tile_h + 1.0f;
                     }
                     if (l->flags & LAYER_COLORED) {
                         DL_FLATTEXRECT(dl, x, y, tile_w, tile_h, u1, v1, l->r, l->g, l->b, l->a);

@@ -6766,6 +6766,8 @@ extern short hal_screen_height;   /* 0x007907e2 */
 extern short hal_border_top;   /* 0x007907e4 */
 extern short hal_display_height;   /* 0x007907e6 */
 extern float hal_aspect;   /* 0x007907e8 */
+extern float hal_layer_scale_x;   /* not in the original */
+extern float hal_layer_scale_y;   /* not in the original */
 float __cdecl hal_GetViewAspect(hal_view *view);   /* not in the original */
 extern ushort hal_screen_depth;   /* 0x007907ec */
 extern uint hal_dither_mode;   /* 0x007907f0 */

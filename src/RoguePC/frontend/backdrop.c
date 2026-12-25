@@ -627,10 +627,11 @@ void __cdecl backdrop_StartFade(layer_pool *pool, hal_view *view, float speed)
             _assert("TheLayer", BACKDROP_C_FILE, 620);
         backdrop_fade = TheLayer;
         l = backdrop_GetLayer(backdrop_fade);
-        l->scale_x = view->width / 64.0f;
-        l->scale_y = view->height / 16.0f;
-        l->x = -(view->width / 2.0f);
-        l->y = -(view->height / 2.0f);
+        /* the original does not divide by the two scales */
+        l->scale_x = view->width / 64.0f / hal_layer_scale_x;
+        l->scale_y = view->height / 16.0f / hal_layer_scale_y;
+        l->x = -(view->width / 2.0f) / hal_layer_scale_x;
+        l->y = -(view->height / 2.0f) / hal_layer_scale_y;
         l->depth = -100.0f;
         l->flags |= 0x2400000 | LAYER_COLORED | LAYER_TRANSLUCENT;
         l->flags |= LAYER_POINT_SAMPLED;
