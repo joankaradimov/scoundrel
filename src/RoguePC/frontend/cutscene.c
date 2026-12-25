@@ -3619,9 +3619,11 @@ float __cdecl cutscene_UpdateLogos(uint frame)
     layer *l;
     float fade;
     float speed;
+    /* not in the original: the width of a screen of 4 to 3 of this height, for which the pictures' sizes below are meant */
+    float width = cut_screen_width * (4.0f / 3.0f) / hal_aspect;
 
     l = cutscene_GetBackdropLayer(cut_factor);
-    l->scale_x = cut_screen_width * 0.34f / 240.0f;
+    l->scale_x = width * 0.34f / 240.0f;
     l->scale_y = cut_screen_height * 0.48f / 240.0f;
     l->x = -256.0f * l->scale_x;
     l->y = -48.0f * l->scale_y + 5.0f;
@@ -3629,7 +3631,7 @@ float __cdecl cutscene_UpdateLogos(uint frame)
     layer_util_SetLayerVisible(cut_layer_pool, l, frame > 995);
 
     l = cutscene_GetBackdropLayer(cut_f5);
-    l->scale_x = cut_screen_width * 0.38f / 240.0f;
+    l->scale_x = width * 0.38f / 240.0f;
     l->scale_y = cut_screen_height * 0.47f / 240.0f;
     l->x = -96.0f * l->scale_x;
     l->y = -128.0f * l->scale_y;
@@ -3637,7 +3639,7 @@ float __cdecl cutscene_UpdateLogos(uint frame)
     layer_util_SetLayerVisible(cut_layer_pool, l, frame > 995);
 
     l = cutscene_GetBackdropLayer(cut_nin_pc);
-    l->scale_x = cut_screen_width * 0.476f / 240.0f;
+    l->scale_x = width * 0.476f / 240.0f;
     l->scale_y = cut_screen_height * 0.578f / 240.0f;
     l->x = -192.0f * l->scale_x;
     l->y = -64.0f * l->scale_y;
@@ -3687,7 +3689,8 @@ void __cdecl cutscene_UpdateEnding(uint frame, float dt)
     hal_vec3 eye;
 
     l = cutscene_GetBackdropLayer(cut_big_cor);
-    l->scale_x = cut_screen_width * 0.8f / 240.0f;
+    /* the width of a screen of 4 to 3 of this height; the original has cut_screen_width alone */
+    l->scale_x = cut_screen_width * (4.0f / 3.0f) / hal_aspect * 0.8f / 240.0f;
     l->scale_y = cut_screen_height * 1.0f / 240.0f;
     l->x = -64.0f * l->scale_x + 4.0f;
     l->y = -64.0f * l->scale_y + 5.0f;

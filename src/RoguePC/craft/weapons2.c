@@ -965,8 +965,7 @@ void __cdecl weapons2_Draw(uchar slot, DRAW_MSG *draw, obj_common *common)
     if (vars->show_crosshair && add_craft_GetPlayerCraft(0) == CRAFT_SPEEDER && !towcable_IsFree()) {
         return;
     }
-    scale_x = draw->view->width / 640.0f;
-    scale_y = draw->view->height / 480.0f;
+    params_GetOverlayScale(&scale_x, &scale_y); /* the view's width / 640 and height / 480 in the original */
     aspect = hal_GetViewAspect(draw->view);
 
     if (vars->show_crosshair) {
@@ -1017,16 +1016,16 @@ void __cdecl weapons2_Draw(uchar slot, DRAW_MSG *draw, obj_common *common)
 
         vars->layers[OVERLAY_TARGET].x = draw->view->width / 2 * pts[0].x - 32.0f * scale_x;
         vars->layers[OVERLAY_TARGET].y = draw->view->height / 2 * pts[0].y - 32.0f * scale_y;
-        vars->layers[OVERLAY_TARGET].scale_x = draw->view->width * 0.003125f;
-        vars->layers[OVERLAY_TARGET].scale_y = draw->view->height * 0.004166667f;
+        vars->layers[OVERLAY_TARGET].scale_x = 2.0f * scale_x;
+        vars->layers[OVERLAY_TARGET].scale_y = 2.0f * scale_y;
         weapons2_SetMarkerColor(&vars->layers[OVERLAY_TARGET].r, vars->marker_alpha, vars->show_crosshair,
                                 vars->state != SCND_IDLE, vars->type == SCND_BOMB && vars->state != SCND_IDLE, vars->fade);
         PUSH_FRONT_LAYER(draw->view, &vars->layers[OVERLAY_TARGET]);
 
         vars->layers[OVERLAY_TRACK].x = draw->view->width / 2 * pts[1].x - 16.0f * scale_x;
         vars->layers[OVERLAY_TRACK].y = draw->view->height / 2 * pts[1].y - 16.0f * scale_y;
-        vars->layers[OVERLAY_TRACK].scale_x = draw->view->width * 0.003125f;
-        vars->layers[OVERLAY_TRACK].scale_y = draw->view->height * 0.004166667f;
+        vars->layers[OVERLAY_TRACK].scale_x = 2.0f * scale_x;
+        vars->layers[OVERLAY_TRACK].scale_y = 2.0f * scale_y;
         weapons2_SetMarkerColor(&vars->layers[OVERLAY_TRACK].r, vars->marker_alpha, vars->show_crosshair,
                                 vars->state != SCND_IDLE, vars->type == SCND_BOMB && vars->state != SCND_IDLE, vars->fade);
         PUSH_FRONT_LAYER(draw->view, &vars->layers[OVERLAY_TRACK]);
@@ -1074,15 +1073,15 @@ void __cdecl weapons2_Draw(uchar slot, DRAW_MSG *draw, obj_common *common)
 
         vars->layers[OVERLAY_MTARGET].x = draw->view->width / 2 * pts[0].x - 32.0f * scale_x;
         vars->layers[OVERLAY_MTARGET].y = draw->view->height / 2 * pts[0].y - 32.0f * scale_y;
-        vars->layers[OVERLAY_MTARGET].scale_x = draw->view->width * 0.003125f;
-        vars->layers[OVERLAY_MTARGET].scale_y = draw->view->height * 0.004166667f;
+        vars->layers[OVERLAY_MTARGET].scale_x = 2.0f * scale_x;
+        vars->layers[OVERLAY_MTARGET].scale_y = 2.0f * scale_y;
         vars->layers[OVERLAY_MTARGET].a = (uchar)(int)(vars->marker_alpha * vars->fade);
         PUSH_FRONT_LAYER(draw->view, &vars->layers[OVERLAY_MTARGET]);
 
         vars->layers[OVERLAY_MTRACK].x = draw->view->width / 2 * pts[1].x - 16.0f * scale_x;
         vars->layers[OVERLAY_MTRACK].y = draw->view->height / 2 * pts[1].y - 16.0f * scale_y;
-        vars->layers[OVERLAY_MTRACK].scale_x = draw->view->width * 0.003125f;
-        vars->layers[OVERLAY_MTRACK].scale_y = draw->view->height * 0.004166667f;
+        vars->layers[OVERLAY_MTRACK].scale_x = 2.0f * scale_x;
+        vars->layers[OVERLAY_MTRACK].scale_y = 2.0f * scale_y;
         vars->layers[OVERLAY_MTRACK].a = vars->layers[OVERLAY_MTARGET].a;
         PUSH_FRONT_LAYER(draw->view, &vars->layers[OVERLAY_MTRACK]);
 
@@ -1109,8 +1108,8 @@ void __cdecl weapons2_Draw(uchar slot, DRAW_MSG *draw, obj_common *common)
         /* the nearer the target, the farther apart the parts of the lock marker */
         lock_scale = 3.0f * proj / pts[0].z;
         lock_scale = lock_scale < 1.0f ? 1.0f : (lock_scale > 5.0f ? 5.0f : lock_scale);
-        lock_scale_y = draw->view->height * lock_scale / 480.0f;
-        lock_scale = draw->view->width / 640.0f * lock_scale;
+        lock_scale_y = scale_y * lock_scale;
+        lock_scale = scale_x * lock_scale;
         for (i = 0; i < NUM_LOCK_MARKERS; i++) {
             vars->layers[OVERLAY_LOCK + i].x = draw->view->width / 2 * pts[0].x +
                                                weapons2_lock_marker_offsets[i][0] * lock_scale -
@@ -1118,8 +1117,8 @@ void __cdecl weapons2_Draw(uchar slot, DRAW_MSG *draw, obj_common *common)
             vars->layers[OVERLAY_LOCK + i].y = draw->view->height / 2 * pts[0].y +
                                                weapons2_lock_marker_offsets[i][1] * lock_scale_y -
                                                weapons2_lock_marker_centers[i][1] * scale_y;
-            vars->layers[OVERLAY_LOCK + i].scale_x = draw->view->width * 0.003125f;
-            vars->layers[OVERLAY_LOCK + i].scale_y = draw->view->height * 0.004166667f;
+            vars->layers[OVERLAY_LOCK + i].scale_x = 2.0f * scale_x;
+            vars->layers[OVERLAY_LOCK + i].scale_y = 2.0f * scale_y;
             PUSH_FRONT_LAYER(draw->view, &vars->layers[OVERLAY_LOCK + i]);
         }
         break;
@@ -1137,8 +1136,8 @@ void __cdecl weapons2_Draw(uchar slot, DRAW_MSG *draw, obj_common *common)
             if (fabs(pts[0].x) < 1.1f && fabs(pts[0].y) < 1.1f) {
                 vars->layers[OVERLAY_BOMB].x = draw->view->width / 2 * pts[0].x - 20.0f * scale_x;
                 vars->layers[OVERLAY_BOMB].y = draw->view->height / 2 * pts[0].y - 20.0f * scale_y;
-                vars->layers[OVERLAY_BOMB].scale_x = draw->view->width * 0.003125f;
-                vars->layers[OVERLAY_BOMB].scale_y = draw->view->height * 0.004166667f;
+                vars->layers[OVERLAY_BOMB].scale_x = 2.0f * scale_x;
+                vars->layers[OVERLAY_BOMB].scale_y = 2.0f * scale_y;
                 vars->layers[OVERLAY_BOMB].a = vars->marker_alpha;
                 PUSH_FRONT_LAYER(draw->view, &vars->layers[OVERLAY_BOMB]);
             }

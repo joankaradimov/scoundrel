@@ -122,6 +122,45 @@ ushort __cdecl params_GetScreenHeight(void)
     return game_boot_config.display.height;
 }
 
+/* Not in the original, which scales by width / 640 and height / 480, and so stretches everything on a screen that is not 4
+   to 3. Gives the scale for a text or a picture made for a screen of 640x480: the largest that keeps its shape and lets
+   those 640x480 fit the screen. The two are the same but where the screen's pixels are not square. */
+void __cdecl params_GetOverlayScale(float *scale_x, float *scale_y)
+{
+    /* a cut scene's borders belong to the screen */
+    float height = (float)(game_boot_config.display.height + game_boot_config.hal.border_top
+                           + game_boot_config.hal.border_bottom);
+    float fit = hal_aspect < 4.0f / 3.0f ? hal_aspect / (4.0f / 3.0f) : 1.0f;
+
+    *scale_x = fit * game_boot_config.display.width / (480.0f * hal_aspect);
+    *scale_y = fit * height / 480.0f;
+}
+
+/* Not in the original. As params_GetOverlayScale, for a text: never less than 1, since the letters are as small as can be
+   read. */
+void __cdecl params_GetTextScale(float *scale_x, float *scale_y)
+{
+    params_GetOverlayScale(scale_x, scale_y);
+    if (*scale_x < 1.0f || *scale_y < 1.0f) {
+        *scale_x = *scale_y = 1.0f;
+    }
+}
+
+/* Not in the original. Takes a place on a screen of 640x480, in pixels from its middle, to its place on this one: near a
+   side, or the upper or the lower edge, it keeps its distance from there, and elsewhere its distance from the middle. */
+void __cdecl params_PlaceOverlay(float *x, float *y)
+{
+    float scale_x;
+    float scale_y;
+    float side;
+
+    params_GetOverlayScale(&scale_x, &scale_y);
+    side = *x < -100.0f ? -320.0f : (*x > 100.0f ? 320.0f : 0.0f);
+    *x = side * game_boot_config.display.width / 640.0f + (*x - side) * scale_x;
+    side = *y < -100.0f ? -240.0f : (*y > 100.0f ? 240.0f : 0.0f);
+    *y = side * game_boot_config.display.height / 480.0f + (*y - side) * scale_y;
+}
+
 /* Constant lookup: 1 for ids 1, 2 and 5, 0 for every other id; worldobjects_LoadDatFileAssets picks one of two models of an object type with it. */
 int __cdecl params_GetModelVariant(int id)
 {

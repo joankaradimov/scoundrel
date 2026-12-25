@@ -53,13 +53,14 @@ void __cdecl Subtitles_Init(void)
 }
 
 /* Sets where the subtitle is drawn and the widest line it may have, in pixels of a 640x480 screen,
-   which are scaled to the screen's size: x counts from 24 pixels right of the left edge, y from the
+   which Subtitles_Draw scales to the screen's size: x counts from 24 pixels right of the left edge, y from the
    bottom edge, and the lines may reach 296 pixels from the left edge. */
 void __cdecl Subtitles_SetPosition(short x, short y)
 {
-    sub->x = (short)((x + 24) * params_GetScreenWidth() / 640);
-    sub->y = (short)(y * params_GetScreenHeight() / 480);
-    sub->width = (short)(params_GetScreenWidth() * 296 / 640 - sub->x);
+    /* the original scales the three here and leaves the letters as they are, small on a large screen */
+    sub->x = (short)(x + 24);
+    sub->y = y;
+    sub->width = (short)(296 - sub->x);
 }
 
 /* Unloads the subtitle font and frees the subtitle state. */
@@ -91,6 +92,8 @@ void __cdecl Subtitles_Stop(void)
 void __cdecl Subtitles_Draw(hal_view *ctx)
 {
     layer *text_layer;
+    float scale_x; /* the two are not in the original */
+    float scale_y;
 
     if (sub->text_id != SUBTITLE_NONE && sub->page > 0) {
         text_layer = fonts_GetLayer(subtitles_font, 0);
@@ -100,11 +103,17 @@ void __cdecl Subtitles_Draw(hal_view *ctx)
         }
         text_layer->prev = NULL;
         ctx->front_layers = text_layer;
-        text_layer->x = (float)(-ctx->width / 2 + sub->x);
-        text_layer->y = (float)(ctx->height / 2 + sub->y + sub->scroll_y);
+        params_GetTextScale(&scale_x, &scale_y);
+        text_layer->scale_x = scale_x;
+        text_layer->scale_y = scale_y;
+        if (scale_x != 1.0f) {
+            text_layer->flags &= ~LAYER_POINT_SAMPLED; /* letters of uneven pixels otherwise */
+        }
+        text_layer->x = -ctx->width / 2 + sub->x * scale_x;
+        text_layer->y = ctx->height / 2 + (sub->y + sub->scroll_y) * scale_y;
         if (sub->text_id == 546 || sub->text_id == 547) {
-            text_layer->x = (float)(ctx->width / 2 - text_layer->offsets[text_layer->width - 1].x
-                                    - text_layer->offsets[1].x * 5);
+            text_layer->x = ctx->width / 2 - (text_layer->offsets[text_layer->width - 1].x
+                                              + text_layer->offsets[1].x * 5) * scale_x;
         }
     }
 }

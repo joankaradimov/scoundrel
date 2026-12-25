@@ -834,6 +834,9 @@ void __cdecl params_GetHorizonColor(uint *colour);   /* 0x46ca4a */
 int __cdecl params_GetHorizonYOffset(void);   /* 0x46ca64 */
 ushort __cdecl params_GetScreenWidth(void);   /* 0x46ca7a */
 ushort __cdecl params_GetScreenHeight(void);   /* 0x46ca85 */
+void __cdecl params_GetOverlayScale(float *scale_x, float *scale_y);   /* not in the original */
+void __cdecl params_GetTextScale(float *scale_x, float *scale_y);   /* not in the original */
+void __cdecl params_PlaceOverlay(float *x, float *y);   /* not in the original */
 int __cdecl params_GetModelVariant(int id);   /* 0x46ca90 */
 int __cdecl params_GetTilePoolSize(void);   /* 0x46caf9 */
 int __cdecl params_GetExtraMapNodes(void);   /* 0x46cb62 */

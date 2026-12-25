@@ -100,7 +100,7 @@
 
 /* score_InitSprite's flags */
 #ifndef SPRITE_KEEP_SCALE
-#define SPRITE_KEEP_SCALE 0x1 /* scale is not multiplied for the screen's size */
+#define SPRITE_KEEP_SCALE 0x1 /* scale is not multiplied for the screen's size; here nothing looks at it any more */
 #endif
 #ifndef SPRITE_KEEP_POSITION
 #define SPRITE_KEEP_POSITION 0x2 /* x and y are not */
@@ -725,6 +725,9 @@ int __cdecl score_HudHandler(message_obj *obj, ushort msg, void *data)
     int i;
     int draw_index;
     float wipe_frac;
+    float unused_y; /* these three are not in the original */
+    float fit;
+    float half_fov_tan;
 
     switch (msg) {
     case MSG_NEW:
@@ -765,8 +768,14 @@ int __cdecl score_HudHandler(message_obj *obj, ushort msg, void *data)
         sv->colors[HUD_PLAYER_ID].b = 12;
 
         sv->radar = radar_Create(&sv->radar_part, &radar_mtx);
-        hal_mtx_SetScale(radar_mtx, 0.13f, 0.13f, 0.2f);
-        hal_mtx_Translate(radar_mtx, 0.55f, -0.372f, 0.9f);
+        /* The original has the scale 0.13, 0.13, 0.2 and the place 0.55, -0.372, 0.9, which puts the radar's middle into the
+           ring of HUD_RADAR on a screen of 4 to 3. This keeps it there where params_PlaceOverlay puts the ring: as far
+           from the right and the upper edge as there. */
+        fit = hal_aspect < 4.0f / 3.0f ? hal_aspect / (4.0f / 3.0f) : 1.0f;
+        half_fov_tan = 0.6370703f; /* of half the 65 degrees that camera_Init gives the view */
+        hal_mtx_SetScale(radar_mtx, 0.13f * fit, 0.13f * fit, 0.2f * fit);
+        hal_mtx_Translate(radar_mtx, 0.55f * fit + 0.9f * half_fov_tan * (hal_aspect - 4.0f / 3.0f * fit),
+                          -0.372f * fit - 0.9f * half_fov_tan * (1.0f - fit), 0.9f);
 
         strcpy(name, score_craft_overlays[add_craft_GetPlayerCraft(0)]);
         has_variant = score_TryResourceVariant(name, NULL, hud_variant);
@@ -796,18 +805,15 @@ int __cdecl score_HudHandler(message_obj *obj, ushort msg, void *data)
         score_InitSprite(sv, HUD_WEAPON, &sv->missile_mat, NULL, -280, 140, 1.0f, 0);
         score_SetMissileOverlay(sv);
         sprintf(name, "ov/ov_2_%s", score_missile_names[sv->missile_id]);
-        if (score_TryResourceVariant(name, NULL, hud_variant)) {
-            sv->layers[HUD_WEAPON].scale_x = sv->layers[HUD_WEAPON].scale_y = 1.0f;
-        }
+        /* where there is a variant, the original sets the scale to 1 */
+        score_TryResourceVariant(name, NULL, hud_variant);
         sv->missile_mat = hal_helper_LoadMaterial(name, NULL, 0);
         sv->layers[HUD_WEAPON].flags |= HUD_LAYER_FLAGS;
         sv->colors[HUD_WEAPON] = score_missile_colors[sv->missile_level];
 
         score_InitSprite(sv, HUD_WEAPON_LEVEL, &sv->level_mat, NULL, -280, 140, 1.0f, 0);
         sprintf(name, "ov/ov_2_lv%c", sv->missile_level + '1');
-        if (score_TryResourceVariant(name, NULL, hud_variant)) {
-            sv->layers[HUD_WEAPON_LEVEL].scale_x = sv->layers[HUD_WEAPON_LEVEL].scale_y = 1.0f;
-        }
+        score_TryResourceVariant(name, NULL, hud_variant); /* as above */
         sv->level_mat = hal_helper_LoadMaterial(name, NULL, 0);
         sv->layers[HUD_WEAPON_LEVEL].flags |= HUD_LAYER_FLAGS;
         sv->colors[HUD_WEAPON_LEVEL] = score_missile_level_colors[sv->missile_level];
@@ -925,11 +931,10 @@ int __cdecl score_HudHandler(message_obj *obj, ushort msg, void *data)
         sv->ammo_mats[1] = sv->font_mats[ammo % 10];
         sv->layers[HUD_AMMO].map = ammo >= 10 ? &sv->ammo_mats[0] : &sv->ammo_mats[1];
         sv->layers[HUD_AMMO].width = (ushort)(ammo >= 10 ? 2 : 1);
-        if (sv->layers[HUD_AMMO].width == 1) {
-            sv->layers[HUD_AMMO].x = params_GetScreenWidth() * -254.0f / 640.0f;
-        } else {
-            sv->layers[HUD_AMMO].x = params_GetScreenWidth() * -262.0f / 640.0f;
-        }
+        /* the original has params_GetScreenWidth() * x / 640 */
+        sv->layers[HUD_AMMO].x = sv->layers[HUD_AMMO].width == 1 ? -254.0f : -262.0f;
+        unused_y = 0.0f;
+        params_PlaceOverlay(&sv->layers[HUD_AMMO].x, &unused_y);
 
         radar_UpdateTargetTimer(sv->radar, *dt);
 
@@ -1087,16 +1092,18 @@ int __cdecl score_HudHandler(message_obj *obj, ushort msg, void *data)
 
 /* Sets up the HUD's layer index: one tile with the material at map, which offsets, unless it is
    NULL, places. x and y are taken from the middle of a screen of 640 by 480 and, like scale,
-   converted to the size of the real one, but for what the SPRITE_KEEP_ flags say. The layer's color
+   converted to the size of the real one, x and y but for SPRITE_KEEP_POSITION. The layer's color
    in sv->colors becomes white. */
 void __cdecl score_InitSprite(score_vars *sv, int index, ushort *map, layer_pos *offsets, short x, short y,
                               float scale, uint flags)
 {
     uint layer_flags = 0;
     layer *l = &sv->layers[index];
-    float screen_scale_x = params_GetScreenWidth() / 640.0f;
-    float screen_scale_y = params_GetScreenHeight() / 480.0f;
+    /* the original's are the width / 640 and the height / 480, for the place too */
+    float screen_scale_x;
+    float screen_scale_y;
 
+    params_GetOverlayScale(&screen_scale_x, &screen_scale_y);
     l->next = l->prev = NULL;
     l->width = l->height = 1;
     l->map = map;
@@ -1108,14 +1115,11 @@ void __cdecl score_InitSprite(score_vars *sv, int index, ushort *map, layer_pos 
     l->x = x;
     l->y = y;
     l->depth = 0.0f;
-    l->scale_x = l->scale_y = scale;
-    if ((flags & SPRITE_KEEP_SCALE) == 0) {
-        l->scale_x *= screen_scale_x;
-        l->scale_y *= screen_scale_y;
-    }
+    /* with SPRITE_KEEP_SCALE the original leaves the scale as it is, and the picture gets small on a large screen */
+    l->scale_x = scale * screen_scale_x;
+    l->scale_y = scale * screen_scale_y;
     if ((flags & SPRITE_KEEP_POSITION) == 0) {
-        l->x *= screen_scale_x;
-        l->y *= screen_scale_y;
+        params_PlaceOverlay(&l->x, &l->y);
     }
     sv->colors[index].r = sv->colors[index].g = sv->colors[index].b = sv->colors[index].a = 255;
 }
@@ -1350,6 +1354,11 @@ void __cdecl score_UpdatePauseMenu(score_vars *sv, float dt)
         /* 1.0 is 256 */
         sv->pause_verts[0].x = sv->pause_verts[0].y = sv->pause_verts[1].y = sv->pause_verts[3].x = -256;
         sv->pause_verts[1].x = sv->pause_verts[2].x = sv->pause_verts[2].y = sv->pause_verts[3].y = 256;
+        /* not in the original, whose square ends before the sides of a wide screen */
+        if (hal_aspect > 4.0f / 3.0f) {
+            sv->pause_verts[1].x = sv->pause_verts[2].x = (short)(int)(hal_aspect * 256.0f);
+            sv->pause_verts[0].x = sv->pause_verts[3].x = -sv->pause_verts[1].x;
+        }
         sv->pause_verts[0].z = sv->pause_verts[1].z = sv->pause_verts[2].z = sv->pause_verts[3].z = 0;
 
         sndFXAssignVolGroup2FXId(FX_HANGAR_ACCEPT, PAUSE_VOLGROUP);
@@ -1632,10 +1641,18 @@ void __cdecl score_DrawPauseMenu(DRAW_MSG *draw, score_vars *sv)
     float logo_scale;
     float spin_angle;
     bool turned;
+    float scale_x; /* these three are not in the original */
+    float scale_y;
+    int view_height;
 
     if (game_loop_free_camera) {
         return;
     }
+
+    /* The original places the texts on the screen's own pixels, and so they get small on a large screen. Here they are
+       placed on a screen of 640x480, or of another height, and brought to the size of the real one at the end. */
+    params_GetTextScale(&scale_x, &scale_y);
+    view_height = (int)(draw->view->height / scale_y);
 
     /* without a speech volume the subtitles cannot be switched */
     if (current_game.Volumes[VOICE_VOLUME] == 0) {
@@ -1852,10 +1869,9 @@ void __cdecl score_DrawPauseMenu(DRAW_MSG *draw, score_vars *sv)
             fonts_LayoutText(subtitles_font, text_layer, PAUSE_MAX_TEXT, buf, 0, 0);
             text_layer->width -= 2;
             if (item->text_id == GAME_TEXT_LEFT_ANSWER) {
-                text_layer->x = (float)(params_GetScreenWidth() * -50 / 640);
+                text_layer->x = -50.0f; /* params_GetScreenWidth() * -50 / 640 in the original */
             } else if (item->text_id == GAME_TEXT_RIGHT_ANSWER) {
-                text_layer->x = (float)(params_GetScreenWidth() * 50 / 640
-                                        - text_layer->offsets[text_layer->width].x);
+                text_layer->x = (float)(50 - text_layer->offsets[text_layer->width].x); /* as above */
             } else {
                 text_layer->x = (float)(-text_layer->offsets[text_layer->width].x / 2);
             }
@@ -1870,11 +1886,11 @@ void __cdecl score_DrawPauseMenu(DRAW_MSG *draw, score_vars *sv)
     if (block_end > 0) {
         /* the objectives go into the upper half of the view, the rest into the lower */
         y -= block_end;
-        value = (draw->view->height / 2 - block_end) / 2 + draw->view->height / 10;
+        value = (view_height / 2 - block_end) / 2 + view_height / 10;
         if (value < 16) {
             value = 16;
         }
-        value -= draw->view->height / 2;
+        value -= view_height / 2;
     }
 
     /* Bring the parts of a line side by side, now that the widths are known, and place the lines. */
@@ -1928,9 +1944,18 @@ void __cdecl score_DrawPauseMenu(DRAW_MSG *draw, score_vars *sv)
         if (block_end > 0 && (float)block_end > text_layer->y) {
             text_layer->y += (float)value;
         } else if (block_end > 0) {
-            text_layer->y += (float)((draw->view->height / 2 - y) / 2 - block_end);
+            text_layer->y += (float)((view_height / 2 - y) / 2 - block_end);
         } else {
             text_layer->y += (float)(-y / 2);
+        }
+
+        /* not in the original */
+        text_layer->x *= scale_x;
+        text_layer->y *= scale_y;
+        text_layer->scale_x *= scale_x;
+        text_layer->scale_y *= scale_y;
+        if (scale_x != 1.0f) {
+            text_layer->flags &= ~LAYER_POINT_SAMPLED; /* letters of uneven pixels otherwise */
         }
     }
 
