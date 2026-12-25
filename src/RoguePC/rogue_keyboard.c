@@ -601,6 +601,7 @@ int __cdecl rogue_keyboard_TranslateKey(UINT uVirtKey, UINT uScanCode)
     int shift;
 
     key_code = 0;
+    chars[0] = 0; /* not in the original: ToAscii may write the low byte alone */
     shift = rogue_keyboard_keydown[DIK_LSHIFT] | rogue_keyboard_keydown[DIK_RSHIFT];
     rogue_keyboard_vkey_state[VK_SHIFT] = (byte)shift;
     count = ToAscii(uVirtKey, uScanCode, rogue_keyboard_vkey_state, chars, 0);

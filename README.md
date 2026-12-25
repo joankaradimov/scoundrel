@@ -99,6 +99,8 @@ Good to know:
 Each change has its own commit, and a comment marks every changed place in the source.
 
 - **CD check:** you can turn it off with `SCOUNDREL_DISC_CHECK=OFF`. By default it is on.
+- **Enter and letter keys in the menus** did not work. `rogue_keyboard_TranslateKey` reads two bytes from `ToAscii`, but today's
+  Windows fills in only one. The original has this bug too.
 
 ## What the proof says
 
