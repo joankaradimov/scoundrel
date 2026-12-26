@@ -523,8 +523,10 @@ bool __fastcall mcmdPlayMacro(SYNTH_VOICE *svoice, MSTEP *cstep)
     svoice->child = macStart(id, svoice->allocId, (byte)key, (byte)(svoice->volume >> 16),
                              (byte)(svoice->panning >> 16), svoice->midi, svoice->midiSet, (ushort)cstep->para[1],
                              svoice->track, 0, svoice->vGroup);
-    /* note: where no voice was started, child is SND_ID_ERROR, and this writes behind the array */
-    synthVoice[svoice->child & 0xff].parent = svoice->id;
+    /* the test is not in the original: where no voice was started, it writes far behind the array */
+    if (svoice->child != SND_ID_ERROR) {
+        synthVoice[svoice->child & 0xff].parent = svoice->id;
+    }
     return false;
 }
 
@@ -636,8 +638,8 @@ bool __fastcall mcmdSetPriority(SYNTH_VOICE *svoice, MSTEP *cstep)
 bool __fastcall mcmdSendFlag(SYNTH_VOICE *svoice, MSTEP *cstep)
 {
     /* para[0]: bits 8 to 15 the flag's number, bits 16 to 23 its value */
-    /* note: unlike sndWriteFlag this does not keep the number below 16 */
-    flagTable[(byte)(cstep->para[0] >> 8)] = (byte)(cstep->para[0] >> 16);
+    /* the original does not keep the number below 16 here, as sndWriteFlag does */
+    flagTable[(byte)(cstep->para[0] >> 8) & 0xf] = (byte)(cstep->para[0] >> 16);
     return false;
 }
 

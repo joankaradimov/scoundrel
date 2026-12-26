@@ -5237,14 +5237,14 @@ extern uint toneup_tab[128];   /* 0x0063f510 */
 extern uint tonedown_tab[128];   /* 0x0063f710 */
 extern uint bendup_tab[769];   /* 0x0063f910 */
 extern uint benddown_tab[769];   /* 0x00640514 */
-extern float musyx_vol_tab[128];   /* 0x00641118 */
+extern float musyx_vol_tab[129];   /* 0x00641118, 128 in the original */
 extern float pan_center;   /* 0x00641318 = 0.7079f in .data */
 extern float pan_tab[3];   /* 0x0064131c */
 extern float pan_scale;   /* 0x00641328 = 2.38e-07f in .data */
 extern float mixPitchScale;   /* 0x00641340 = 0.00024414062f in .data */
 extern float mixRoundBias;   /* 0x00641354 = 12582912.0f in .data */
 extern float mixDpopDecay;   /* 0x00641358 = 0.98f in .data */
-extern float salVolumeTab[128];   /* 0x0064135c */
+extern float salVolumeTab[129];   /* 0x0064135c, 128 in the original */
 extern float salPanTab[3];   /* 0x0064155c */
 extern float salVolumeScale;   /* 0x00641568 = 32767.0f in .data */
 extern short mixOnes[4];   /* 0x0064156c */

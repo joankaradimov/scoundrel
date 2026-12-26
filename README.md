@@ -202,6 +202,9 @@ Each change has its own commit, and a comment marks every changed place in the s
 - **Mixing the sound:** the original mixes with MMX instructions, and without them in another way. MMX is out of date, and
   today's compilers write fast code by themselves. Now the mixer is plain C, and the compiler may optimize that one file. It
   gives the same values as the original. Mixing takes about one percent of the time of one processor core.
+- **Ends of tables in MusyX:** in four places MusyX went past the end of a table. At full volume it read one number too many
+  and multiplied it by 0, and two commands of its sound scripts could write behind a table. Now two tables have one entry more,
+  and the commands check first. None of this can be heard.
 - **C runtime:** the game now has that of Visual Studio, not the one of 1998. All functions that the game uses were called in
   both with the same values. Where that showed a difference that could matter to the game, `lib/runtime.c` keeps the old way.
 - **`IFORCE2.DLL` and `DINPUT.DLL`:** the original does not start without them. Now the game loads them when it needs them.

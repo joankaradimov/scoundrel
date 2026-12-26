@@ -150,7 +150,7 @@ void __cdecl CalcBus(float *volA, float *volB, uint vol, uint pan)
     index = vol >> 16;
     /* note: the volume's fraction is read as a float's bits and not converted, which makes it a
        number next to 0: the gain is the table's entry, not interpolated. At SND_VOL_MAX the entry
-       behind it is past the table's end (the original has a 0.7079f there), multiplied by 0 */
+       behind it is the one the original's table does not have, multiplied by 0 */
     fraction.bits = vol & 0xffff;
     gain = (musyx_vol_tab[index + 1] - musyx_vol_tab[index]) * (fraction.value / 65536.0f) + musyx_vol_tab[index];
 

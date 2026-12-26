@@ -253,7 +253,7 @@ void __fastcall salCalcVolume(float *mix0, float *mix1, float *mix2, float *mix3
     if (vol > SND_VOL_MAX) {
         vol = SND_VOL_MAX;
     }
-    /* note: at SND_VOL_MAX the entry behind the volume's is past the table's end, multiplied by 0 */
+    /* note: at SND_VOL_MAX the entry behind the volume's is the one the original does not have, multiplied by 0 */
     idx = vol >> 16;
     frac = (float)(vol & 0xffff) * (1.0f / 65536.0f);
     level = (1.0f - frac) * salVolumeTab[idx] + frac * salVolumeTab[idx + 1];
