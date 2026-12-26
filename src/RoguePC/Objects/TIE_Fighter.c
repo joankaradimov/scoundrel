@@ -944,8 +944,8 @@ void __cdecl tie_fighter_UpdateFall(TIE_OBJECT_VARS *tie, float dt)
                              ? TIE_STATE_SPLASHED
                              : TIE_STATE_CRASHED;
         }
-        /* note: SpinSpeed degrees in each update, however long the step is */
-        hal_quat_SetAxisAngle(&spin, &tie->SpinAxis, -tie->SpinSpeed);
+        /* SpinSpeed degrees in 1/30 second; in the original in each update, however long the step is */
+        hal_quat_SetAxisAngle(&spin, &tie->SpinAxis, -tie->SpinSpeed * frame_time_Frames(dt));
         hal_quat_RotateVector(&spin, &tie->common.dir, &rotated);
         tie->common.dir = rotated;
         hal_quat_RotateVector(&spin, &tie->common.down, &rotated);

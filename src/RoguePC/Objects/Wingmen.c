@@ -1565,16 +1565,17 @@ void __cdecl wingmen_CreateCrashSmoke(WINGMAN_OBJECT_VARS *wman)
 
 /* Moves a wingman that was shot down for dt seconds, and sets his model's matrix.
    Falling: he gains 1.2 a second of speed downwards; while his nose is less than 22.5 degrees below
-   the horizon, each update turns him by 2 degrees about the world's z axis, which drops the nose or
+   the horizon, each 1/30 second turns him by 2 degrees about the world's z axis, which drops the nose or
    lifts it by his heading, and then drops it by 0.6 degrees. On the ground he starts to slide, and his
    engine sound and his shadow are deleted.
-   Sliding, or in any other state: he follows the ground, slows down by 4% an update, or by 10%
+   Sliding, or in any other state: he follows the ground, slows down by 4% in 1/30 second, or by 10%
    where he comes higher up than highest_y, and tilts toward ground.normal, which has half the ground's
-   slope, by up to 5 degrees an update while he is more than 2 degrees off it, with a crash sound every
+   slope, by up to 5 degrees in 1/30 second while he is more than 2 degrees off it, with a crash sound every
    half second. When 3 seconds have passed since the impact or since he last ran into an object, he
    stays where he is as a wreck, with the sound of an explosion, and his level record gets his place and
    angles, unless a generator made him.
-   The first object found in his way gets 10 of damage. Always returns 0. */
+   The first object found in his way gets 10 of damage. Always returns 0.
+   In the original these turns and the slowing down belong to each update, however short dt is. */
 int __cdecl wingmen_UpdateCrash(WINGMAN_OBJECT_VARS *wman, float dt)
 {
     obj_common *common;
@@ -1588,7 +1589,9 @@ int __cdecl wingmen_UpdateCrash(WINGMAN_OBJECT_VARS *wman, float dt)
     hal_quat rot;
     float ground_y;
     float angle;
+    float frames; /* how many thirtieths of a second dt is */
 
+    frames = frame_time_Frames(dt);
     /* y points down */
     down.x = 0.0f;
     down.y = 1.0f;
@@ -1601,9 +1604,9 @@ int __cdecl wingmen_UpdateCrash(WINGMAN_OBJECT_VARS *wman, float dt)
         if (angle > 67.5f) {
             hal_vec_Cross(&pitch_axis, &wman->common.dir, &down);
             if (hal_vec_Length(&pitch_axis) > 0.0001f) {
-                hal_quat_SetCardinalAxisAngle(&spin, CARDINAL_AXIS_Z, 2.0f);
+                hal_quat_SetCardinalAxisAngle(&spin, CARDINAL_AXIS_Z, 2.0f * frames);
                 /* always 0.6: the angle is above 67.5 here */
-                hal_quat_SetAxisAngleNormalized(&pitch, &pitch_axis, angle > 0.6f ? 0.6f : angle);
+                hal_quat_SetAxisAngleNormalized(&pitch, &pitch_axis, (angle > 0.6f ? 0.6f : angle) * frames);
                 hal_quat_Multiply(&pitch, &spin, &rot);
                 hal_quat_RotateVector(&rot, &wman->common.dir, &wman->common.dir);
                 hal_quat_RotateVector(&rot, &wman->common.down, &wman->common.down);
@@ -1642,26 +1645,26 @@ int __cdecl wingmen_UpdateCrash(WINGMAN_OBJECT_VARS *wman, float dt)
             common->pos.y = hmap_GetHeight(common->pos.x, common->pos.z, &hmap_reserved, &ground) - wman->ground_offset;
             if (common->pos.y < wman->highest_y) {
                 /* until slide_time, which a collision sets back to 0, is 2 seconds, he turns about his own
-                   vertical axis too, by 2 degrees in such an update */
+                   vertical axis too, by 2 degrees in 1/30 second */
                 if (wman->slide_time < 2.0f) {
-                    hal_quat_SetAxisAngle(&rot, &wman->common.down, 2.0f);
+                    hal_quat_SetAxisAngle(&rot, &wman->common.down, 2.0f * frames);
                     hal_quat_RotateVector(&rot, &wman->common.dir, &wman->common.dir);
                     hal_quat_RotateVector(&rot, &wman->common.down, &wman->common.down);
                     obj_common_Orthonormalize(&wman->common);
                 }
                 wman->highest_y = common->pos.y;
-                common->vel.x *= 0.9f;
-                common->vel.z *= 0.9f;
+                common->vel.x *= frame_time_Keep(0.9f, dt);
+                common->vel.z *= frame_time_Keep(0.9f, dt);
             } else {
-                common->vel.x *= 0.96f;
-                common->vel.z *= 0.96f;
+                common->vel.x *= frame_time_Keep(0.96f, dt);
+                common->vel.z *= frame_time_Keep(0.96f, dt);
             }
 
             angle = hal_Acos(hal_vec_Dot(&ground.normal, &wman->common.down)) * DEG_PER_RAD;
             if (angle > 2.0f) {
                 hal_vec_Cross(&tilt_axis, &wman->common.down, &ground.normal);
                 if (hal_vec_Length(&tilt_axis) > 0.0001f) {
-                    hal_quat_SetAxisAngleNormalized(&rot, &tilt_axis, angle > 5.0f ? 5.0f : angle);
+                    hal_quat_SetAxisAngleNormalized(&rot, &tilt_axis, angle > 5.0f * frames ? 5.0f * frames : angle);
                     hal_quat_RotateVector(&rot, &wman->common.dir, &wman->common.dir);
                     hal_quat_RotateVector(&rot, &wman->common.down, &wman->common.down);
                     obj_common_Orthonormalize(&wman->common);

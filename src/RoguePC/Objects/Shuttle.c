@@ -1169,8 +1169,8 @@ void __cdecl shuttle_UpdateFall(SHUTTLE_OBJECT_VARS *shuttle, float dt)
             shuttle->common.pos.y = ground_y;
             shuttle->State = SHUTTLE_STATE_CRASHED;
         }
-        /* note: SpinSpeed degrees in each update, however long the step is */
-        hal_quat_SetAxisAngle(&spin, &shuttle->SpinAxis, -shuttle->SpinSpeed);
+        /* SpinSpeed degrees in 1/30 second; in the original in each update, however long the step is */
+        hal_quat_SetAxisAngle(&spin, &shuttle->SpinAxis, -shuttle->SpinSpeed * frame_time_Frames(dt));
         hal_quat_RotateVector(&spin, &shuttle->common.dir, &rotated);
         shuttle->common.dir = rotated;
         hal_quat_RotateVector(&spin, &shuttle->common.down, &rotated);

@@ -1822,7 +1822,10 @@ bool __cdecl train_UpdateFall(TRAIN_OBJECT_VARS *train, float dt)
     hal_quat quat;
     float angle;
     float ground_y;
+    float frames; /* how many thirtieths of a second dt is */
 
+    /* the original turns the car and adds FallSpeed by a whole step in each call, however short dt is */
+    frames = frame_time_Frames(dt);
     world_down.x = 0.0f;
     world_down.y = 1.0f;
     world_down.z = 0.0f;
@@ -1835,12 +1838,12 @@ bool __cdecl train_UpdateFall(TRAIN_OBJECT_VARS *train, float dt)
                turns by less than is asked for here, 5 degrees at most: by half a degree where angle is 6 */
             /* note: an arccosine is never negative, so the first branch is not taken */
             if (angle < 0.0f) {
-                hal_quat_SetAxisAngle(&tilt_quat, &vec, angle < -5.0f ? -5.0f : angle);
+                hal_quat_SetAxisAngle(&tilt_quat, &vec, (angle < -5.0f ? -5.0f : angle) * frames);
             } else if (angle > 0.0f) {
-                hal_quat_SetAxisAngle(&tilt_quat, &vec, angle > 5.0f ? 5.0f : angle);
+                hal_quat_SetAxisAngle(&tilt_quat, &vec, (angle > 5.0f ? 5.0f : angle) * frames);
             }
-            /* FallSpin is the turn of one call, in degrees, and grows by 10 a second */
-            hal_quat_SetCardinalAxisAngle(&spin_quat, train->FallSpinAxis, train->FallSpin);
+            /* FallSpin is the turn of 1/30 second, in degrees, and grows by 10 a second */
+            hal_quat_SetCardinalAxisAngle(&spin_quat, train->FallSpinAxis, train->FallSpin * frames);
             train->FallSpin = 10.0f * dt + train->FallSpin;
             hal_quat_Multiply(&spin_quat, &tilt_quat, &quat);
             hal_quat_RotateVector(&quat, &train->common.dir, &vec);
@@ -1851,9 +1854,9 @@ bool __cdecl train_UpdateFall(TRAIN_OBJECT_VARS *train, float dt)
         }
     }
 
-    /* note: FallSpeed, which grows by 0.6 a second, is added whole in each call, whatever dt is */
+    /* FallSpeed, which grows by 0.6 a second, is added in each 1/30 second */
     train->FallSpeed = 0.6f * dt + train->FallSpeed;
-    train->common.vel.y += train->FallSpeed;
+    train->common.vel.y += train->FallSpeed * frames;
     train->common.pos.x = train->common.vel.x * dt + train->common.pos.x;
     train->common.pos.y = train->common.vel.y * dt + train->common.pos.y;
     train->common.pos.z = train->common.vel.z * dt + train->common.pos.z;

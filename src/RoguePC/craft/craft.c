@@ -2057,8 +2057,9 @@ void __cdecl craft_LevelOnGround(player_craft *cv)
 }
 
 /* Moves a craft that craft_Crash has sent down, for dt seconds: its nose drops until its dir.y is 0.5,
-   it rolls about its direction at hit_roll_decay degrees a second, which grows by 2 an update up to
-   180 either way, and it flies on along its direction, 1% faster each update. It explodes when
+   it rolls about its direction at hit_roll_decay degrees a second, which grows by 2 in 1/30 second up to
+   180 either way, and it flies on along its direction, 1% faster in 1/30 second (in the original both in
+   each update, however short that is). It explodes when
    crash_timer runs out or when it runs into the ground or an object; on the ground it is laid level
    first, unless that is a liquid. */
 void __cdecl craft_UpdateCrash(player_craft *cv, float dt)
@@ -2088,7 +2089,7 @@ void __cdecl craft_UpdateCrash(player_craft *cv, float dt)
     cv->common.vel.x = cv->speed * cv->common.dir.x;
     cv->common.vel.y = cv->speed * cv->common.dir.y;
     cv->common.vel.z = cv->speed * cv->common.dir.z;
-    cv->speed *= 1.01f;
+    cv->speed *= frame_time_Keep(1.01f, dt);
     rsmath_AddScaledVec(&cv->common.pos, &cv->common.pos, dt, &cv->common.vel);
     matrix->pos[0] = cv->common.pos.x;
     matrix->pos[1] = cv->common.pos.y;
@@ -2129,12 +2130,12 @@ void __cdecl craft_UpdateCrash(player_craft *cv, float dt)
         break;
     default:
         if (cv->hit_roll_decay > 0.0f) {
-            cv->hit_roll_decay += 2.0f;
+            cv->hit_roll_decay += 2.0f * frame_time_Frames(dt);
             if (cv->hit_roll_decay > 180.0f) {
                 cv->hit_roll_decay = 180.0f;
             }
         } else {
-            cv->hit_roll_decay -= 2.0f;
+            cv->hit_roll_decay -= 2.0f * frame_time_Frames(dt);
             if (cv->hit_roll_decay < -180.0f) {
                 cv->hit_roll_decay = -180.0f;
             }
@@ -2149,8 +2150,8 @@ void __cdecl craft_UpdateCrash(player_craft *cv, float dt)
 
 /* Moves a craft that craft_Explode has blown up, for dt seconds, until state_timer runs out: then it
    hides the craft and has craft_Die mark it dead. Until then the wreck slides on above the ground, a
-   quarter slower each update, until it is slower than 0.025, and an orbiting camera's pan slows
-   down to a stop. */
+   quarter slower after each 1/30 second, until it is slower than 0.025, and an orbiting camera's pan slows
+   down to a stop. In the original both get slower in each update, however short that is. */
 void __cdecl craft_UpdateExplosion(player_craft *cv, float dt)
 {
     hal_matrix *matrix = &players[cv->player].craft.matrix;
@@ -2167,7 +2168,7 @@ void __cdecl craft_UpdateExplosion(player_craft *cv, float dt)
     if (cv->common.vel.x > 0.0f || cv->common.vel.z > 0.0f) {
         cv->common.pos.x += cv->common.vel.x * dt;
         cv->common.pos.z += cv->common.vel.z * dt;
-        rsmath_ScaleVec(&cv->common.vel, 0.75f, &cv->common.vel);
+        rsmath_ScaleVec(&cv->common.vel, frame_time_Keep(0.75f, dt), &cv->common.vel);
         if (hal_vec_Length(&cv->common.vel) < 0.025f) {
             cv->common.vel.x = 0.0f;
             cv->common.vel.y = 0.0f;
@@ -2188,12 +2189,12 @@ void __cdecl craft_UpdateExplosion(player_craft *cv, float dt)
 
     if (viewports[cv->player].cam->mode == CAMERA_MODE_ORBIT) {
         if (viewports[cv->player].cam->pan_speed < 0.0f) {
-            viewports[cv->player].cam->pan_speed += 0.5f;
+            viewports[cv->player].cam->pan_speed += 0.5f * frame_time_Frames(dt);
             if (viewports[cv->player].cam->pan_speed > 0.0f) {
                 viewports[cv->player].cam->pan_speed = 0.0f;
             }
         } else {
-            viewports[cv->player].cam->pan_speed -= 0.5f;
+            viewports[cv->player].cam->pan_speed -= 0.5f * frame_time_Frames(dt);
             if (viewports[cv->player].cam->pan_speed < 0.0f) {
                 viewports[cv->player].cam->pan_speed = 0.0f;
             }
