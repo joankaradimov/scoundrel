@@ -25,6 +25,21 @@ void __cdecl math_utility_PlaceOnSplineUpright(hal_spline *spline, hal_vec3 *off
     rot->z = 0.0f;
 }
 
+/* Not in the original. Returns the roll of something that banks into a curve, a frame after it had the roll last. change
+   is what the curve adds in this frame, and a part of the roll dies away. In the original that is a sixteenth in each
+   frame, however short it is, so that at a high frame rate hardly anything rolls. Here it goes by the time of the frame,
+   and change gets the weight with which a steady curve ends at the same roll as with frames of 1/30 second. */
+float __cdecl math_utility_Bank(float last, float change)
+{
+    float frames = frame_time_Frames(frame_time_GetStep());
+    float keep = frame_time_Keep(0.9375f, frame_time_GetStep());
+
+    if (frames > 0.0f) {
+        change *= 15.0f * (1.0f - keep) / frames;
+    }
+    return change + last * keep;
+}
+
 /* Puts pos and rot on the spline at t, which is first moved from 0 to 1 into 0.001 to 1: pos gets the point
    plus offset, rot the tangent's pitch and heading and a roll, in degrees. rot is read too, for the
    heading and the roll of the last call: the new roll is the last one plus bank times the change of
@@ -92,8 +107,7 @@ void __cdecl math_utility_PlaceOnSpline(hal_spline *spline, hal_vec3 *offset, ha
     if (roll < -180.0f) {
         roll += 360.0f;
     }
-    roll = roll * bank + rot->z;
-    rot->z = roll * 0.9375f;
+    rot->z = math_utility_Bank(rot->z, roll * bank); /* the original: (roll * bank + rot->z) * 0.9375f */
 }
 
 /* Quadratic ease-in and ease-out of t, clamped to 0 to 1. */

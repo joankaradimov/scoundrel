@@ -1557,8 +1557,9 @@ cut_short:
     if (turn < -180.0f) {
         turn += 360.0f;
     }
-    turn = hangar_state == HANGAR_ARRIVE ? 0.0f : turn * 0.5f + hangar_cam_roll;
-    hangar_cam_roll = first_frame ? 0.0f : turn * 337.5f / 360.0f;
+    /* the original adds the last roll to turn * 0.5f here, and takes 337.5f / 360.0f of the sum below */
+    turn = hangar_state == HANGAR_ARRIVE ? 0.0f : math_utility_Bank(hangar_cam_roll, turn * 0.5f);
+    hangar_cam_roll = first_frame ? 0.0f : turn;
 
     hal_mtx_SetIdentity(&cam);
     hal_mtx_RotateZ(&cam, hangar_cam_roll);

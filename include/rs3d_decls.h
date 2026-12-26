@@ -538,6 +538,7 @@ int __cdecl main_frontend_GetLevelRow(uchar level);   /* 0x43d4f4 */
 float __cdecl main_frontend_GetFrameTime(void);   /* 0x43d4fb */
 void __cdecl math_utility_PlaceOnSplineStart(hal_spline *spline, hal_vec3 *offset, hal_vec3 *pos);   /* 0x43d5b0 */
 void __cdecl math_utility_PlaceOnSplineUpright(hal_spline *spline, hal_vec3 *offset, hal_vec3 *pos, hal_vec3 *rot, float t);   /* 0x43d5f5 */
+float __cdecl math_utility_Bank(float last, float change);   /* not in the original */
 void __cdecl math_utility_PlaceOnSpline(hal_spline *spline, hal_vec3 *offset, hal_vec3 *pos, hal_vec3 *rot, float bank, float unused, float t);   /* 0x43d62a */
 float __cdecl math_utility_EaseInOut(float t);   /* 0x43d9c4 */
 bool __cdecl math_utility_IsBoxVisible(hal_view *view, hal_matrix *m, hal_vec3 *min, hal_vec3 *max, bool edges_only, char *name);   /* 0x43da43 */

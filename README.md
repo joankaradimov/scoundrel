@@ -172,7 +172,7 @@ Each change has its own commit, and a comment marks every changed place in the s
   - loops, the jolt of a hit, the turning of the AT-ST, the sway of the cockpit, the camera's lean into a turn, and the damage
     from scraping along something. At a high rate, a gentle push of the stick did nothing, and a craft that touched the ground
     was thrown up steeply.
-  - the weaving and bobbing of enemies, and the hovering of probe droids
+  - the weaving and bobbing of enemies, the hovering of probe droids, and how far fighters lean into a curve
   - lasers: your own fired faster the more frames there were, those of enemies a little, and the V-wing's hardly ever overheated
   - missiles, which turned less and fell faster, the end of a laser shot, and the smoke of explosions
   - craft and vehicles that fall, spin or slide after they are shot down
