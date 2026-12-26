@@ -1775,9 +1775,20 @@ bool __fastcall hal_d3d_ExecuteDisplayList(uchar *dl)
                 if (!(d3d.state & HAL_D3D_ALPHA_BLEND)) {
                     hal_d3d_DisableBlend();
                 }
+                if (!d3d.has_alpha_test) { /* not in the original: the test that case 1 turns on; the material's
+                                              command does it where has_alpha_test is set */
+                    d3d.device->lpVtbl->SetRenderState(d3d.device, D3DRENDERSTATE_ALPHATESTENABLE, 0);
+                }
                 break;
             case 1:
                 hal_d3d_EnableBlend();
+                /* Not in the original: leaves out the dots that are fully transparent. Blending in software makes
+                   even those one step of 16-bit colour darker. has_alpha_test is not asked: the software device
+                   says it cannot do the test, but does it. With invert_alpha, 0 is opaque. */
+                if (!d3d.invert_alpha) {
+                    d3d.device->lpVtbl->SetRenderState(d3d.device, D3DRENDERSTATE_ALPHAFUNC, D3DCMP_GREATER);
+                    d3d.device->lpVtbl->SetRenderState(d3d.device, D3DRENDERSTATE_ALPHATESTENABLE, 1);
+                }
                 break;
             case 2:
                 if (!d3d.no_blend_factors) {

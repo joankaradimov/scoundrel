@@ -157,6 +157,10 @@ Each change has its own commit, and a comment marks every changed place in the s
 - **Displays, subtitles and pause menu:** the radar and the other displays keep their shape on every screen and stay near its
   corners. The subtitles and the pause menu grow with the screen. In the original, their letters have the same number of
   pixels at every size and are tiny on a large screen.
+- **Squares around the displays:** when the game was drawn without the graphics card, a slightly darker, greenish square could
+  be seen around the radar and the other displays, and dark boxes around the letters of the score screen. The empty part of
+  these pictures is fully transparent, but drawing it still made what is behind it one step darker. Now the game leaves out
+  what is fully transparent.
 - **Briefing room, hangar and opening text:** in the original they always have 640x480 pixels. Now they have the size that is
   chosen for the missions, and show more at the sides on a wide screen. Their letters and pictures grow with the screen. If the
   chosen size is smaller than 640x480, they stay at 640x480.
