@@ -6290,6 +6290,8 @@ extern D3DTLVERTEX hal_d3d_primverts[4];   /* 0x006d1520 */
 extern boot_display_mode *hal_d3d_modelist;   /* 0x006d15a0 */
 extern boot_display_mode hal_d3d_modes[4][255];   /* 0x006d15a8, 32 for each in the original */
 extern uint hal_d3d_max_screen;   /* not in the original */
+extern ushort hal_d3d_desktop_width;   /* not in the original */
+extern ushort hal_d3d_desktop_height;   /* not in the original */
 extern short hal_d3d_sorttri_cur;   /* 0x006d18a8 */
 extern short hal_d3d_sorttri_prev;   /* 0x006d18aa */
 extern short hal_d3d_sorttri_num;   /* 0x006d18ac */

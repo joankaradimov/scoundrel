@@ -554,7 +554,8 @@ void __cdecl AddResMode(int width, int height)
 }
 
 /* Not in the original, which takes only the nine sizes of ResModes. Fills UsableResModes with the sizes the display device
-   offers in the screen's depth: the original's, and every other from 640x480 up. */
+   offers in the screen's depth: the original's, and every other from 640x480 up. The size that the screen has in Windows
+   becomes the default, if it is one of them; in the original the default is always 640x480. */
 void __cdecl FindResModes(void)
 {
     boot_display_mode *mode;
@@ -572,6 +573,11 @@ void __cdecl FindResModes(void)
         }
         if (ResModes[j].Width != 0 || (mode->width >= 640 && mode->height >= 480))
             AddResMode(mode->width, mode->height);
+    }
+    for (i = 0; i < NumResModes; i++) {
+        if (UsableResModes[i].Width == hal_d3d_desktop_width && UsableResModes[i].Height == hal_d3d_desktop_height
+            && UsableResModes[i].Mode > RES_640X400)
+            VideoDefaults[RESOLUTION] = UsableResModes[i].Mode;
     }
 }
 

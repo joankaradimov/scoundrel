@@ -51,6 +51,7 @@
 bool __fastcall hal_InitDirectDraw(uchar driver, bool unused, uchar driver_index)
 {
     HRESULT hr;
+    DDSURFACEDESC2 desktop;
 
     switch (driver) {
     case HAL_DRIVER_GLIDE:
@@ -71,6 +72,14 @@ bool __fastcall hal_InitDirectDraw(uchar driver, bool unused, uchar driver_index
         /* the cast: QueryInterface takes the address of any interface pointer as a void ** */
         hr = hal_d3d_ddraw1->lpVtbl->QueryInterface(hal_d3d_ddraw1, &IID_IDirectDraw4, (void **)&hal_d3d_ddraw);
         if (hr == DD_OK) {
+            /* not in the original: FindResModes makes this size the one that a new player starts with */
+            memset(&desktop, 0, sizeof(desktop));
+            desktop.dwSize = sizeof(desktop);
+            if (hal_d3d_ddraw->lpVtbl->GetDisplayMode(hal_d3d_ddraw, &desktop) == DD_OK) {
+                hal_d3d_desktop_width = (ushort)desktop.dwWidth;
+                hal_d3d_desktop_height = (ushort)desktop.dwHeight;
+                log_printf("The screen has %dx%d pixels.\n", hal_d3d_desktop_width, hal_d3d_desktop_height);
+            }
             hr = hal_d3d_ddraw->lpVtbl->GetDeviceIdentifier(hal_d3d_ddraw, &hal_d3d_device_identifier, 0);
             if (hr == DD_OK) {
                 hal_d3d_ddhwcaps.dwSize = sizeof(DDCAPS);

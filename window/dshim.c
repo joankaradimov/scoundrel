@@ -58,6 +58,7 @@ static HRESULT (WINAPI *d_surface)(LPDIRECTDRAW4, LPDDSURFACEDESC2, LPDIRECTDRAW
 static HRESULT (WINAPI *d_modes)(LPDIRECTDRAW4, DWORD, LPDDSURFACEDESC2, LPVOID, LPDDENUMMODESCALLBACK2);
 static HRESULT (WINAPI *d_setmode)(LPDIRECTDRAW4, DWORD, DWORD, DWORD, DWORD, DWORD);
 static HRESULT (WINAPI *d_restore)(LPDIRECTDRAW4);
+static HRESULT (WINAPI *d_getmode)(LPDIRECTDRAW4, LPDDSURFACEDESC2);
 static HRESULT (WINAPI *t_device)(LPDIRECT3D3, REFCLSID, LPDIRECTDRAWSURFACE4, LPDIRECT3DDEVICE3 *, LPUNKNOWN);
 static HRESULT (WINAPI *t_z)(LPDIRECT3D3, REFCLSID, LPD3DENUMPIXELFORMATSCALLBACK, LPVOID);
 
@@ -255,6 +256,18 @@ static HRESULT WINAPI my_setmode(LPDIRECTDRAW4 d, DWORD w, DWORD h, DWORD bits, 
     say("mode %lux%lux%lu, shown at %d,%d %dx%d", w, h, bits, x + out_x, y + out_y, out_w, out_h);
     return DD_OK;
 }
+/* The game asks for the screen's size before it sets one, and gives it to a new player. A window that covers the screen has the
+   screen's; another window begins with 640x480. */
+static HRESULT WINAPI my_getmode(LPDIRECTDRAW4 d, LPDDSURFACEDESC2 m)
+{
+    const int all = getenv("DSHIM_FULL") && atoi(getenv("DSHIM_FULL"));
+    m->dwFlags = DDSD_WIDTH | DDSD_HEIGHT | DDSD_PIXELFORMAT | DDSD_PITCH | DDSD_REFRESHRATE;
+    m->dwWidth = all ? GetSystemMetrics(SM_CXSCREEN) : width;
+    m->dwHeight = all ? GetSystemMetrics(SM_CYSCREEN) : height;
+    m->lPitch = m->dwWidth * 2; m->dwRefreshRate = 60;
+    format(&m->ddpfPixelFormat, 16);
+    return DD_OK;
+}
 static HRESULT WINAPI my_restore(LPDIRECTDRAW4 d) { say("mode restored"); return DD_OK; }
 
 static HRESULT WINAPI my_device(LPDIRECT3D3 t, REFCLSID kind, LPDIRECTDRAWSURFACE4 on, LPDIRECT3DDEVICE3 *out, LPUNKNOWN outer)
@@ -294,6 +307,7 @@ static void hook_draw(LPDIRECTDRAW4 d)
     HOOK(v, QueryInterface, d_query, my_query);
     HOOK(v, GetCaps, d_caps, my_caps); HOOK(v, SetCooperativeLevel, d_level, my_level); HOOK(v, CreateSurface, d_surface, my_surface);
     HOOK(v, EnumDisplayModes, d_modes, my_modes); HOOK(v, SetDisplayMode, d_setmode, my_setmode); HOOK(v, RestoreDisplayMode, d_restore, my_restore);
+    HOOK(v, GetDisplayMode, d_getmode, my_getmode);
 }
 static HRESULT WINAPI my_query(LPDIRECTDRAW4 d, REFIID id, LPVOID *out)
 {

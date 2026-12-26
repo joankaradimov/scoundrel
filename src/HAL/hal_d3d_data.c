@@ -97,6 +97,8 @@ D3DTLVERTEX hal_d3d_primverts[4];
 boot_display_mode *hal_d3d_modelist;
 boot_display_mode hal_d3d_modes[4][255];
 uint hal_d3d_max_screen = 2048;
+ushort hal_d3d_desktop_width; /* the two are not in the original: the screen's size before the game changes it */
+ushort hal_d3d_desktop_height;
 short hal_d3d_sorttri_cur;
 short hal_d3d_sorttri_prev;
 short hal_d3d_sorttri_num;

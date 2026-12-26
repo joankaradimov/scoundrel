@@ -141,6 +141,9 @@ Each change has its own commit, and a comment marks every changed place in the s
   that the graphics card has. Direct3D 6 does not draw pictures with more than 2048 pixels in width or height. The game
   removes this limit from Windows' `d3dim.dll` in its own memory; the file does not change. If the place is not found there,
   larger sizes are not offered.
+- **Size at the start:** in the original, a new player starts with 640x480. Now they start with the size the screen has at that
+  moment, if the game offers it. Players who already have a file keep the size saved in it. In the plain window version it
+  is still 640x480.
 - **Display scaling:** where Windows' display settings enlarge everything, for example to 125%, Windows also enlarges the
   original's full-screen picture at many sizes. Its right and lower parts are then not on the screen. Now the game tells
   Windows that it does not need this.
