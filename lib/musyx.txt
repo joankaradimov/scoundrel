@@ -2643,269 +2643,276 @@ ref 0059cfd3 a _mixInterpCoefsFloat c
 ref 0059cfdb a _mixInterpCoefsFloat 8
 ref 0059cfe3 a _mixInterpCoefsFloat 4
 ref 0059cfeb a _mixInterpCoefsFloat 0
-use _sndActive d
-use _FLOAT_005e2efc d
-use _tmpEmitter d
-use _FLOAT_005e2e30 d
-use _emitterList d
-use _listenerList d
-use _FLOAT_005e2e2c d
-use _DOUBLE_005e2e70 d
-use _FLOAT_005e2f04 d
-use _FLOAT_005e2f00 d
-use _FLOAT_005e2f08 d
-use _startGroupNum d
-use _startListNumnum d
-use _runListNum d
-use _startGroup d
-use _runList d
-use _startListNum d
-use _FLOAT_005e2f10 d
-use _FLOAT_005e2f0c d
-use _last_rnd d
-use _sndSintab d
-use _synthTicksPerSecond d
-use _midi_ctrl d
-use _fx_ctrl d
-use _midi_lastNote d
-use _fx_lastNote d
-use _midi_portstate d
-use _fx_portstate d
-use _keymapNum d
-use _DAT_007d1764 d
-use _keymapTable d
-use _DAT_007d1768 d
-use _DAT_007d176c d
-use _DAT_007d1758 d
-use _DAT_007d175c d
-use _layerNum d
-use _DAT_007cd804 d
-use _layerTable d
-use _DAT_007cd808 d
-use _DAT_007cd80c d
-use _DAT_007cd806 d
-use _DAT_007cd7f8 d
-use _DAT_007cd7fc d
-use _curveNum d
-use _DAT_007d0e64 d
-use _curveTable d
-use _DAT_007d0e68 d
-use _DAT_007d0e6c d
-use _DAT_007d0e58 d
-use _DAT_007d0e5c d
-use _sampleNum d
-use _DAT_007ce008 d
-use _sampleTable d
-use _DAT_007ce004 d
-use _fxNum d
-use _fxTable d
-use _macroGroupNum d
-use _macroNum d
-use _macroGroupStart d
-use _DAT_007d83a4 d
-use _macroTable d
-use _DAT_007d83a8 d
-use _DAT_007d83ac d
-use _DAT_007d8398 d
-use _DAT_007d839c d
-use _DAT_006e190c d
-use _DAT_006e14a8 d
-use _DAT_006e147c d
-use _DAT_006e1478 d
-use _PTR_006e1470 d
-use _DAT_006e18d8 d
-use _DAT_006e18d0 d
-use _DAT_006e193c d
-use _DAT_006e1938 d
-use _DAT_006e14bc d
-use _DAT_006e14b8 d
-use _PTR_006e1910 d
-use _DAT_006e1934 d
-use _DAT_006e1930 d
-use _PTR_006e1928 d
-use _DAT_006e14c4 d
-use _DAT_006e14c0 d
-use _DAT_006e14b0 d
-use _fxKey d
-use _SYNTH_VOICE_ARRAY_007d1f80 d
-use _vidList d
-use _vidFreeList d
-use _nextVid d
-use _allocBlocked d
-use _sfxVoiceNum d
-use _musicVoiceNum d
-use _voiceNum d
-use _deltaTime d
-use _flagTable d
-use _UINT_006e1488 d
-use _DAT_006e1490 d
-use _DAT_006e1494 d
-use _DAT_006e148c d
-use _outputBlockFrames d
-use _mixFrq d
-use _synthMasterFader d
-use _synthTrackVolume d
-use _monoMode d
-use _cstep d
-use _DAT_006e18e4 d
-use _DAT_007de908 d
-use _vidTable d
-use _sndPlayBackInfo d
-use _revDelayLine d
-use _seqInstance d
-use _nextPublicId d
-use _freeNotes d
-use _curSeq d
-use _curSet d
-use _curFadeOut d
-use _notePool d
-use _groupStackDepth d
-use _groupStack d
-use _secondaryBuffer d
-use _restoreErrors d
-use _outputPaused d
-use _writeOffset d
-use _secondaryBufferCaps d
-use _writeAheadBytes d
-use _primaryFormat d
-use _mixBuffer d
-use _lockBytes2 d
-use _lockPtr2 d
-use _lockBytes1 d
-use _lockPtr1 d
-use _writeErrors d
-use _streamTicks d
-use _synthTicks d
-use _seqTicks d
-use __imp__QueryPerformanceCounter@4 d
-use _lastServiceTick d
-use _serviceInterval d
-use _outputActive d
-use _emitterTicks d
-use _outputFrameBytes d
-use _framesToMix d
-use _maxFramesToMix d
-use _salMix0Voice d
-use _totalFramesMixed d
-use _serviceSemaphore d
-use __imp__WaitForSingleObject@8 d
-use _irqSemaphore d
-use _fpuInitPending d
-use __imp__ReleaseSemaphore@12 d
-use _fpuControlWord d
-use _notifyEvents d
-use _notifyCount d
-use __imp__WaitForMultipleObjects@16 d
-use __imp__CreateSemaphoreA@16 d
-use _secondaryBufferNotify d
-use _IID_IDirectSoundNotify d
-use _useNotify d
-use _FLOAT_005e2f14 d
-use _notifyPositions d
-use __imp__CreateEventA@16 d
-use __imp__CloseHandle@4 d
-use _callbackThreadId d
-use __imp__CreateThread@24 d
-use _callbackThread d
-use _timerPeriod d
-use __imp__timeBeginPeriod@4 d
-use __imp__timeSetEvent@20 d
-use _timerId d
-use __imp__timeKillEvent@4 d
-use __imp__timeEndPeriod@4 d
-use _primaryBuffer d
-use _isWindowsNT d
-use _directSound d
-use _FLOAT_005e2f18 d
-use _deviceIndex d
-use _deviceList d
-use $L0063f408 d
-use $L0063f430 d
-use $L0063f454 d
-use __imp__GetVersionExA@4 d
-use _deviceCount d
-use $L0063f47c d
-use $L0063f4a4 d
-use $L0063f4cc d
-use $L0063f4ec d
-use _hwIrqLevel d
-use _auxBusActive d
-use _tonedown_tab d
-use _toneup_tab d
-use _bendup_tab d
-use _benddown_tab d
-use _musyx_vol_tab d
-use _pan_center d
-use _pan_tab d
-use _pan_scale d
-use _mixRate d
-use _blockMs d
-use _mixVoiceCount d
-use _auxBusBuffer d
-use _mainBusBuffer d
-use _mixFormat d
-use _mixNumStudios d
-use _mixDpopSum0 d
-use _mixDpopSum1 d
-use _mixPitchScale d
-use _busTail0 d
-use _busTail1 d
-use _mixRoundBias d
-use _revIndex d
-use _revIndexMask d
-use _revTapCount d
-use _revFeedbackGain0 d
-use _revFeedbackGain1 d
-use _revDryGain0 d
-use _revDryGain1 d
-use _revWetGain1 d
-use _revWetGain0 d
-use _mixDpopDecay d
-use _streamInfo d
-use _FLOAT_005e2eec d
-use _salMixerType d
-use _DOUBLE_005e2f20 d
-use _DAT_00641568 d
-use _FLOAT_005e2ebc d
-use _DAT_0064135c d
-use _DAT_00641360 d
-use _FLOAT_005e2f30 d
-use _DAT_0064155c d
-use _DAT_00641560 d
-use _FLOAT_005e2f2c d
-use _FLOAT_005e2f28 d
-use _mix0BusBlock d
-use _mixAuxCount d
-use _mixTypeTab d
-use _mixType d
-use _mixFloatMode d
-use _mixBusBlock d
-use _mixBus0 d
-use _mixBus1 d
-use _mixBusSur d
-use _mixBusAux d
-use _mixAuxIndex d
-use _mix1VoiceCount d
-use _mixSurIndex d
-use _salMix1Voice d
-use _dpopSum0 d
-use _dpopSum1 d
-use _dpopSum2 d
-use _dpopSum3 d
-use _mixCoefTab d
-use _mixCoefScale d
-use _mixInterpCoefsFloat d
-use _mixClampLimit d
-use _blockMs16 d
-use _FLOAT_005e2f40 d
-use _FLOAT_005e2f3c d
-use _FLOAT_005e2f38 d
-use _mixOnes d
-use _dpopFadeFactor d
-use __ftol f
-use _malloc f
-use _free f
-use _memset f
-use _strcpy f
-use _DSOUND_DLL__DirectSoundEnumerateA@8 f
+section .data c0300040 0063ec04 11644 58db2763
+def _last_rnd 0063ec04 d
+def _sndSintab 0063ec08 d
+def $L0063f408 0063f408 d
+def $L0063f430 0063f430 d
+def $L0063f454 0063f454 d
+def $L0063f47c 0063f47c d
+def $L0063f4a4 0063f4a4 d
+def $L0063f4cc 0063f4cc d
+def $L0063f4ec 0063f4ec d
+def _toneup_tab 0063f510 d
+def _tonedown_tab 0063f710 d
+def _bendup_tab 0063f910 d
+def _benddown_tab 00640514 d
+def _musyx_vol_tab 00641118 d
+def _pan_center 00641318 d
+def _pan_tab 0064131c d
+def _pan_scale 00641328 d
+def _mixPitchScale 00641340 d
+def _mixRoundBias 00641354 d
+def _mixDpopDecay 00641358 d
+def _DAT_0064135c 0064135c d
+def _DAT_00641360 00641360 d
+def _DAT_0064155c 0064155c d
+def _DAT_00641560 00641560 d
+def _DAT_00641568 00641568 d
+def _mixOnes 0064156c d
+def _mixCoefTab 00641574 d
+def _mixTypeTab 00641974 d
+def _mixClampLimit 00641978 d
+def _dpopFadeFactor 0064197c d
+section .bss c0400080 006e0f18 3208 -
+def _runList 006e0f18 d
+def _startGroupNum 006e1098 d
+def _tmpEmitter 006e10a0 d
+def _startListNum 006e10e8 d
+def _runListNum 006e1468 d
+def _startListNumnum 006e1469 d
+def _PTR_006e1470 006e1470 d
+def _DAT_006e1478 006e1478 d
+def _DAT_006e147c 006e147c d
+def _vidList 006e1480 d
+def _UINT_006e1488 006e1488 d
+def _DAT_006e148c 006e148c d
+def _DAT_006e1490 006e1490 d
+def _DAT_006e1494 006e1494 d
+def _vidFreeList 006e14a4 d
+def _DAT_006e14a8 006e14a8 d
+def _nextVid 006e14ac d
+def _DAT_006e14b0 006e14b0 d
+def _DAT_006e14b8 006e14b8 d
+def _DAT_006e14bc 006e14bc d
+def _DAT_006e14c0 006e14c0 d
+def _DAT_006e14c4 006e14c4 d
+def _deltaTime 006e14c8 d
+def _vidTable 006e14d0 d
+def _DAT_006e18d0 006e18d0 d
+def _DAT_006e18d8 006e18d8 d
+def _cstep 006e18e0 d
+def _DAT_006e18e4 006e18e4 d
+def _synthTicksPerSecond 006e18e8 d
+def _DAT_006e190c 006e190c d
+def _PTR_006e1910 006e1910 d
+def _fxKey 006e1918 d
+def _allocBlocked 006e1924 d
+def _PTR_006e1928 006e1928 d
+def _DAT_006e1930 006e1930 d
+def _DAT_006e1934 006e1934 d
+def _DAT_006e1938 006e1938 d
+def _DAT_006e193c 006e193c d
+def _sndActive 006e1940 d
+def _nextPublicId 006e1944 d
+def _lockPtr1 006e1948 d
+def _lockPtr2 006e194c d
+def _lockBytes1 006e1950 d
+def _lockBytes2 006e1954 d
+def _isWindowsNT 006e1958 d
+def _irqSemaphore 006e195c d
+def _fpuControlWord 006e1960 d
+def _outputPaused 006e1964 d
+def _outputFrameBytes 006e1968 d
+def _writeOffset 006e196c d
+def _mixBuffer 006e1970 d
+def _totalFramesMixed 006e1974 d
+def _timerId 006e1978 d
+def _timerPeriod 006e197c d
+def _fpuInitPending 006e1980 d
+def _useNotify 006e1981 d
+def _serviceSemaphore 006e1984 d
+def _callbackThread 006e1988 d
+def _callbackThreadId 006e198c d
+def _notifyCount 006e1990 d
+def _notifyPositions 006e1994 d
+def _notifyEvents 006e1998 d
+def _writeAheadBytes 006e199c d
+def _outputActive 006e19a0 d
+def _writeErrors 006e19a4 d
+def _restoreErrors 006e19a8 d
+def _lastServiceTick 006e19ac d
+def _hwIrqLevel 006e19b0 d
+def _revTapCount 006e19c0 d
+def _revDelayLine 006e19c4 d
+def _revIndex 006e19c8 d
+def _revIndexMask 006e19cc d
+def _revFeedbackGain0 006e19d0 d
+def _revFeedbackGain1 006e19d4 d
+def _revDryGain0 006e19d8 d
+def _revDryGain1 006e19dc d
+def _revWetGain0 006e19e0 d
+def _revWetGain1 006e19e4 d
+def _mixDpopSum0 006e1b68 d
+def _mixDpopSum1 006e1b6c d
+def _mixVoiceCount 006e1b70 d
+def _mixRate 006e1b74 d
+def _mixFormat 006e1b78 d
+def _blockMs 006e1b7c d
+def _auxBusBuffer 006e1b80 d
+def _mainBusBuffer 006e1b84 d
+def _busTail0 006e1b88 d
+def _busTail1 006e1b8c d
+def _mixNumStudios 006e1b90 d
+def _auxBusActive 006e1b91 d
+def _mix0BusBlock 006e1b94 d
+def _salMixerType 006e1b98 d
+section .bss c0500080 007bf220 130824 -
+def _mixInterpCoefsFloat 007bf220 d
+def _salMix1Voice 007bfa20 d
+def _mix1VoiceCount 007c1620 d
+def _mixBus0 007c1624 d
+def _mixBus1 007c1628 d
+def _mixBusSur 007c162c d
+def _mixBusAux 007c1634 d
+def _mixBusBlock 007c1734 d
+def _mixSurIndex 007c1738 d
+def _mixAuxIndex 007c1739 d
+def _mixAuxCount 007c173a d
+def _mixFloatMode 007c173b d
+def _mixType 007c173c d
+def _blockMs16 007c1740 d
+def _dpopSum0 007c1750 d
+def _dpopSum1 007c1754 d
+def _dpopSum2 007c1758 d
+def _dpopSum3 007c175c d
+def _streamInfo 007c1760 d
+def _maxFramesToMix 007c1d60 d
+def _seqTicks 007c1d64 d
+def _deviceList 007c1d80 d
+def _primaryFormat 007c2620 d
+def _synthTicks 007c2634 d
+def _framesToMix 007c2638 d
+def _streamTicks 007c263c d
+def _salMix0Voice 007c2640 d
+def _secondaryBufferNotify 007c3b40 d
+def _primaryBuffer 007c3b44 d
+def _directSound 007c3b48 d
+def _deviceCount 007c3b4c d
+def _secondaryBuffer 007c3b50 d
+def _secondaryBufferCaps 007c3b60 d
+def _serviceInterval 007c3b74 d
+def _emitterTicks 007c3b78 d
+def _deviceIndex 007c3b7c d
+def _groupStack 007c3b80 d
+def _groupStackDepth 007c3bc0 d
+def _freeNotes 007c3bc4 d
+def _seqInstance 007c3be0 d
+def _curFadeOut 007cb3a0 d
+def _curSet 007cb3a4 d
+def _notePool 007cb3c0 d
+def _curSeq 007ccbc0 d
+def _fxNum 007ccbc4 d
+def _sfxVoiceNum 007ccbc8 d
+def _outputBlockFrames 007ccbcc d
+def _fxTable 007ccbe0 d
+def _sampleNum 007cd7e0 d
+def _layerNum 007cd7e4 d
+def _DAT_007cd7f8 007cd7f8 d
+def _DAT_007cd7fc 007cd7fc d
+def _layerTable 007cd800 d
+def _DAT_007cd804 007cd804 d
+def _DAT_007cd806 007cd806 d
+def _DAT_007cd808 007cd808 d
+def _DAT_007cd80c 007cd80c d
+def _sampleTable 007ce000 d
+def _DAT_007ce004 007ce004 d
+def _DAT_007ce008 007ce008 d
+def _synthTrackVolume 007cec00 d
+def _fx_ctrl 007cec40 d
+def _midi_lastNote 007d0dc0 d
+def _curveNum 007d0e40 d
+def _DAT_007d0e58 007d0e58 d
+def _DAT_007d0e5c 007d0e5c d
+def _curveTable 007d0e60 d
+def _DAT_007d0e64 007d0e64 d
+def _DAT_007d0e68 007d0e68 d
+def _DAT_007d0e6c 007d0e6c d
+def _monoMode 007d1660 d
+def _fx_portstate 007d1680 d
+def _midi_portstate 007d16c0 d
+def _keymapNum 007d1740 d
+def _DAT_007d1758 007d1758 d
+def _DAT_007d175c 007d175c d
+def _keymapTable 007d1760 d
+def _DAT_007d1764 007d1764 d
+def _DAT_007d1768 007d1768 d
+def _DAT_007d176c 007d176c d
+def _flagTable 007d1f60 d
+def _SYNTH_VOICE_ARRAY_007d1f80 007d1f80 d
+def _synthMasterFader 007d7e80 d
+def _macroNum 007d8380 d
+def _DAT_007d8398 007d8398 d
+def _DAT_007d839c 007d839c d
+def _macroTable 007d83a0 d
+def _DAT_007d83a4 007d83a4 d
+def _DAT_007d83a8 007d83a8 d
+def _DAT_007d83ac 007d83ac d
+def _voiceNum 007da3a0 d
+def _midi_ctrl 007da3c0 d
+def _fx_lastNote 007de6c0 d
+def _sndPlayBackInfo 007de700 d
+def _DAT_007de908 007de908 d
+def _mixFrq 007de90c d
+def _musicVoiceNum 007de910 d
+def _macroGroupNum 007de920 d
+def _macroGroupStart 007de922 d
+def _listenerList 007df120 d
+def _emitterList 007df124 d
+section .rdata 40300040 005e2e2c 8 58e3e4e6
+def _FLOAT_005e2e2c 005e2e2c d
+def _FLOAT_005e2e30 005e2e30 d
+section .rdata 40500040 005e2e70 80 52f441f5
+def _DOUBLE_005e2e70 005e2e70 d
+def _FLOAT_005e2ebc 005e2ebc d
+section .rdata 40300040 005e2eec 88 67ceacf3
+def _FLOAT_005e2eec 005e2eec d
+def _FLOAT_005e2efc 005e2efc d
+def _FLOAT_005e2f00 005e2f00 d
+def _FLOAT_005e2f04 005e2f04 d
+def _FLOAT_005e2f08 005e2f08 d
+def _FLOAT_005e2f0c 005e2f0c d
+def _FLOAT_005e2f10 005e2f10 d
+def _FLOAT_005e2f14 005e2f14 d
+def _FLOAT_005e2f18 005e2f18 d
+def _DOUBLE_005e2f20 005e2f20 d
+def _FLOAT_005e2f28 005e2f28 d
+def _FLOAT_005e2f2c 005e2f2c d
+def _FLOAT_005e2f30 005e2f30 d
+def _mixCoefScale 005e2f34 d
+def _FLOAT_005e2f38 005e2f38 d
+def _FLOAT_005e2f3c 005e2f3c d
+def _FLOAT_005e2f40 005e2f40 d
+section .rdata 40400040 005e5cf8 16 5c1c5a44
+def _IID_IDirectSoundNotify 005e5cf8 d
 use _DSOUND_DLL__DirectSoundCreate@12 f
+use _DSOUND_DLL__DirectSoundEnumerateA@8 f
+use __ftol f
+use __imp__CloseHandle@4 d
+use __imp__CreateEventA@16 d
+use __imp__CreateSemaphoreA@16 d
+use __imp__CreateThread@24 d
+use __imp__GetVersionExA@4 d
+use __imp__QueryPerformanceCounter@4 d
+use __imp__ReleaseSemaphore@12 d
+use __imp__WaitForMultipleObjects@16 d
+use __imp__WaitForSingleObject@8 d
+use __imp__timeBeginPeriod@4 d
+use __imp__timeEndPeriod@4 d
+use __imp__timeKillEvent@4 d
+use __imp__timeSetEvent@20 d
+use _free f
+use _malloc f
+use _memset f
+use _startGroup d
+use _strcpy f

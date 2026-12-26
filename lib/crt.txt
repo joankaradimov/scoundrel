@@ -2557,471 +2557,1100 @@ ref 005b86c2 a __pwctype 0
 ref 005b86d2 a ___lc_handle 8
 ref 005b872e a ___lc_handle 8
 ref 005b87a5 a ___lc_handle 8
-use __adjust_fdiv d
-use __cfltcvt_tab d
-use ___error_mode d
-use ___app_type d
-use __iob d
-use __assertstring d
-use $L005e306c d
-use _dblnewline d
-use $L005e3060 d
-use __imp__GetModuleFileNameA@12 d
-use $L005e3048 d
-use _dotdotdot d
-use _newline d
-use $L005e3040 d
-use $L005e3038 d
-use $L005e3028 d
-use $L005e2fb8 d
-use $L005e2f78 d
-use $L005e2f50 d
-use __DEFAULT_CW_in_mem d
-use ___fastflag d
-use _NAME_ d
-use __pi_by_2_to_61 d
-use __indefinite d
-use _DOUBLE_005e3080 d
-use _NAME__006419e0 d
-use _NAME__006419f0 d
-use __OP_FMODjmptab d
-use $L005e30a4 d
-use $L005e3098 d
-use $L005e3088 d
-use _newcw d
-use _DOUBLE_005e30b8 d
-use $L005e30cc d
-use $L005e30c0 d
-use $L005e30dc d
-use $L005e3128 d
-use $L005e3120 d
-use $L005e310c d
-use $L005e30fc d
-use $L005e30e8 d
-use ___lc_handle d
-use _LONG_007df24c d
-use __imp__InterlockedIncrement@4 d
-use _DAT_007df248 d
-use __imp__InterlockedDecrement@4 d
-use $L005e3138 d
-use ___mb_cur_max d
-use __pctype d
-use __newmode d
-use __crtDbgFlag d
-use $L005e3228 d
-use $L005e321c d
-use __lRequestCurr d
-use __crtBreakAlloc d
-use __pfnAllocHook d
-use $L005e31e4 d
-use $L005e31c0 d
-use $L0063e334 d
-use $L005e319c d
-use $L005e3168 d
-use __lTotalAlloc d
-use __lCurAlloc d
-use __lMaxAlloc d
-use __pFirstBlock d
-use __pLastBlock d
-use __bNoMansLandFill d
-use __bCleanLandFill d
-use $L005e33a4 d
-use $L005e3380 d
-use $L005e3350 d
-use $L005e332c d
-use $L005e32e4 d
-use $L005e32a8 d
-use $L005e3274 d
-use $L005e3258 d
-use $L005e323c d
-use $L005e34ec d
-use $L005e34c4 d
-use _szBlockUseName d
-use $L005e3498 d
-use $L005e346c d
-use $L005e342c d
-use __bDeadLandFill d
-use $L005e340c d
-use $L005e33f4 d
-use $L005e33dc d
-use $L005e3508 d
-use $L005e365c d
-use $L005e3638 d
-use $L005e3614 d
-use $L005e35f0 d
-use $L005e35c4 d
-use $L005e35bc d
-use $L005e3590 d
-use $L005e3570 d
-use $L005e3544 d
-use __imp__IsBadReadPtr@8 d
-use __imp__IsBadWritePtr@8 d
-use __osver d
-use _HANDLE_007df244 d
-use __imp__HeapValidate@12 d
-use $L005e36a4 d
-use $L005e3680 d
-use $L005e379c d
-use $L005e3788 d
-use $L005e377c d
-use $L005e3774 d
-use $L005e3740 d
-use _DAT_007e0270 d
-use $L005e3718 d
-use $L005e36e4 d
-use $L005e36cc d
-use $L005e37c0 d
-use $L005e37b0 d
-use $L005e37c8 d
-use $L005e37e0 d
-use ___pioinfo d
-use $L005e37e8 d
-use __imp__DeleteFileA@4 d
-use __imp__GetLastError@0 d
-use __imp__CreateDirectoryA@8 d
-use __nhandle d
-use __FPinit d
-use ___xi_z d
-use ___xi_a d
-use ___xc_z d
-use ___xc_a d
-use __C_Exit_Done d
-use __imp__GetCurrentProcess@0 d
-use __imp__TerminateProcess@8 d
-use __C_Termination_Done d
-use __exitflag d
-use _DAT_007e026c d
-use _DAT_007e0268 d
-use ___xp_z d
-use ___xp_a d
-use ___xt_z d
-use ___xt_a d
-use __fExit__1__doexit__9 d
-use __imp__ExitProcess@4 d
-use _newcw_00641cb0 d
-use _DOUBLE_005e37f0 d
-use _DAT_005e37f8 d
-use __imp__GetVersion@0 d
-use __winminor d
-use __winmajor d
-use __winver d
-use __imp__GetCommandLineA@0 d
-use __acmdln d
-use __aenvptr d
-use __imp__GetStartupInfoA@4 d
-use __imp__GetModuleHandleA@4 d
-use __aexit_rtn d
-use $L005e3804 d
-use $L005e3810 d
-use __mbctype d
-use ___itimeb d
-use $L005e381c d
-use __nstream d
-use ___piob d
-use __imp__GetCurrentDirectoryA@8 d
-use __imp__SetCurrentDirectoryA@4 d
-use __imp__MoveFileA@8 d
-use $L005e3828 d
-use $L005e3878 d
-use $L005e3850 d
-use $L005e3834 d
-use __commode d
-use __cflush d
-use _errtable d
-use $L005e3884 d
-use ___badioinfo d
-use $L005e3890 d
-use __environ d
-use __wenviron d
-use _NAME__006420b0 d
-use $L005e3898 d
-use __imp__MultiByteToWideChar@24 d
-use _POW_name d
-use __infinity d
-use __half d
-use _chbuf d
-use __coninpfh d
-use __imp__GetConsoleMode@8 d
-use __imp__SetConsoleMode@8 d
-use __imp__ReadConsoleInputA@16 d
-use _EnhancedKeys d
-use _NormalKeys d
-use __imp__GetFullPathNameA@16 d
-use __imp__GetDriveTypeA@4 d
-use _DOUBLE_005e38a8 d
-use $L005e38cc d
-use $L005e38b0 d
-use __imp__GetProcAddress@8 d
-use ___decimal_point d
-use _DOUBLE_005e38d8 d
-use $L005e38e0 d
-use __imp__TlsAlloc@0 d
-use ___tlsindex d
-use $L005e38e8 d
-use __imp__TlsSetValue@8 d
-use __imp__GetCurrentThreadId@0 d
-use __XcptActTab d
-use __imp__TlsGetValue@4 d
-use __imp__SetLastError@4 d
-use _ctrlc_action d
-use _ctrlbreak_action d
-use _abort_action d
-use _term_action d
-use __First_FPE_Indx d
-use __Num_FPE d
-use __XcptActTabCount d
-use __pfnMessageBoxA__1____crtMessageBoxA__9 d
-use $L005e3924 d
-use __imp__LoadLibraryA@4 d
-use $L005e3918 d
-use $L005e3908 d
-use __pfnGetActiveWindow__1____crtMessageBoxA__9 d
-use $L005e38f4 d
-use __pfnGetLastActivePopup__1____crtMessageBoxA__9 d
-use $L005e3930 d
-use _XAMtoTagTab d
-use _One_00642454 d
-use _One d
-use _IeeeAdjU d
-use _DblMin d
-use _zero d
-use _IeeeAdjO d
-use _DblMax d
-use _infinity d
-use __matherr_flag d
-use __imp__RaiseException@16 d
-use _DOUBLE_005e3a38 d
-use __d_inf d
-use __d_max d
-use ___names__1___get_fname__9 d
-use _DOUBLE_005e3a40 d
-use _over d
-use _under d
-use _IeeeAdjU_005e3a68 d
-use _DblMin_005e3a58 d
-use _zero_005e3a78 d
-use _IeeeAdjO_005e3a60 d
-use _DblMax_005e3a50 d
-use _infinity_005e3a70 d
-use _fdiv_risc_table d
-use _fdiv_scale_1 d
-use _fdiv_scale_2 d
-use _one_shl_63 d
-use _dispatch_table d
-use _fprem_risc_table d
-use _half d
-use _big_number d
-use _one_shr_64 d
-use _one_shl_64 d
-use $L005e3ac0 d
-use $L005e3a80 d
-use $L005e3ab0 d
-use ___lookuptable d
-use $L005e3b50 d
-use $L005e3b44 d
-use ___nullstring d
-use ___wnullstring d
-use __imp__DebugBreak@0 d
-use __crtAssertBusy d
-use __pfnwsprintfA__2___CrtDbgReport__9 d
-use $L005e3c08 d
-use $L005e3bd4 d
-use __imp__OutputDebugStringA@4 d
-use $L005e3ba8 d
-use $L005e3b94 d
-use __CrtDbgMode d
-use $L005e3b90 d
-use $L0063e33c d
-use $L005e3b84 d
-use _DAT_007df250 d
-use __CrtDbgFile d
-use __imp__WriteFile@20 d
-use $L005e3d2c d
-use $L005e3d20 d
-use _DAT_005e2f4c d
-use $L005e3cac d
-use _DAT_005e3ca8 d
-use _DAT_005e2f48 d
-use $L005e3ca0 d
-use $L005e3c98 d
-use $L005e3c8c d
-use __CrtDbgModeMsg d
-use $L005e3c38 d
-use $L005e3c14 d
-use __locktable d
-use __imp__InitializeCriticalSection@4 d
-use $L005e3d44 d
-use __imp__EnterCriticalSection@4 d
-use __imp__LeaveCriticalSection@4 d
+section .data c0500040 005e8000 48 3aaafd0c
+def ___xc_a 005e8000 d
+def ___xc_z 005e8004 d
+def ___xi_a 005e8008 d
+def ___xi_z 005e8014 d
+def ___xp_a 005e8018 d
+def ___xp_z 005e8024 d
+def ___xt_a 005e8028 d
+def ___xt_z 005e802c d
+ref 005e800c a ___inittime 0
+ref 005e8010 a ___initstdio 0
+ref 005e801c a ___endstdio 0
+ref 005e8020 a ___termcon 0
+section .data c0300040 0063e334 12 ef7b1e34
+def $L0063e334 0063e334 d
+def $L0063e33c 0063e33c d
+section .data c0500040 00641980 15952 3ff91fa6
+def __fltused 00641980 d
+def __FPinit 00641988 d
+def __assertstring 00641998 d
+def _dotdotdot 006419c0 d
+def _newline 006419c4 d
+def _dblnewline 006419c8 d
+def _NAME_ 006419d0 d
+def _NAME__006419e0 006419e0 d
+def _NAME__006419f0 006419f0 d
+def __OP_FMODjmptab 00641a00 d
+def _newcw 00641a50 d
+def __crtDbgFlag 00641a60 d
+def __lRequestCurr 00641a64 d
+def __crtBreakAlloc 00641a68 d
+def __bNoMansLandFill 00641a6c d
+def __bDeadLandFill 00641a70 d
+def __bCleanLandFill 00641a74 d
+def _szBlockUseName 00641a78 d
+def __pctype 00641a90 d
+def __pwctype 00641a94 d
+def __ctype 00641a98 d
+def ___mb_cur_max 00641c9c d
+def ___decimal_point 00641ca0 d
+def ___decimal_point_length 00641ca4 d
+def _newcw_00641cb0 00641cb0 d
+def __aexit_rtn 00641cb4 d
+def ___app_type 00641cb8 d
+def _errtable 00641cc0 d
+def __iob 00641e30 d
+def _NAME__006420b0 006420b0 d
+def __half 006420c0 d
+def _POW_name 006420c8 d
+def _EnhancedKeys 006420d0 d
+def _NormalKeys 00642148 d
+def _chbuf 00642410 d
+def __cfltcvt_tab 00642418 d
+def ___tlsindex 00642430 d
+def __indefinite 00642440 d
+def _One_00642454 00642454 d
+def _XAMtoTagTab 0064245c d
+def ___names__1___get_fname__9 00642470 d
+def __d_inf 00642548 d
+def __d_ind 00642550 d
+def __d_max 00642558 d
+def __d_mzero 00642568 d
+def _over 00642570 d
+def _under 00642580 d
+def _fdiv_risc_table 00642590 d
+def _fdiv_scale_1 006425a0 d
+def _fdiv_scale_2 006425a4 d
+def _one_shl_63 006425a8 d
+def _fprem_risc_table 006425ac d
+def _one_shl_64 006425c4 d
+def _one_shr_64 006425cc d
+def _half 006425dc d
+def _big_number 006425e4 d
+def _dispatch_table 006425ee d
+def ___nullstring 006426f0 d
+def ___wnullstring 006426f4 d
+def __crtAssertBusy 006426f8 d
+def __CrtDbgMode 00642700 d
+def __CrtDbgFile 00642710 d
+def __CrtDbgModeMsg 00642720 d
+def __locktable 00642730 d
+def $L006427f0 006427f0 d
+def __pfnAllocHook 00642950 d
+def ___small_block_heap 00642958 d
+def ___sbh_p_starting_region 00644978 d
+def ___sbh_threshold 0064497c d
+def ___badioinfo 00644980 d
+def __XcptActTab 006449a8 d
+def __First_FPE_Indx 00644a20 d
+def __Num_FPE 00644a24 d
+def __XcptActTabCount 00644a2c d
+def ___rgctypeflag 00644a30 d
+def ___rgcode_page_info 00644a38 d
+def __NLG_Destination 00644b28 d
+def _rterrs 00644b38 d
+def _sbrackset 00644bc8 d
+def _cbrackset 00644bd0 d
+def __infinity 00644be0 d
+def __minfinity 00644bea d
+def _log2max 00644bfe d
+def _half_00644c12 00644c12 d
+def __coninpfh 00644c3c d
+def __confh 00644c40 d
+def _DoubleFormat 00644c48 d
+def _FloatFormat 00644c60 d
+def __matherr_flag 00644c80 d
+def __timezone 00645410 d
+def __daylight 00645414 d
+def __dstbias 00645418 d
+def _tzstd 00645420 d
+def _tzdst 00645460 d
+def __tzname 006454a0 d
+def _dststart 006454a8 d
+def _dstend 006454b8 d
+def ___lc_time_c 006454c8 d
+def ___lc_time_curr 00645574 d
+def ___lconv_static_decimal 00645578 d
+def ___lconv_c 00645580 d
+def ___lconv 006455b0 d
+def _DAT_006455b4 006455b4 d
+def __lpdays 006455b8 d
+def _DAT_006455ec 006455ec d
+def __days 006455f0 d
+def __pow10pos 00645628 d
+def __pow10neg 00645788 d
+ref 00641988 a __fpmath 0
+ref 0064198c a __fpclear 0
+ref 00641990 a __fpclear 0
+ref 006419c0 a _DAT_005e2f4c 0
+ref 006419c4 a $L0063e33c 0
+ref 006419c8 a _DAT_005e2f48 0
+ref 00641a10 a _fFMOD 0
+ref 00641a14 a __rtindfpop 0
+ref 00641a18 a __tosnan2 0
+ref 00641a1c a __rtindfpop 0
+ref 00641a20 a __rtzeropop 0
+ref 00641a24 a __rtindfpop 0
+ref 00641a28 a __tosnan2 0
+ref 00641a2c a __rtindfpop 0
+ref 00641a30 a __nosnan2 0
+ref 00641a34 a __nosnan2 0
+ref 00641a38 a __nan2 0
+ref 00641a3c a __nosnan2 0
+ref 00641a40 a __rtindfpop 0
+ref 00641a44 a __rtindfpop 0
+ref 00641a48 a __tosnan2 0
+ref 00641a4c a __rtindfpop 0
+ref 00641a78 a $L005e3160 0
+ref 00641a7c a $L005e3158 0
+ref 00641a80 a $L005e3154 0
+ref 00641a84 a $L005e314c 0
+ref 00641a88 a $L005e3144 0
+ref 00641a90 a __ctype 2
+ref 00641a94 a __ctype 2
+ref 00641cb4 a __exit 0
+ref 00641e30 a $L007df260 0
+ref 00641e38 a $L007df260 0
+ref 00642418 a __fptrap 0
+ref 0064241c a __fptrap 0
+ref 00642420 a __fptrap 0
+ref 00642424 a __fptrap 0
+ref 00642428 a __fptrap 0
+ref 0064242c a __fptrap 0
+ref 00642474 a $L005e3a34 0
+ref 0064247c a $L005e3a30 0
+ref 00642484 a $L005e3a2c 0
+ref 0064248c a $L005e3a24 0
+ref 00642494 a $L005e3a1c 0
+ref 0064249c a $L005e3a14 0
+ref 006424a4 a $L005e3a0c 0
+ref 006424ac a $L005e3a04 0
+ref 006424b4 a $L005e39fc 0
+ref 006424bc a $L005e39f4 0
+ref 006424c4 a $L005e39ec 0
+ref 006424cc a $L005e39e4 0
+ref 006424d4 a $L005e39e0 0
+ref 006424dc a $L005e39dc 0
+ref 006424e4 a $L005e39d8 0
+ref 006424ec a $L005e39d0 0
+ref 006424f4 a $L005e39c8 0
+ref 006424fc a $L005e39c0 0
+ref 00642504 a $L005e39b8 0
+ref 0064250c a $L005e39b0 0
+ref 00642514 a $L005e39a8 0
+ref 0064251c a $L005e39a0 0
+ref 00642524 a $L005e3998 0
+ref 0064252c a $L005e3990 0
+ref 00642534 a $L005e398c 0
+ref 0064253c a $L005e3988 0
+ref 00642544 a $L005e3984 0
+ref 006425ee a __adj_fdiv_r d
+ref 006425f2 a __adj_fdiv_r 13
+ref 006425f6 a __adj_fdiv_r 18
+ref 006425fa a __adj_fdiv_r 1e
+ref 006425fe a __adj_fdiv_r 23
+ref 00642602 a __adj_fdiv_r 29
+ref 00642606 a __adj_fdiv_r 2f
+ref 0064260a a __adj_fdiv_r 35
+ref 0064260e a __adj_fdiv_r 3b
+ref 00642612 a __adj_fdiv_r 57
+ref 00642616 a __adj_fdiv_r 5c
+ref 0064261a a __adj_fdiv_r 72
+ref 0064261e a __adj_fdiv_r 77
+ref 00642622 a __adj_fdiv_r 93
+ref 00642626 a __adj_fdiv_r a3
+ref 0064262a a __adj_fdiv_r b7
+ref 0064262e a __adj_fdiv_r c7
+ref 00642632 a __adj_fdiv_r e7
+ref 00642636 a __adj_fdiv_r ec
+ref 0064263a a __adj_fdiv_r 106
+ref 0064263e a __adj_fdiv_r 10b
+ref 00642642 a __adj_fdiv_r 12b
+ref 00642646 a __adj_fdiv_r 13f
+ref 0064264a a __adj_fdiv_r 157
+ref 0064264e a __adj_fdiv_r 16b
+ref 00642652 a __adj_fdiv_r 18b
+ref 00642656 a __adj_fdiv_r 190
+ref 0064265a a __adj_fdiv_r 1aa
+ref 0064265e a __adj_fdiv_r 1af
+ref 00642662 a __adj_fdiv_r 1cf
+ref 00642666 a __adj_fdiv_r 1e3
+ref 0064266a a __adj_fdiv_r 1fb
+ref 0064266e a __adj_fdiv_r 20f
+ref 00642672 a __adj_fdiv_r 22f
+ref 00642676 a __adj_fdiv_r 234
+ref 0064267a a __adj_fdiv_r 24e
+ref 0064267e a __adj_fdiv_r 253
+ref 00642682 a __adj_fdiv_r 273
+ref 00642686 a __adj_fdiv_r 287
+ref 0064268a a __adj_fdiv_r 29f
+ref 0064268e a __adj_fdiv_r 2b3
+ref 00642692 a __adj_fdiv_r 2d3
+ref 00642696 a __adj_fdiv_r 2d8
+ref 0064269a a __adj_fdiv_r 2f2
+ref 0064269e a __adj_fdiv_r 2f7
+ref 006426a2 a __adj_fdiv_r 317
+ref 006426a6 a __adj_fdiv_r 32b
+ref 006426aa a __adj_fdiv_r 343
+ref 006426ae a __adj_fdiv_r 357
+ref 006426b2 a __adj_fdiv_r 377
+ref 006426b6 a __adj_fdiv_r 37c
+ref 006426ba a __adj_fdiv_r 396
+ref 006426be a __adj_fdiv_r 39b
+ref 006426c2 a __adj_fdiv_r 3bb
+ref 006426c6 a __adj_fdiv_r 3cf
+ref 006426ca a __adj_fdiv_r 3e7
+ref 006426ce a __adj_fdiv_r 3fb
+ref 006426d2 a __adj_fdiv_r 41b
+ref 006426d6 a __adj_fdiv_r 420
+ref 006426da a __adj_fdiv_r 43a
+ref 006426de a __adj_fdiv_r 43f
+ref 006426e2 a __adj_fdiv_r 45f
+ref 006426e6 a __adj_fdiv_r 473
+ref 006426ea a __adj_fdiv_r 48b
+ref 006426f0 a $L005e3b3c 0
+ref 006426f4 a $L005e3b2c 0
+ref 00642720 a $L005e3b7c 0
+ref 00642724 a $L005e3b74 0
+ref 00642728 a $L005e3b60 0
+ref 00642734 a _sigcritsect 0
+ref 00642754 a _hlcritsect 0
+ref 00642764 a _xlcritsect 0
+ref 00642774 a _ltlcritsect 0
+ref 006427f8 a $L005e3dcc 0
+ref 00642800 a __matherr 0
+ref 00642804 a $L005e3dc0 0
+ref 00642808 a $L006427f0 0
+ref 0064280c a __matherr 0
+ref 00642810 a $L005e3db4 0
+ref 00642814 a $L006427f0 0
+ref 00642818 a ___init_ctype 0
+ref 0064281c a $L005e3da8 0
+ref 00642820 a $L006427f0 0
+ref 00642824 a ___init_monetary 0
+ref 00642828 a $L005e3d9c 0
+ref 0064282c a $L006427f0 0
+ref 00642830 a ___init_numeric 0
+ref 00642834 a $L005e3d94 0
+ref 00642838 a $L006427f0 0
+ref 0064283c a ___init_time 0
+ref 00642950 a __CrtDefaultAllocHook 0
+ref 00642958 a ___small_block_heap 0
+ref 0064295c a ___small_block_heap 0
+ref 00642960 a ___small_block_heap 18
+ref 00642964 a ___small_block_heap 18
+ref 00644978 a ___small_block_heap 0
+ref 00644b3c a $L005e4090 0
+ref 00644b44 a $L005e4064 0
+ref 00644b4c a $L005e4038 0
+ref 00644b54 a $L005e4014 0
+ref 00644b5c a $L005e3fe8 0
+ref 00644b64 a $L005e3fb8 0
+ref 00644b6c a $L005e3f94 0
+ref 00644b74 a $L005e3f68 0
+ref 00644b7c a $L005e3f30 0
+ref 00644b84 a $L005e3f08 0
+ref 00644b8c a $L005e3ed0 0
+ref 00644b94 a $L005e3e98 0
+ref 00644b9c a $L005e3e70 0
+ref 00644ba4 a $L005e3e60 0
+ref 00644bac a $L005e3e50 0
+ref 00644bb4 a $L005e3e40 0
+ref 00644bbc a $L005e3e3c 0
+ref 00644bc4 a $L005e3e2c 0
+ref 00644c2a a __fFEXP 0
+ref 00644c2e a __rtonenpop 0
+ref 00644c32 a __tosnan1 0
+ref 00644c36 a _rtforexpinf 0
+ref 00644c90 a $L005e47f8 0
+ref 00644c98 a $L005e47e4 0
+ref 00644ca0 a $L005e47d0 0
+ref 00644ca8 a $L005e47c4 0
+ref 00644cb0 a $L005e47bc 0
+ref 00644cb8 a $L005e47b0 0
+ref 00644cc0 a $L005e47ac 0
+ref 00644cc8 a $L005e47a8 0
+ref 00644cd0 a $L005e47a0 0
+ref 00644cd8 a $L005e478c 0
+ref 00644ce0 a $L005e4778 0
+ref 00644ce8 a $L005e4764 0
+ref 00644cf0 a $L005e4750 0
+ref 00644cf8 a $L005e4740 0
+ref 00644d00 a $L005e472c 0
+ref 00644d08 a $L005e4720 0
+ref 00644d10 a $L005e4710 0
+ref 00644d18 a $L005e4704 0
+ref 00644d20 a $L005e46f0 0
+ref 00644d28 a $L005e46e4 0
+ref 00644d30 a $L005e46d4 0
+ref 00644d38 a $L005e46c8 0
+ref 00644d40 a $L005e46b0 0
+ref 00644d48 a $L005e4694 0
+ref 00644d50 a $L005e4688 0
+ref 00644d58 a $L005e467c 0
+ref 00644d60 a $L005e4670 0
+ref 00644d68 a $L005e4660 0
+ref 00644d70 a $L005e4650 0
+ref 00644d78 a $L005e463c 0
+ref 00644d80 a $L005e462c 0
+ref 00644d88 a $L005e461c 0
+ref 00644d90 a $L005e4608 0
+ref 00644d98 a $L005e45f4 0
+ref 00644da0 a $L005e45e4 0
+ref 00644da8 a $L005e45d4 0
+ref 00644db0 a $L005e45c4 0
+ref 00644db8 a $L005e45b8 0
+ref 00644dc0 a $L005e45a4 0
+ref 00644dc8 a $L005e4590 0
+ref 00644dd0 a $L005e4578 0
+ref 00644dd8 a $L005e4564 0
+ref 00644de0 a $L005e4554 0
+ref 00644de8 a $L005e4544 0
+ref 00644df0 a $L005e4530 0
+ref 00644df8 a $L005e451c 0
+ref 00644e00 a $L005e4500 0
+ref 00644e08 a $L005e44f0 0
+ref 00644e10 a $L005e44dc 0
+ref 00644e18 a $L005e44c8 0
+ref 00644e20 a $L005e44b4 0
+ref 00644e28 a $L005e44a4 0
+ref 00644e30 a $L005e4494 0
+ref 00644e38 a $L005e4480 0
+ref 00644e40 a $L005e4470 0
+ref 00644e48 a $L005e445c 0
+ref 00644e50 a $L005e444c 0
+ref 00644e58 a $L005e4438 0
+ref 00644e60 a $L005e4428 0
+ref 00644e68 a $L005e4414 0
+ref 00644e70 a $L005e4404 0
+ref 00644e78 a $L005e43fc 0
+ref 00644e80 a $L005e43f8 0
+ref 00644e88 a $L005e43f4 0
+ref 00644e90 a $L005e43f0 0
+ref 00644e98 a $L005e43e8 0
+ref 00644ea0 a $L005e43e0 0
+ref 00644ea8 a $L005e43d8 0
+ref 00644eb0 a $L005e43d0 0
+ref 00644eb8 a $L005e43c8 0
+ref 00644ec0 a $L005e43b8 0
+ref 00644ec8 a $L005e43b0 0
+ref 00644ed0 a $L005e43a4 0
+ref 00644ed8 a $L005e4398 0
+ref 00644ee0 a $L005e4394 0
+ref 00644ee8 a $L005e4388 0
+ref 00644ef0 a $L005e437c 0
+ref 00644ef8 a $L005e4370 0
+ref 00644f00 a $L005e4368 0
+ref 00644f08 a $L005e4358 0
+ref 00644f10 a $L005e434c 0
+ref 00644f18 a $L005e433c 0
+ref 00644f20 a $L005e4330 0
+ref 00644f28 a $L005e431c 0
+ref 00644f30 a $L005e43f8 0
+ref 00644f38 a $L005e430c 0
+ref 00644f40 a $L005e42fc 0
+ref 00644f48 a $L005e43f4 0
+ref 00644f74 a $L005e42e0 0
+ref 00644f7c a $L005e42d8 0
+ref 00644fa0 a $L005e42d0 0
+ref 00644fa8 a $L005e42c8 0
+ref 00644fcc a $L005e42c0 0
+ref 00644fd4 a $L005e42b8 0
+ref 00644ff8 a $L005e42ac 0
+ref 00645000 a $L005e42a4 0
+ref 00645024 a $L005e429c 0
+ref 0064502c a $L005e4294 0
+ref 00645050 a $L005e428c 0
+ref 00645058 a $L005e42d8 0
+ref 0064507c a $L005e4284 0
+ref 00645084 a $L005e427c 0
+ref 006450a8 a $L005e42c0 0
+ref 006450b0 a $L005e4274 0
+ref 006450d4 a $L005e426c 0
+ref 006450dc a $L005e4264 0
+ref 00645100 a $L005e425c 0
+ref 00645108 a $L005e4250 0
+ref 0064512c a $L005e4238 0
+ref 00645134 a $L005e42d8 0
+ref 00645158 a $L005e42c0 0
+ref 00645160 a $L005e4230 0
+ref 00645184 a $L005e4284 0
+ref 0064518c a $L005e4224 0
+ref 006451b0 a $L005e42c0 0
+ref 006451b8 a $L005e4218 0
+ref 006451dc a $L005e4284 0
+ref 006451e4 a $L005e420c 0
+ref 00645208 a $L005e42c0 0
+ref 00645210 a $L005e4200 0
+ref 00645234 a $L005e4284 0
+ref 0064523c a $L005e41f8 0
+ref 00645260 a $L005e425c 0
+ref 00645268 a $L005e41e8 0
+ref 0064528c a $L005e4284 0
+ref 00645294 a $L005e41d4 0
+ref 006452b8 a $L005e4284 0
+ref 006452c0 a $L005e41c8 0
+ref 006452e4 a $L005e4284 0
+ref 006452ec a $L005e41bc 0
+ref 00645310 a $L005e4284 0
+ref 00645318 a $L005e41b4 0
+ref 0064533c a $L005e4284 0
+ref 00645344 a $L005e41a8 0
+ref 00645368 a $L005e4284 0
+ref 00645370 a $L005e41a0 0
+ref 00645394 a $L005e4284 0
+ref 0064539c a $L005e4198 0
+ref 006453c0 a $L005e4284 0
+ref 006453c8 a $L005e4190 0
+ref 006453ec a $L005e4284 0
+ref 006453f4 a $L005e4184 0
+ref 006454a0 a _tzstd 0
+ref 006454a4 a _tzdst 0
+ref 006454c8 a $L005e4a50 0
+ref 006454cc a $L005e4a4c 0
+ref 006454d0 a $L005e4a48 0
+ref 006454d4 a $L005e4a44 0
+ref 006454d8 a $L005e4a40 0
+ref 006454dc a $L005e4a3c 0
+ref 006454e0 a $L005e4a38 0
+ref 006454e4 a $L005e4a30 0
+ref 006454e8 a $L005e4a28 0
+ref 006454ec a $L005e4a20 0
+ref 006454f0 a $L005e4a14 0
+ref 006454f4 a $L005e4a08 0
+ref 006454f8 a $L005e4a00 0
+ref 006454fc a $L005e49f4 0
+ref 00645500 a $L005e49f0 0
+ref 00645504 a $L005e49ec 0
+ref 00645508 a $L005e49e8 0
+ref 0064550c a $L005e49e4 0
+ref 00645510 a $L005e49e0 0
+ref 00645514 a $L005e49dc 0
+ref 00645518 a $L005e49d8 0
+ref 0064551c a $L005e49d4 0
+ref 00645520 a $L005e49d0 0
+ref 00645524 a $L005e49cc 0
+ref 00645528 a $L005e49c8 0
+ref 0064552c a $L005e49c4 0
+ref 00645530 a $L005e49bc 0
+ref 00645534 a $L005e49b0 0
+ref 00645538 a $L005e49a8 0
+ref 0064553c a $L005e49a0 0
+ref 00645540 a $L005e49e0 0
+ref 00645544 a $L005e4998 0
+ref 00645548 a $L005e4990 0
+ref 0064554c a $L005e4988 0
+ref 00645550 a $L005e497c 0
+ref 00645554 a $L005e4974 0
+ref 00645558 a $L005e4968 0
+ref 0064555c a $L005e495c 0
+ref 00645560 a $L005e4958 0
+ref 00645564 a $L005e4954 0
+ref 00645568 a $L005e494c 0
+ref 0064556c a $L005e4938 0
+ref 00645570 a $L005e4930 0
+ref 00645574 a ___lc_time_c 0
+ref 00645580 a ___lconv_static_decimal 0
+ref 00645584 a ___lconv_static_null 0
+ref 00645588 a ___lconv_static_null 0
+ref 0064558c a ___lconv_static_null 0
+ref 00645590 a ___lconv_static_null 0
+ref 00645594 a ___lconv_static_null 0
+ref 00645598 a ___lconv_static_null 0
+ref 0064559c a ___lconv_static_null 0
+ref 006455a0 a ___lconv_static_null 0
+ref 006455a4 a ___lconv_static_null 0
+ref 006455b0 a ___lconv_c 0
+section .bss c0300080 00702af4 1548 -
+def ___fastflag 00702af4 d
+def __adjust_fdiv 00702af8 d
+def __pLastBlock 00702afc d
+def __lTotalAlloc 00702b00 d
+def __pFirstBlock 00702b04 d
+def __lCurAlloc 00702b08 d
+def __lMaxAlloc 00702b0c d
+def __umaskval 00702b10 d
+def __osver 00702b14 d
+def __winver 00702b18 d
+def __winmajor 00702b1c d
+def __winminor 00702b20 d
+def ___argc 00702b24 d
+def ___argv 00702b28 d
+def __environ 00702b30 d
+def ___initenv 00702b34 d
+def __wenviron 00702b38 d
+def ___winitenv 00702b3c d
+def __pgmptr 00702b40 d
+def __exitflag 00702b48 d
+def __C_Termination_Done 00702b4c d
+def __C_Exit_Done 00702b50 d
+def __fExit__1__doexit__9 00702b54 d
+def __aenvptr 00702b58 d
+def ___error_mode 00702b60 d
+def ___itimeb 00702b68 d
+def __cflush 00702b74 d
+def _ctrlc_action 00702b78 d
+def _ctrlbreak_action 00702b7c d
+def _abort_action 00702b80 d
+def _term_action 00702b84 d
+def __pfnMessageBoxA__1____crtMessageBoxA__9 00702b8c d
+def __pfnGetActiveWindow__1____crtMessageBoxA__9 00702b90 d
+def __pfnGetLastActivePopup__1____crtMessageBoxA__9 00702b94 d
+def __pfnwsprintfA__2___CrtDbgReport__9 00702b98 d
+def _sigcritsect 00702ba0 d
+def _ltlcritsect 00702bb8 d
+def _hlcritsect 00702bd0 d
+def _xlcritsect 00702be8 d
+def __f_use__1____crtLCMapStringW__9 00702c00 d
+def __f_use__1____crtLCMapStringA__9 00702c04 d
+def ___lc_handle 00702c18 d
+def ___lc_codepage 00702c30 d
+def __newmode 00702c34 d
+def ___pnhHeap__3P6AHI_ZA 00702c38 d
+def ___sbh_decommitable_pages 00702c3c d
+def __f_use__1____crtGetStringTypeW__9 00702c40 d
+def __f_use__1____crtGetStringTypeA__9 00702c44 d
+def ___pgmname__1___setargv__9 00702c48 d
+def __f_use__1____crtGetEnvironmentStringsA__9 00702d50 d
+def __mbctype 00702d58 d
+def __mbcasemap 00702e60 d
+def ___mbcodepage 00702f60 d
+def ___mblcid 00702f64 d
+def ___mbulinfo 00702f68 d
+def _fSystemSet 00702f74 d
+def __adbgmsg 00702f78 d
+def __stdbuf 00702f80 d
+def __commode 00702f88 d
+def ___lc_time_intl 00702f8c d
+def __dec_pnt__1____init_numeric__9 00702f90 d
+def __thous_sep__1____init_numeric__9 00702f94 d
+def __grping__1____init_numeric__9 00702f98 d
+def ___lconv_intl 00702f9c d
+def __ctype1__1____init_ctype__9 00702fa0 d
+def __wctype1__1____init_ctype__9 00702fa4 d
+def ___lc_id 00702fa8 d
+def _tzapiused 00702ff0 d
+def _tzinfo 00702ff8 d
+def _lastTZ 007030a4 d
+def __first_time__1____tzset__9 007030a8 d
+def __f_use__1____crtCompareStringW__9 007030ac d
+def __f_use__1____crtCompareStringA__9 007030b0 d
+def __fmode 007030b4 d
+def __wcbuffer__4____getlocaleinfo__9 007030c0 d
+def ___lconv_static_null 007030c8 d
+def _tb 007030d0 d
+def __f_use__1____crtGetLocaleInfoW__9 007030f4 d
+def __f_use__1____crtGetLocaleInfoA__9 007030f8 d
+section .bss c0300080 007df134 4416 -
+def ___ismbcodepage 007df134 d
+def ___pioinfo 007df140 d
+def __nhandle 007df240 d
+def _HANDLE_007df244 007df244 d
+def _DAT_007df248 007df248 d
+def _LONG_007df24c 007df24c d
+def _DAT_007df250 007df250 d
+def ___piob 007df254 d
+def $L007df260 007df260 d
+def __nstream 007e0260 d
+def __acmdln 007e0264 d
+def _DAT_007e0268 007e0268 d
+def _DAT_007e026c 007e026c d
+def _DAT_007e0270 007e0270 d
+section .rdata 40400040 005e2f48 7008 2ae4f9a4
+def _DAT_005e2f48 005e2f48 d
+def _DAT_005e2f4c 005e2f4c d
+def $L005e2f50 005e2f50 d
+def $L005e2f78 005e2f78 d
+def $L005e2fb8 005e2fb8 d
+def $L005e3028 005e3028 d
+def $L005e3038 005e3038 d
+def $L005e3040 005e3040 d
+def $L005e3048 005e3048 d
+def $L005e3060 005e3060 d
+def $L005e306c 005e306c d
+def _DOUBLE_005e3080 005e3080 d
+def $L005e3088 005e3088 d
+def $L005e3098 005e3098 d
+def $L005e30a4 005e30a4 d
+def _DOUBLE_005e30b8 005e30b8 d
+def $L005e30c0 005e30c0 d
+def $L005e30cc 005e30cc d
+def $L005e30dc 005e30dc d
+def $L005e30e8 005e30e8 d
+def $L005e30fc 005e30fc d
+def $L005e310c 005e310c d
+def $L005e3120 005e3120 d
+def $L005e3128 005e3128 d
+def $L005e3138 005e3138 d
+def $L005e3144 005e3144 d
+def $L005e314c 005e314c d
+def $L005e3154 005e3154 d
+def $L005e3158 005e3158 d
+def $L005e3160 005e3160 d
+def $L005e3168 005e3168 d
+def $L005e319c 005e319c d
+def $L005e31c0 005e31c0 d
+def $L005e31e4 005e31e4 d
+def $L005e321c 005e321c d
+def $L005e3228 005e3228 d
+def $L005e323c 005e323c d
+def $L005e3258 005e3258 d
+def $L005e3274 005e3274 d
+def $L005e32a8 005e32a8 d
+def $L005e32e4 005e32e4 d
+def $L005e332c 005e332c d
+def $L005e3350 005e3350 d
+def $L005e3380 005e3380 d
+def $L005e33a4 005e33a4 d
+def $L005e33dc 005e33dc d
+def $L005e33f4 005e33f4 d
+def $L005e340c 005e340c d
+def $L005e342c 005e342c d
+def $L005e346c 005e346c d
+def $L005e3498 005e3498 d
+def $L005e34c4 005e34c4 d
+def $L005e34ec 005e34ec d
+def $L005e3508 005e3508 d
+def $L005e3544 005e3544 d
+def $L005e3570 005e3570 d
+def $L005e3590 005e3590 d
+def $L005e35bc 005e35bc d
+def $L005e35c4 005e35c4 d
+def $L005e35f0 005e35f0 d
+def $L005e3614 005e3614 d
+def $L005e3638 005e3638 d
+def $L005e365c 005e365c d
+def $L005e3680 005e3680 d
+def $L005e36a4 005e36a4 d
+def $L005e36cc 005e36cc d
+def $L005e36e4 005e36e4 d
+def $L005e3718 005e3718 d
+def $L005e3740 005e3740 d
+def $L005e3774 005e3774 d
+def $L005e377c 005e377c d
+def $L005e3788 005e3788 d
+def $L005e379c 005e379c d
+def $L005e37b0 005e37b0 d
+def $L005e37c0 005e37c0 d
+def $L005e37c8 005e37c8 d
+def $L005e37e0 005e37e0 d
+def $L005e37e8 005e37e8 d
+def _DOUBLE_005e37f0 005e37f0 d
+def _DAT_005e37f8 005e37f8 d
+def $L005e3804 005e3804 d
+def $L005e3810 005e3810 d
+def $L005e381c 005e381c d
+def $L005e3828 005e3828 d
+def $L005e3834 005e3834 d
+def $L005e3850 005e3850 d
+def $L005e3878 005e3878 d
+def $L005e3884 005e3884 d
+def $L005e3890 005e3890 d
+def $L005e3898 005e3898 d
+def _DOUBLE_005e38a8 005e38a8 d
+def $L005e38b0 005e38b0 d
+def $L005e38cc 005e38cc d
+def _DOUBLE_005e38d8 005e38d8 d
+def $L005e38e0 005e38e0 d
+def $L005e38e8 005e38e8 d
+def $L005e38f4 005e38f4 d
+def $L005e3908 005e3908 d
+def $L005e3918 005e3918 d
+def $L005e3924 005e3924 d
+def $L005e3930 005e3930 d
+def _One 005e3940 d
+def __DEFAULT_CW_in_mem 005e3948 d
+def __pi_by_2_to_61 005e394a d
+def _DblMax 005e3954 d
+def _DblMin 005e395c d
+def _IeeeAdjO 005e3964 d
+def _IeeeAdjU 005e396c d
+def _infinity 005e3974 d
+def _zero 005e397c d
+def $L005e3984 005e3984 d
+def $L005e3988 005e3988 d
+def $L005e398c 005e398c d
+def $L005e3990 005e3990 d
+def $L005e3998 005e3998 d
+def $L005e39a0 005e39a0 d
+def $L005e39a8 005e39a8 d
+def $L005e39b0 005e39b0 d
+def $L005e39b8 005e39b8 d
+def $L005e39c0 005e39c0 d
+def $L005e39c8 005e39c8 d
+def $L005e39d0 005e39d0 d
+def $L005e39d8 005e39d8 d
+def $L005e39dc 005e39dc d
+def $L005e39e0 005e39e0 d
+def $L005e39e4 005e39e4 d
+def $L005e39ec 005e39ec d
+def $L005e39f4 005e39f4 d
+def $L005e39fc 005e39fc d
+def $L005e3a04 005e3a04 d
+def $L005e3a0c 005e3a0c d
+def $L005e3a14 005e3a14 d
+def $L005e3a1c 005e3a1c d
+def $L005e3a24 005e3a24 d
+def $L005e3a2c 005e3a2c d
+def $L005e3a30 005e3a30 d
+def $L005e3a34 005e3a34 d
+def _DOUBLE_005e3a38 005e3a38 d
+def _DOUBLE_005e3a40 005e3a40 d
+def _DblMax_005e3a50 005e3a50 d
+def _DblMin_005e3a58 005e3a58 d
+def _IeeeAdjO_005e3a60 005e3a60 d
+def _IeeeAdjU_005e3a68 005e3a68 d
+def _infinity_005e3a70 005e3a70 d
+def _zero_005e3a78 005e3a78 d
+def $L005e3a80 005e3a80 d
+def $L005e3ab0 005e3ab0 d
+def $L005e3ac0 005e3ac0 d
+def ___lookuptable 005e3ad0 d
+def $L005e3b2c 005e3b2c d
+def $L005e3b3c 005e3b3c d
+def $L005e3b44 005e3b44 d
+def $L005e3b50 005e3b50 d
+def $L005e3b60 005e3b60 d
+def $L005e3b74 005e3b74 d
+def $L005e3b7c 005e3b7c d
+def $L005e3b84 005e3b84 d
+def $L005e3b90 005e3b90 d
+def $L005e3b94 005e3b94 d
+def $L005e3ba8 005e3ba8 d
+def $L005e3bd4 005e3bd4 d
+def $L005e3c08 005e3c08 d
+def $L005e3c14 005e3c14 d
+def $L005e3c38 005e3c38 d
+def $L005e3c8c 005e3c8c d
+def $L005e3c98 005e3c98 d
+def $L005e3ca0 005e3ca0 d
+def _DAT_005e3ca8 005e3ca8 d
+def $L005e3cac 005e3cac d
+def $L005e3d20 005e3d20 d
+def $L005e3d2c 005e3d2c d
+def $L005e3d44 005e3d44 d
+def $L005e3d4c 005e3d4c d
+def $L005e3d58 005e3d58 d
+def $L005e3d60 005e3d60 d
+def $L005e3d74 005e3d74 d
+def $L005e3d80 005e3d80 d
+def _DAT_005e3d8c 005e3d8c d
+def _DAT_005e3d90 005e3d90 d
+def $L005e3d94 005e3d94 d
+def $L005e3d9c 005e3d9c d
+def $L005e3da8 005e3da8 d
+def $L005e3db4 005e3db4 d
+def $L005e3dc0 005e3dc0 d
+def $L005e3dcc 005e3dcc d
+def $L005e3dd4 005e3dd4 d
+def $L005e3dd8 005e3dd8 d
+def $L005e3de4 005e3de4 d
+def $L005e3df0 005e3df0 d
+def $L005e3dfc 005e3dfc d
+def $L005e3e08 005e3e08 d
+def $L005e3e14 005e3e14 d
+def $L005e3e20 005e3e20 d
+def $L005e3e2c 005e3e2c d
+def $L005e3e3c 005e3e3c d
+def $L005e3e40 005e3e40 d
+def $L005e3e50 005e3e50 d
+def $L005e3e60 005e3e60 d
+def $L005e3e70 005e3e70 d
+def $L005e3e98 005e3e98 d
+def $L005e3ed0 005e3ed0 d
+def $L005e3f08 005e3f08 d
+def $L005e3f30 005e3f30 d
+def $L005e3f68 005e3f68 d
+def $L005e3f94 005e3f94 d
+def $L005e3fb8 005e3fb8 d
+def $L005e3fe8 005e3fe8 d
+def $L005e4014 005e4014 d
+def $L005e4038 005e4038 d
+def $L005e4064 005e4064 d
+def $L005e4090 005e4090 d
+def $L005e40b8 005e40b8 d
+def $L005e40d4 005e40d4 d
+def $L005e40dc 005e40dc d
+def $L005e40e8 005e40e8 d
+def $L005e4100 005e4100 d
+def _rt_probe_read4_scopetable 005e4110 d
+def $L005e411c 005e411c d
+def _DOUBLE_005e4128 005e4128 d
+def _DOUBLE_005e4130 005e4130 d
+def _DOUBLE_005e4138 005e4138 d
+def $L005e4140 005e4140 d
+def $L005e4148 005e4148 d
+def $L005e4154 005e4154 d
+def $L005e4160 005e4160 d
+def $L005e416c 005e416c d
+def $L005e4178 005e4178 d
+def $L005e4184 005e4184 d
+def $L005e4190 005e4190 d
+def $L005e4198 005e4198 d
+def $L005e41a0 005e41a0 d
+def $L005e41a8 005e41a8 d
+def $L005e41b4 005e41b4 d
+def $L005e41bc 005e41bc d
+def $L005e41c8 005e41c8 d
+def $L005e41d4 005e41d4 d
+def $L005e41e8 005e41e8 d
+def $L005e41f8 005e41f8 d
+def $L005e4200 005e4200 d
+def $L005e420c 005e420c d
+def $L005e4218 005e4218 d
+def $L005e4224 005e4224 d
+def $L005e4230 005e4230 d
+def $L005e4238 005e4238 d
+def $L005e4250 005e4250 d
+def $L005e425c 005e425c d
+def $L005e4264 005e4264 d
+def $L005e426c 005e426c d
+def $L005e4274 005e4274 d
+def $L005e427c 005e427c d
+def $L005e4284 005e4284 d
+def $L005e428c 005e428c d
+def $L005e4294 005e4294 d
+def $L005e429c 005e429c d
+def $L005e42a4 005e42a4 d
+def $L005e42ac 005e42ac d
+def $L005e42b8 005e42b8 d
+def $L005e42c0 005e42c0 d
+def $L005e42c8 005e42c8 d
+def $L005e42d0 005e42d0 d
+def $L005e42d8 005e42d8 d
+def $L005e42e0 005e42e0 d
+def $L005e42fc 005e42fc d
+def $L005e430c 005e430c d
+def $L005e431c 005e431c d
+def $L005e4330 005e4330 d
+def $L005e433c 005e433c d
+def $L005e434c 005e434c d
+def $L005e4358 005e4358 d
+def $L005e4368 005e4368 d
+def $L005e4370 005e4370 d
+def $L005e437c 005e437c d
+def $L005e4388 005e4388 d
+def $L005e4394 005e4394 d
+def $L005e4398 005e4398 d
+def $L005e43a4 005e43a4 d
+def $L005e43b0 005e43b0 d
+def $L005e43b8 005e43b8 d
+def $L005e43c8 005e43c8 d
+def $L005e43d0 005e43d0 d
+def $L005e43d8 005e43d8 d
+def $L005e43e0 005e43e0 d
+def $L005e43e8 005e43e8 d
+def $L005e43f0 005e43f0 d
+def $L005e43f4 005e43f4 d
+def $L005e43f8 005e43f8 d
+def $L005e43fc 005e43fc d
+def $L005e4404 005e4404 d
+def $L005e4414 005e4414 d
+def $L005e4428 005e4428 d
+def $L005e4438 005e4438 d
+def $L005e444c 005e444c d
+def $L005e445c 005e445c d
+def $L005e4470 005e4470 d
+def $L005e4480 005e4480 d
+def $L005e4494 005e4494 d
+def $L005e44a4 005e44a4 d
+def $L005e44b4 005e44b4 d
+def $L005e44c8 005e44c8 d
+def $L005e44dc 005e44dc d
+def $L005e44f0 005e44f0 d
+def $L005e4500 005e4500 d
+def $L005e451c 005e451c d
+def $L005e4530 005e4530 d
+def $L005e4544 005e4544 d
+def $L005e4554 005e4554 d
+def $L005e4564 005e4564 d
+def $L005e4578 005e4578 d
+def $L005e4590 005e4590 d
+def $L005e45a4 005e45a4 d
+def $L005e45b8 005e45b8 d
+def $L005e45c4 005e45c4 d
+def $L005e45d4 005e45d4 d
+def $L005e45e4 005e45e4 d
+def $L005e45f4 005e45f4 d
+def $L005e4608 005e4608 d
+def $L005e461c 005e461c d
+def $L005e462c 005e462c d
+def $L005e463c 005e463c d
+def $L005e4650 005e4650 d
+def $L005e4660 005e4660 d
+def $L005e4670 005e4670 d
+def $L005e467c 005e467c d
+def $L005e4688 005e4688 d
+def $L005e4694 005e4694 d
+def $L005e46b0 005e46b0 d
+def $L005e46c8 005e46c8 d
+def $L005e46d4 005e46d4 d
+def $L005e46e4 005e46e4 d
+def $L005e46f0 005e46f0 d
+def $L005e4704 005e4704 d
+def $L005e4710 005e4710 d
+def $L005e4720 005e4720 d
+def $L005e472c 005e472c d
+def $L005e4740 005e4740 d
+def $L005e4750 005e4750 d
+def $L005e4764 005e4764 d
+def $L005e4778 005e4778 d
+def $L005e478c 005e478c d
+def $L005e47a0 005e47a0 d
+def $L005e47a8 005e47a8 d
+def $L005e47ac 005e47ac d
+def $L005e47b0 005e47b0 d
+def $L005e47bc 005e47bc d
+def $L005e47c4 005e47c4 d
+def $L005e47d0 005e47d0 d
+def $L005e47e4 005e47e4 d
+def $L005e47f8 005e47f8 d
+def $L005e4804 005e4804 d
+def $L005e4810 005e4810 d
+def $L005e4834 005e4834 d
+def $L005e4880 005e4880 d
+def __TSCHAR__ACCESS_005e4888 005e4888 d
+def $L005e488c 005e488c d
+def $L005e4898 005e4898 d
+def $L005e48d8 005e48d8 d
+def _DOUBLE_005e48f0 005e48f0 d
+def $L005e48f8 005e48f8 d
+def $L005e4900 005e4900 d
+def $L005e4908 005e4908 d
+def $L005e4910 005e4910 d
+def $L005e4918 005e4918 d
+def $L005e4924 005e4924 d
+def $L005e4930 005e4930 d
+def $L005e4938 005e4938 d
+def $L005e494c 005e494c d
+def $L005e4954 005e4954 d
+def $L005e4958 005e4958 d
+def $L005e495c 005e495c d
+def $L005e4968 005e4968 d
+def $L005e4974 005e4974 d
+def $L005e497c 005e497c d
+def $L005e4988 005e4988 d
+def $L005e4990 005e4990 d
+def $L005e4998 005e4998 d
+def $L005e49a0 005e49a0 d
+def $L005e49a8 005e49a8 d
+def $L005e49b0 005e49b0 d
+def $L005e49bc 005e49bc d
+def $L005e49c4 005e49c4 d
+def $L005e49c8 005e49c8 d
+def $L005e49cc 005e49cc d
+def $L005e49d0 005e49d0 d
+def $L005e49d4 005e49d4 d
+def $L005e49d8 005e49d8 d
+def $L005e49dc 005e49dc d
+def $L005e49e0 005e49e0 d
+def $L005e49e4 005e49e4 d
+def $L005e49e8 005e49e8 d
+def $L005e49ec 005e49ec d
+def $L005e49f0 005e49f0 d
+def $L005e49f4 005e49f4 d
+def $L005e4a00 005e4a00 d
+def $L005e4a08 005e4a08 d
+def $L005e4a14 005e4a14 d
+def $L005e4a20 005e4a20 d
+def $L005e4a28 005e4a28 d
+def $L005e4a30 005e4a30 d
+def $L005e4a38 005e4a38 d
+def $L005e4a3c 005e4a3c d
+def $L005e4a40 005e4a40 d
+def $L005e4a44 005e4a44 d
+def $L005e4a48 005e4a48 d
+def $L005e4a4c 005e4a4c d
+def $L005e4a50 005e4a50 d
+def $L005e4a54 005e4a54 d
+def $L005e4a60 005e4a60 d
+def $L005e4a6c 005e4a6c d
+def $L005e4a78 005e4a78 d
+def $L005e4a88 005e4a88 d
+ref 005e37fc a _WinMainCRTStartup 1f7
+ref 005e3800 a _WinMainCRTStartup 212
+ref 005e4114 a __rt_probe_read4@4 45
+ref 005e4118 a __rt_probe_read4@4 5e
+use _KERNEL32_DLL__RtlUnwind@16 f
+use _WinMain@16 f
 use __imp__CloseHandle@4 d
-use $L005e3d4c d
-use $L005e3d60 d
-use $L005e3d58 d
-use $L005e3d74 d
-use __f_use__1____crtLCMapStringW__9 d
-use _DAT_005e3d90 d
-use __imp__LCMapStringW@24 d
-use _DAT_005e3d8c d
-use __imp__LCMapStringA@24 d
-use ___lc_codepage d
-use __imp__WideCharToMultiByte@32 d
-use $L005e3d80 d
-use __f_use__1____crtLCMapStringA__9 d
-use ___pnhHeap__3P6AHI_ZA d
-use ___sbh_threshold d
+use __imp__CompareStringA@24 d
+use __imp__CompareStringW@24 d
+use __imp__CreateDirectoryA@8 d
+use __imp__CreateFileA@28 d
+use __imp__DebugBreak@0 d
+use __imp__DeleteCriticalSection@4 d
+use __imp__DeleteFileA@4 d
+use __imp__EnterCriticalSection@4 d
+use __imp__ExitProcess@4 d
+use __imp__FlushFileBuffers@4 d
+use __imp__FreeEnvironmentStringsA@4 d
+use __imp__FreeEnvironmentStringsW@4 d
+use __imp__GetACP@0 d
+use __imp__GetCPInfo@8 d
+use __imp__GetCommandLineA@0 d
+use __imp__GetConsoleMode@8 d
+use __imp__GetCurrentDirectoryA@8 d
+use __imp__GetCurrentProcess@0 d
+use __imp__GetCurrentThreadId@0 d
+use __imp__GetDriveTypeA@4 d
+use __imp__GetEnvironmentStrings@0 d
+use __imp__GetEnvironmentStringsW@0 d
+use __imp__GetFileType@4 d
+use __imp__GetFullPathNameA@16 d
+use __imp__GetLastError@0 d
+use __imp__GetLocalTime@4 d
+use __imp__GetLocaleInfoA@16 d
+use __imp__GetLocaleInfoW@16 d
+use __imp__GetModuleFileNameA@12 d
+use __imp__GetModuleHandleA@4 d
+use __imp__GetOEMCP@0 d
+use __imp__GetProcAddress@8 d
+use __imp__GetStartupInfoA@4 d
+use __imp__GetStdHandle@4 d
+use __imp__GetStringTypeA@20 d
+use __imp__GetStringTypeW@16 d
+use __imp__GetTimeZoneInformation@4 d
+use __imp__GetVersion@0 d
 use __imp__HeapAlloc@12 d
-use __imp__HeapReAlloc@16 d
-use __imp__HeapFree@12 d
 use __imp__HeapCreate@12 d
 use __imp__HeapDestroy@4 d
-use ___small_block_heap d
+use __imp__HeapFree@12 d
+use __imp__HeapReAlloc@16 d
+use __imp__HeapValidate@12 d
+use __imp__InitializeCriticalSection@4 d
+use __imp__InterlockedDecrement@4 d
+use __imp__InterlockedIncrement@4 d
+use __imp__IsBadReadPtr@8 d
+use __imp__IsBadWritePtr@8 d
+use __imp__LCMapStringA@24 d
+use __imp__LCMapStringW@24 d
+use __imp__LeaveCriticalSection@4 d
+use __imp__LoadLibraryA@4 d
+use __imp__MoveFileA@8 d
+use __imp__MultiByteToWideChar@24 d
+use __imp__OutputDebugStringA@4 d
+use __imp__RaiseException@16 d
+use __imp__ReadConsoleInputA@16 d
+use __imp__ReadFile@20 d
+use __imp__SetConsoleMode@8 d
+use __imp__SetCurrentDirectoryA@4 d
+use __imp__SetEndOfFile@4 d
+use __imp__SetEnvironmentVariableA@8 d
+use __imp__SetEnvironmentVariableW@8 d
+use __imp__SetFilePointer@16 d
+use __imp__SetHandleCount@4 d
+use __imp__SetLastError@4 d
+use __imp__SetStdHandle@8 d
+use __imp__TerminateProcess@8 d
+use __imp__TlsAlloc@0 d
+use __imp__TlsGetValue@4 d
+use __imp__TlsSetValue@8 d
+use __imp__UnhandledExceptionFilter@4 d
 use __imp__VirtualAlloc@16 d
 use __imp__VirtualFree@12 d
-use ___sbh_p_starting_region d
-use ___sbh_decommitable_pages d
-use $L005e3dd8 d
-use __imp__GetFileType@4 d
-use __imp__GetStdHandle@4 d
-use __imp__SetHandleCount@4 d
-use __imp__SetFilePointer@16 d
-use $L005e3de4 d
-use __imp__ReadFile@20 d
-use __f_use__1____crtGetStringTypeW__9 d
-use __imp__GetStringTypeW@16 d
-use __imp__GetStringTypeA@20 d
-use $L005e3df0 d
-use __f_use__1____crtGetStringTypeA__9 d
-use $L005e3dfc d
-use __imp__SetStdHandle@8 d
-use __imp__UnhandledExceptionFilter@4 d
-use __ctype d
-use $L005e3e08 d
-use ___pgmname__1___setargv__9 d
-use __pgmptr d
-use $L005e3e14 d
-use ___argc d
-use ___argv d
-use __f_use__1____crtGetEnvironmentStringsA__9 d
-use __imp__GetEnvironmentStringsW@0 d
-use __imp__GetEnvironmentStrings@0 d
-use $L005e3e20 d
-use __imp__FreeEnvironmentStringsW@4 d
-use __imp__FreeEnvironmentStringsA@4 d
-use ___mbcodepage d
-use ___rgcode_page_info d
-use ___rgctypeflag d
-use ___ismbcodepage d
-use ___mblcid d
-use ___mbulinfo d
-use __imp__GetCPInfo@8 d
-use _fSystemSet d
-use __imp__GetOEMCP@0 d
-use __imp__GetACP@0 d
-use __mbcasemap d
-use __NLG_Destination d
-use __adbgmsg d
-use _rterrs d
-use $L005e40b8 d
-use $L005e40d4 d
-use _cbrackset d
-use _sbrackset d
-use $L005e40dc d
-use __stdbuf d
-use $L005e40e8 d
-use __timezone d
-use __imp__GetLocalTime@4 d
-use __imp__FlushFileBuffers@4 d
-use __imp__DeleteCriticalSection@4 d
-use $L005e4100 d
-use _rt_probe_read4_scopetable d
-use ___winitenv d
-use $L005e411c d
-use __imp__SetEnvironmentVariableW@8 d
-use ___initenv d
-use __imp__SetEnvironmentVariableA@8 d
-use __minfinity d
-use _log2max d
-use _half_00644c12 d
-use _DOUBLE_005e4128 d
-use _DOUBLE_005e4130 d
-use __d_ind d
-use __d_mzero d
-use _DOUBLE_005e4138 d
-use $L005e4140 d
-use __imp__CreateFileA@28 d
-use __confh d
-use _DoubleFormat d
-use _FloatFormat d
-use $L005e4148 d
-use __fmode d
-use __umaskval d
-use $L005e4154 d
-use ___lc_time_curr d
-use ___lc_time_intl d
-use ___lc_time_c d
-use ___lc_id d
-use __dec_pnt__1____init_numeric__9 d
-use __thous_sep__1____init_numeric__9 d
-use __grping__1____init_numeric__9 d
-use ___lconv d
-use ___lconv_static_decimal d
-use ___decimal_point_length d
-use $L005e4160 d
-use $L005e3dd4 d
-use $L005e416c d
-use ___lconv_intl d
-use ___lconv_c d
-use ___lconv_static_null d
-use $L005e4178 d
-use __pwctype d
-use __ctype1__1____init_ctype__9 d
-use __wctype1__1____init_ctype__9 d
-use $L005e4810 d
-use $L005e4804 d
-use $L005e4834 d
-use __days d
-use __dstbias d
-use __first_time__1____tzset__9 d
-use _tzapiused d
-use _dstend d
-use _dststart d
-use __TSCHAR__ACCESS_005e4888 d
-use _tzinfo d
-use __imp__GetTimeZoneInformation@4 d
-use __daylight d
-use __tzname d
-use _lastTZ d
-use $L005e4880 d
-use _DAT_006455b4 d
-use _DAT_006455ec d
-use __lpdays d
-use __f_use__1____crtCompareStringW__9 d
-use __imp__CompareStringW@24 d
-use __imp__CompareStringA@24 d
-use $L005e488c d
-use __f_use__1____crtCompareStringA__9 d
-use $L005e4898 d
-use $L005e48d8 d
-use _DOUBLE_005e48f0 d
-use $L005e4910 d
-use $L005e4908 d
-use $L005e4900 d
-use $L005e48f8 d
-use $L005e4924 d
-use $L005e4918 d
-use __imp__SetEndOfFile@4 d
-use $L005e4a54 d
-use __wcbuffer__4____getlocaleinfo__9 d
-use $L005e4a60 d
-use _tb d
-use $L005e4a78 d
-use $L005e4a6c d
-use __f_use__1____crtGetLocaleInfoW__9 d
-use __imp__GetLocaleInfoW@16 d
-use __imp__GetLocaleInfoA@16 d
-use $L005e4a88 d
-use __f_use__1____crtGetLocaleInfoA__9 d
-use __pow10pos d
-use __pow10neg d
-use _WinMain@16 f
-use _KERNEL32_DLL__RtlUnwind@16 f
+use __imp__WideCharToMultiByte@32 d
+use __imp__WriteFile@20 d

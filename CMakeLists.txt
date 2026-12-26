@@ -27,9 +27,44 @@ endforeach()
 add_compile_options("$<$<CONFIG:Debug>:/Zi>")
 add_link_options("$<$<CONFIG:Debug>:/DEBUG>")
 
+# ---- zlib and the JPEG library of the Independent JPEG Group, in the versions that are in the original. CMake downloads them
+# when it runs for the first time; -DFETCHCONTENT_SOURCE_DIR_ZLIB=<folder> and ..._JPEG=<folder> name copies you already have
+include(FetchContent)
+if(POLICY CMP0135)
+  cmake_policy(SET CMP0135 NEW)
+endif()
+FetchContent_Declare(zlib URL https://zlib.net/fossils/zlib-1.0.9.tar.gz
+                     URL_HASH SHA256=af0aa8eb33e1d0a9a6a16dd4b71eb3ba7931a6212f77f098504e3dd52adbe39e)
+FetchContent_Declare(jpeg URL https://www.ijg.org/files/jpegsrc.v6b.tar.gz
+                     URL_HASH SHA256=75c3ec241e9996504fe02a9ed4d12f16b74ade713972f3db9e65ce95cd27e35d)
+FetchContent_MakeAvailable(zlib jpeg)
+
+function(add_published_library name)                         # neither has a CMakeLists.txt of its own
+  list(TRANSFORM ARGN REPLACE "(.+)" "${${name}_SOURCE_DIR}/\\1.c" OUTPUT_VARIABLE files)
+  add_library(${name} STATIC ${files})
+  # /GS- and the definition: they are linked with the C runtime of 1998, which has nothing that today's headers ask for
+  target_compile_options(${name} PRIVATE /w /O2 /GS- /arch:IA32)
+  target_compile_definitions(${name} PRIVATE _NO_CRT_STDIO_INLINE)
+endfunction()
+add_published_library(zlib adler32 crc32 deflate gzio infblock infcodes inffast inflate inftrees infutil trees zutil)
+add_published_library(jpeg jcomapi jdapimin jdapistd jdatasrc jdcoefct jdcolor jddctmgr jdhuff jdinput jdmainct jdmarker
+                      jdmaster jdmerge jdphuff jdpostct jdsample jerror jidctflt jidctfst jidctint jidctred jmemmgr jmemnobs
+                      jquant1 jquant2 jutils)
+# both read through the game's own files: lib/services.c
+target_compile_definitions(zlib PRIVATE fopen=gz_file_open fclose=gz_file_close fread=gz_file_read fwrite=gz_file_write
+                                        fputc=gz_file_putc ftell=gz_file_tell fseek=gz_file_seek fflush=gz_file_flush
+                                        ferror=gz_file_error)
+target_compile_definitions(jpeg PRIVATE fread=jpeg_file_read malloc=jpeg_memory_alloc free=jpeg_memory_free
+                                        fprintf=jpeg_message __acrt_iob_func=jpeg_message_stream)
+# the JPEG library's settings for this compiler, with one change: a boolean is an int, as in the game
+file(READ ${jpeg_SOURCE_DIR}/jconfig.vc jconfig)
+string(REPLACE "typedef unsigned char boolean" "typedef int boolean" jconfig "${jconfig}")
+file(WRITE ${CMAKE_CURRENT_BINARY_DIR}/jpeg/jconfig.h "${jconfig}")
+target_include_directories(jpeg PRIVATE ${CMAKE_CURRENT_BINARY_DIR}/jpeg)
+
 # ---- the game's code
 include(src/sources.cmake)
-add_library(game OBJECT ${SCOUNDREL_SOURCES})
+add_library(game OBJECT ${SCOUNDREL_SOURCES} lib/services.c)
 target_include_directories(game PRIVATE include)
 target_compile_options(game PRIVATE /utf-8 /Zc:preprocessor ${SCOUNDREL_CODE_OPTIONS})
 if(SCOUNDREL_WARNINGS)
@@ -65,7 +100,7 @@ function(cut_part list made)
     COMMENT "Cutting ${made} out of the original program file" VERBATIM)
   set(parts ${parts} ${CMAKE_CURRENT_BINARY_DIR}/${made} PARENT_SCOPE)
 endfunction()
-foreach(part pad data rdata other crt stream musyx ijg zlib)       # pad has to stay the first
+foreach(part pad other crt stream musyx)       # pad has to stay the first
   cut_part(${part} ${part}.obj)
 endforeach()
 cut_part(rsrc rsrc.res)
@@ -90,7 +125,7 @@ set(link_options
   /ALTERNATENAME:__ftol2_sse=__ftol /ALTERNATENAME:__ftol2=__ftol /ALTERNATENAME:__ftol3=__ftol
   /ALTERNATENAME:__allmul=__allmul@16 /ALTERNATENAME:__aulldiv=__aulldiv@16 /ALTERNATENAME:__aullrem=__aullrem@16)
 set(objects ${parts} ${import_libraries} $<TARGET_OBJECTS:game>)
-set(libraries dsound kernel32 ${import_libraries} ${CMAKE_CURRENT_BINARY_DIR}/rsrc.res)
+set(libraries zlib jpeg dsound kernel32 ${import_libraries} ${CMAKE_CURRENT_BINARY_DIR}/rsrc.res)
 
 add_executable(scoundrel WIN32 ${objects})
 set_target_properties(scoundrel PROPERTIES LINKER_LANGUAGE C)

@@ -164,31 +164,34 @@ ref 0059dbe1 a _stream_package_entries 0
 ref 0059dbe7 r _gsys_free@4 0
 ref 0059dbf8 a _stream_lock 0
 ref 0059dbff a __imp__CloseHandle@4 0
-use _stream_ready d
-use _stream_package_entry_count d
-use _stream_slots d
-use _stream_package_entries d
-use _stream_package_base d
-use _stream_lock_depth d
-use _stream_lock d
-use __imp__WaitForSingleObject@8 d
-use __imp__ReleaseSemaphore@12 d
-use _stream_next_handle d
-use _FLOAT_005e2f44 d
-use _FLOAT_005e2e30 d
-use __imp__CreateSemaphoreA@16 d
-use _stream_owns_package d
-use __imp__CloseHandle@4 d
-use @sndStreamAllocLength@4 f
-use _gsys_malloc@8 f
-use @stream_decoder_init@16 f
-use _gsys_free@4 f
-use @stream_decoder_stop@4 f
-use @sndStreamMixParameter@20 f
-use @stream_decoder_update@4 f
-use @stream_decoder_play@4 f
-use @sndStreamAlloc@40 f
-use @sndStreamFree@4 f
-use @stream_decoder_consume@8 f
+section .bss c0500080 006e1ba0 134996 -
+def _stream_next_handle 006e1ba0 d
+def _stream_slots 006e1ba8 d
+def _stream_lock 00702ae8 d
+def _stream_owns_package 00702aec d
+def _stream_ready 00702aed d
+def _stream_lock_depth 00702af0 d
+section .bss c0400080 007df128 12 -
+def _stream_package_entries 007df128 d
+def _stream_package_base 007df12c d
+def _stream_package_entry_count 007df130 d
+section .rdata 40300040 005e2f44 4 5b15eb94
+def _FLOAT_005e2f44 005e2f44 d
 use @hal_AddHook@4 f
 use @hal_RemoveHook@4 f
+use @sndStreamAlloc@40 f
+use @sndStreamAllocLength@4 f
+use @sndStreamFree@4 f
+use @sndStreamMixParameter@20 f
+use @stream_decoder_consume@8 f
+use @stream_decoder_init@16 f
+use @stream_decoder_play@4 f
+use @stream_decoder_stop@4 f
+use @stream_decoder_update@4 f
+use _FLOAT_005e2e30 d
+use __imp__CloseHandle@4 d
+use __imp__CreateSemaphoreA@16 d
+use __imp__ReleaseSemaphore@12 d
+use __imp__WaitForSingleObject@8 d
+use _gsys_free@4 f
+use _gsys_malloc@8 f

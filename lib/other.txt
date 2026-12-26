@@ -24,9 +24,9 @@ section .text 60400020 005bc438 8 e37446b3
 def $S005bc438 005bc438 d
 def _DINPUT_DLL__DirectInputCreateA@16 005bc438 f
 ref 005bc43a a __imp__DirectInputCreateA@16 0
-use __imp__RtlUnwind@16 d
+use __imp__DirectDrawCreate@12 d
+use __imp__DirectDrawEnumerateExA@12 d
+use __imp__DirectInputCreateA@16 d
 use __imp__DirectSoundCreate@12 d
 use __imp__DirectSoundEnumerateA@8 d
-use __imp__DirectDrawEnumerateExA@12 d
-use __imp__DirectDrawCreate@12 d
-use __imp__DirectInputCreateA@16 d
+use __imp__RtlUnwind@16 d

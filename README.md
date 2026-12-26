@@ -30,7 +30,7 @@ The code and the data come from the original program, so keep this repository pr
 | `src/stream` | the decoder for the speech |
 | `src/intrinsics.c` | six small functions that a modern compiler calls; the original compiler put their code directly where it was needed |
 | `include` | the headers for everything: types, functions and variables with their addresses in the original program, and the Windows functions the game uses |
-| `lib` | what the build needs to copy the libraries out of your own copy of the game (see "What `lib/` is") |
+| `lib` | what the build needs for the libraries: most are copied out of your own copy of the game (see "What `lib/` is") |
 | `window` | a replacement for DirectDraw that shows the game in a window |
 | `proof.tsv` | one line per function: address and size in the original, name, file, and the result of the proof |
 
@@ -47,6 +47,8 @@ You need:
 - Visual Studio 2026 or 2022 with the C++ tools
 - CMake: 4.2 or newer for Visual Studio 2026, 3.21 or newer for Visual Studio 2022
 - your own copy of the original `Rogue Squadron.EXE`, version 1.2, from the CD or from GOG
+- an internet connection the first time: CMake downloads the source code of zlib and of the JPEG library (730 KB) and checks
+  that the files are the right ones
 
 Run these two commands in this folder, with the path to your copy:
 
@@ -67,6 +69,8 @@ You can add these options to the first command:
 |---|---|
 | `-DSCOUNDREL_DISC_CHECK=OFF` | the game does not look for its CD-ROM |
 | `-DSCOUNDREL_WARNINGS=ON` | the compiler shows all warnings |
+| `-DFETCHCONTENT_SOURCE_DIR_ZLIB=<folder>` | uses zlib 1.0.9 from a folder of yours instead of downloading it |
+| `-DFETCHCONTENT_SOURCE_DIR_JPEG=<folder>` | the same for the JPEG library, version 6b |
 | `-DSCOUNDREL_CODE_OPTIONS="/O2;..."` | uses other compiler options than the proof did; the result has not been compared with the original |
 
 With the Visual Studio presets, `cmake --build build --config Debug` builds the same code with debug information. The sources
@@ -263,12 +267,16 @@ called `field_0x5c` is one whose purpose is unknown.
 
 ## What `lib/` is
 
-The game also contains libraries that are not its own: the C runtime, zlib, the JPEG library of the Independent JPEG Group, the
-MusyX sound system and a speech library. These are not rewritten. The build copies their machine code out of your own copy of
-the original program and links it in. It does the same with the icon and version information, and with the data that no module
-here defines.
+The game also contains libraries that are not its own.
 
-`lib/` contains what the build needs for that:
+Two of them are open source: zlib 1.0.9, and version 6b of the JPEG library. CMake downloads their published source code and
+compiles it. In the original they were changed to read through the game's own file functions, and `services.c` does the same
+from outside. The game comes with no file that needs either of them: its background pictures are JPEGs too, but the game has
+a decoder of its own for those. This software is based in part on the work of the Independent JPEG Group.
+
+The others are the C runtime, the MusyX sound system and a speech library. The build copies their machine code, with the data
+that belongs to it, out of your own copy of the original program and links it in. It does the same with the icon and version
+information. `lib/` contains what the build needs for that:
 
 - one list for each part, with addresses, names and checksums, but no bytes from the original
 - `cut.c`, a small program that copies the parts out; it stops if your program file is not the version the lists were made for
