@@ -163,6 +163,9 @@ Each change has its own commit, and a comment marks every changed place in the s
 - **Intro:** the copyright notice and the scene with the logos also have the chosen size, that of the current player.
 - **Score screen:** it has the chosen size too. On a wide screen its background is enlarged until it reaches the sides, so that
   its upper and lower edges are cut off.
+- **Switching to another program:** after Alt+Tab the full-screen game stayed black. When the picture size changes, the original
+  does not release the old depth buffer. It belongs to another screen mode, and while it exists, Windows does not restore the
+  surfaces that it took away. Now the game releases it. If Windows still does not restore them, the game makes them again.
 - **End of a mission:** the original can crash when a mission ends and the choice of missions comes back. It then puts a picture
   for the whole screen 70 lines too low, past the end of the screen's memory. Now the picture starts at the top.
 - **Frame rate:** most of the game goes by the time that has passed, but some parts take a fixed step in every frame. The game

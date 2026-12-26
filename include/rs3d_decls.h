@@ -3637,6 +3637,7 @@ void __cdecl hal_d3d_AllowLargeScreens(void);   /* not in the original */
 bool __fastcall hal_d3d_SetResolution(short width, short height, ushort depth, short border_top, short border_bottom, uint flags);   /* 0x57bbf0 */
 HRESULT __stdcall hal_d3d_EnumZBufferFormatsCallback(LPDDPIXELFORMAT ddpf, LPVOID context);   /* 0x57c120 */
 void __cdecl hal_d3d_ReleaseObjects(void);   /* 0x57c170 */
+bool __cdecl hal_d3d_RestoreScreen(void);   /* not in the original */
 bool __fastcall hal_InitD3D(ushort width, ushort height, ushort depth, ushort border_top, ushort border_bottom, uint flags, uint device);   /* 0x57c1a0 */
 void __cdecl hal_ExitD3D(void);   /* 0x57c240 */
 void __cdecl hal_d3d_RestoreDisplayMode(void);   /* 0x57c270 */

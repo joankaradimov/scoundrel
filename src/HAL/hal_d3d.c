@@ -1575,13 +1575,17 @@ void __cdecl hal_d3d_FlipBuffers(void)
 {
     HRESULT hr;
 
+    if (d3d.primary == NULL) {   /* not in the original: hal_d3d_RestoreScreen failed before */
+        hal_d3d_RestoreScreen();
+        return;
+    }
     if (d3d.state & HAL_D3D_VSYNC) {
         hr = d3d.primary->lpVtbl->Flip(d3d.primary, NULL, DDFLIP_WAIT);
     } else {
         hr = d3d.primary->lpVtbl->Flip(d3d.primary, NULL, DDFLIP_WAIT | DDFLIP_NOVSYNC);
     }
     if (hr == DDERR_SURFACELOST) {
-        hal_d3d_ddraw->lpVtbl->RestoreAllSurfaces(hal_d3d_ddraw);
+        hal_d3d_RestoreScreen();   /* the original only calls RestoreAllSurfaces and does not look whether it worked */
     }
 }
 
@@ -1606,6 +1610,9 @@ bool __fastcall hal_d3d_ExecuteDisplayList(uchar *dl)
     DWORD filter;
 
     hal_StartRenderTimer();
+    if (d3d.device == NULL) {   /* not in the original: hal_d3d_RestoreScreen failed */
+        return false;
+    }
     if (d3d.device->lpVtbl->BeginScene(d3d.device) != 0) {
         d3d.device->lpVtbl->EndScene(d3d.device);
         return false;
@@ -3192,9 +3199,7 @@ bool __fastcall hal_d3d_SetResolution(short width, short height, ushort depth, s
     hr = hal_d3d_ddraw->lpVtbl->QueryInterface(hal_d3d_ddraw, &IID_IDirect3D3, (void **)&d3d.direct3d);
     if (hr != 0) {
         hal_d3d_LogError("querying interface", hr);
-        d3d.primary->lpVtbl->Release(d3d.primary);
-        hal_d3d_ddraw->lpVtbl->RestoreDisplayMode(hal_d3d_ddraw);
-        goto failed;
+        goto release;
     }
     caps.dwCaps = DDSCAPS_BACKBUFFER | DDSCAPS_3DDEVICE;
     caps.dwCaps2 = 0;
@@ -3221,6 +3226,7 @@ bool __fastcall hal_d3d_SetResolution(short width, short height, ushort depth, s
             hal_d3d_LogError("temporarely getting device capabilities", hr);
             d3d.device->lpVtbl->Release(d3d.device);
         }
+        d3d.device = NULL;   /* for hal_d3d_ReleaseObjects */
     } else {
         hal_d3d_LogError("temporarely creating D3D device", hr);
     }
@@ -3256,7 +3262,6 @@ bool __fastcall hal_d3d_SetResolution(short width, short height, ushort depth, s
         hr = d3d.primary->lpVtbl->AddAttachedSurface(d3d.backbuffer, d3d.zbuffer);
         if (hr != 0) {
             hal_d3d_LogError("attaching z-buffer", hr);
-            d3d.zbuffer->lpVtbl->Release(d3d.zbuffer);
             goto release;
         }
     } else {
@@ -3312,8 +3317,7 @@ bool __fastcall hal_d3d_SetResolution(short width, short height, ushort depth, s
     return true;
 
 release:
-    d3d.direct3d->lpVtbl->Release(d3d.direct3d);
-    d3d.primary->lpVtbl->Release(d3d.primary);
+    hal_d3d_ReleaseObjects();   /* the original leaves the z-buffer, the device and the viewport */
     hal_d3d_ddraw->lpVtbl->RestoreDisplayMode(hal_d3d_ddraw);
 failed:
     log_Print("*** D3D could not beinitialized due to an error.");
@@ -3335,13 +3339,60 @@ HRESULT __stdcall hal_d3d_EnumZBufferFormatsCallback(LPDDPIXELFORMAT ddpf, LPVOI
     return DDENUMRET_OK;
 }
 
-/* Releases the viewport, the device, the Direct3D interface and the primary surface. */
+/* Releases the viewport, the device, the Direct3D interface, the z-buffer and the primary surface with its back buffer.
+   The original leaves the z-buffer. It then stays until the game ends, and because it belongs to another display mode,
+   RestoreAllSurfaces fails for all surfaces. Objects that are not there are left out, also not in the original. */
 void __cdecl hal_d3d_ReleaseObjects(void)
 {
-    d3d.viewport->lpVtbl->Release(d3d.viewport);
-    d3d.device->lpVtbl->Release(d3d.device);
-    d3d.direct3d->lpVtbl->Release(d3d.direct3d);
-    d3d.primary->lpVtbl->Release(d3d.primary);
+    if (d3d.viewport != NULL) {
+        d3d.viewport->lpVtbl->Release(d3d.viewport);
+        d3d.viewport = NULL;
+    }
+    if (d3d.device != NULL) {
+        d3d.device->lpVtbl->Release(d3d.device);
+        d3d.device = NULL;
+    }
+    if (d3d.direct3d != NULL) {
+        d3d.direct3d->lpVtbl->Release(d3d.direct3d);
+        d3d.direct3d = NULL;
+    }
+    if (d3d.zbuffer != NULL) {
+        d3d.zbuffer->lpVtbl->Release(d3d.zbuffer);
+        d3d.zbuffer = NULL;
+    }
+    d3d.backbuffer = NULL;   /* it goes with the primary surface */
+    if (d3d.primary != NULL) {
+        d3d.primary->lpVtbl->Release(d3d.primary);
+        d3d.primary = NULL;
+    }
+}
+
+/* Not in the original. Gets the surfaces back after another program had the screen. Where RestoreAllSurfaces cannot do
+   it, the game makes all of the screen's objects anew, as for a new size. While another program still has the screen
+   nothing happens: the next flip tries again. */
+bool __cdecl hal_d3d_RestoreScreen(void)
+{
+    if (d3d.primary != NULL && hal_d3d_ddraw->lpVtbl->RestoreAllSurfaces(hal_d3d_ddraw) == 0) {
+        hal_restored = true;
+        return true;
+    }
+    if (hal_d3d_ddraw->lpVtbl->TestCooperativeLevel(hal_d3d_ddraw) != 0) {
+        return false;
+    }
+    log_Print("The surfaces could not be restored: making them anew.");
+    {
+        short width = d3d.width;
+
+        hal_d3d_ReleaseObjects();
+        d3d.width = -1;   /* so that hal_d3d_SetResolution does not take the mode for set */
+        if (!hal_d3d_SetResolution(width, d3d.view_height, d3d.depth, d3d.border_top, d3d.border_bottom,
+                                   (d3d.state & HAL_D3D_VSYNC) >> 1)) {
+            Sleep(250);   /* not again in every frame */
+            return false;
+        }
+    }
+    hal_restored = true;
+    return true;
 }
 
 /* Starts the Direct3D back end: allocates the vertex buffers, starts the height maps and sets the display mode. */
@@ -3386,12 +3437,13 @@ void __cdecl hal_d3d_RestoreDisplayMode(void)
                                                DDSCL_NORMAL | DDSCL_MULTITHREADED | DDSCL_FPUSETUP);
 }
 
-/* Takes full-screen exclusive mode and sets the current display mode again. */
+/* Takes full-screen exclusive mode, sets the current display mode again and restores the surfaces. */
 void __cdecl hal_d3d_SetDisplayMode(void)
 {
     hal_d3d_ddraw->lpVtbl->SetCooperativeLevel(
         hal_d3d_ddraw, boot_hWnd, DDSCL_FULLSCREEN | DDSCL_EXCLUSIVE | DDSCL_MULTITHREADED | DDSCL_FPUSETUP);
     hal_d3d_ddraw->lpVtbl->SetDisplayMode(hal_d3d_ddraw, d3d.width, d3d.height, d3d.depth, 0, 0);
+    hal_d3d_RestoreScreen();   /* not in the original, which leaves it to the next flip */
 }
 
 /* Loads a gamma ramp of the exponent 1 / gamma; false where the driver has no gamma control or refuses the ramp. */
@@ -3427,6 +3479,9 @@ bool __fastcall hal_d3d_LockFrameBuffer(byte mode, hal_lock_info *info)
     DDSURFACEDESC2 desc;
 
     desc.dwSize = sizeof(desc);
+    if (surface == NULL) {   /* not in the original: hal_d3d_RestoreScreen failed */
+        return false;
+    }
     if (surface->lpVtbl->Lock(surface, NULL, &desc, DDLOCK_WAIT, NULL) != 0) {
         return false;
     }
