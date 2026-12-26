@@ -349,9 +349,9 @@ int __cdecl explosions_SmokeExplosionHandler(message_obj *obj, ushort msg, void 
         dt = data;
         vars->age += *dt;
         vars->alpha -= 512.0f * *dt;
-        /* note: by a tenth at each update, however long that took */
-        vars->sprite.width *= 1.1f;
-        vars->sprite.height *= 1.1f;
+        /* by a tenth in 1/30 second; in the original at each update, however long that took */
+        vars->sprite.width *= frame_time_Keep(1.1f, *dt);
+        vars->sprite.height *= frame_time_Keep(1.1f, *dt);
         vars->pos.y -= 1.0f * *dt;
         if (vars->alpha > 0.0f) {
             vars->sprite.rgba.a = (uchar)vars->alpha;

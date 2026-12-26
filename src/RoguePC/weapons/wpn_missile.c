@@ -161,7 +161,7 @@
 #endif
 
 #ifndef MAX_PITCH_STEP
-#define MAX_PITCH_STEP 15.0f /* degrees a call */
+#define MAX_PITCH_STEP 15.0f /* degrees in 1/30 second */
 #endif
 #ifndef DEG_PER_RAD
 #define DEG_PER_RAD 57.29578f
@@ -578,10 +578,12 @@ void __cdecl wpn_missile_StopWarningSound(MISSILE_VARS *mv)
 }
 
 /* Moves a missile that homes on targetPos by dt seconds. Each time SteerInterval has run down it turns toward
-   targetPos, by TurnRate degrees in a thirtieth of a second at most, with dt for the time however long the
-   interval is; it sounds the warning when it is after the player; and with AvoidGround it pulls its nose up
-   when the ground is near. Closer than 4 to targetPos, AvoidGround is switched off, until a target is set
-   again. The speed grows with every call, by 0.4 more each time, up to MaxSpeed. */
+   targetPos, by TurnRate degrees at most, which is the turn of 1/30 second however long the interval is; without
+   an interval it does so all the time. It sounds the warning when it is after the player; and with AvoidGround it
+   pulls its nose up when the ground is near. Closer than 4 to targetPos, AvoidGround is switched off, until a
+   target is set again. The speed grows in each 1/30 second, by 0.4 more each time, up to MaxSpeed.
+   The original takes dt for the time of a turn, also where frames are shorter than the interval, so that such a
+   missile hardly turned at a high rate; and it raises the speed in each call, however short that is. */
 void __cdecl wpn_missile_UpdateHoming(MISSILE_VARS *mv, hal_vec3 *targetPos, float dt)
 {
     hal_vec3 to_target;
@@ -597,15 +599,37 @@ void __cdecl wpn_missile_UpdateHoming(MISSILE_VARS *mv, hal_vec3 *targetPos, flo
     hal_vec3 down;
     hal_vec3 pitch_axis;
     hal_quat pitch_rot;
+    float frames;       /* how many thirtieths of a second dt is */
+    float steer_dt;     /* the time to steer for */
+    float steer_frames; /* the same in thirtieths of a second */
+    float look_frames;
+    float max_pitch;
 
+    frames = frame_time_Frames(dt);
     mv->SteerTimer -= dt;
     if (mv->SteerTimer <= 0.0f) {
-        mv->SteerTimer = mv->SteerInterval;
+        steer_dt = dt;
+        steer_frames = frames;
+        if (frames < 1.0f) {
+            /* the time since it last steered, but no more than 1/30 second */
+            steer_dt = mv->SteerInterval - mv->SteerTimer;
+            if (steer_dt > 1.0f / 30.0f) {
+                steer_dt = 1.0f / 30.0f;
+            }
+            steer_frames = frame_time_Frames(steer_dt);
+            /* what the interval has run over counts for the next one */
+            mv->SteerTimer += mv->SteerInterval;
+            if (mv->SteerTimer < 0.0f) {
+                mv->SteerTimer = 0.0f;
+            }
+        } else {
+            mv->SteerTimer = mv->SteerInterval;
+        }
         to_target.x = targetPos->x - mv->common.pos.x;
         to_target.y = targetPos->y - mv->common.pos.y;
         to_target.z = targetPos->z - mv->common.pos.z;
         if (mv->at_player != 0) {
-            wpn_missile_UpdateWarningSound(mv, hal_vec_Length(&to_target), dt);
+            wpn_missile_UpdateWarningSound(mv, hal_vec_Length(&to_target), steer_dt);
         }
         if (hal_vec_Length(&to_target) < 4.0f) {
             mv->AvoidGround = 0;
@@ -614,7 +638,7 @@ void __cdecl wpn_missile_UpdateHoming(MISSILE_VARS *mv, hal_vec3 *targetPos, flo
         hal_vec_NormalizeCopy(&dir, &to_target);
         hal_vec_Cross(&axis, &mv->common.dir, &dir);
         if (hal_vec_Length(&axis) > 0.00001f) {
-            max_turn = mv->TurnRate * 30.0f * dt;
+            max_turn = mv->TurnRate * 30.0f * steer_dt;
             angle = hal_Acos(hal_vec_Dot(&dir, &mv->common.dir)) * DEG_PER_RAD;
             if (angle > max_turn) {
                 angle = max_turn;
@@ -630,16 +654,19 @@ void __cdecl wpn_missile_UpdateHoming(MISSILE_VARS *mv, hal_vec3 *targetPos, flo
         }
 
         if (mv->AvoidGround == 1) {
+            /* the original looks less far ahead the shorter the frame is */
+            look_frames = frames < 1.0f ? 1.0f : 30.0f * dt;
             /* note: the place to look at lies further ahead the slower the missile is: the velocity divides here */
-            ahead.x = (mv->common.vel.x == 0.0f ? 0.0f : 1.0f / mv->common.vel.x) * 4.0f * (30.0f * dt) +
+            ahead.x = (mv->common.vel.x == 0.0f ? 0.0f : 1.0f / mv->common.vel.x) * 4.0f * look_frames +
                       mv->common.pos.x;
-            ahead.y = (mv->common.vel.y == 0.0f ? 0.0f : 1.0f / mv->common.vel.y) * 4.0f * (30.0f * dt) +
+            ahead.y = (mv->common.vel.y == 0.0f ? 0.0f : 1.0f / mv->common.vel.y) * 4.0f * look_frames +
                       mv->common.pos.y;
-            ahead.z = (mv->common.vel.z == 0.0f ? 0.0f : 1.0f / mv->common.vel.z) * 4.0f * (30.0f * dt) +
+            ahead.z = (mv->common.vel.z == 0.0f ? 0.0f : 1.0f / mv->common.vel.z) * 4.0f * look_frames +
                       mv->common.pos.z;
             clearance = hmap_GetHeight(ahead.x, ahead.z, &hmap_reserved, NULL) - mv->common.pos.y;
             if (clearance < 0.1f) {
-                pitch = (mv->TurnRate + 2.0f) * mv->Speed * (30.0f * dt);
+                pitch = (mv->TurnRate + 2.0f) * mv->Speed * (30.0f * steer_dt);
+                max_pitch = MAX_PITCH_STEP * steer_frames;
                 flat_dir.x = mv->common.dir.x;
                 flat_dir.y = 0.0f;
                 flat_dir.z = mv->common.dir.z;
@@ -651,7 +678,7 @@ void __cdecl wpn_missile_UpdateHoming(MISSILE_VARS *mv, hal_vec3 *targetPos, flo
                 if (hal_vec_Length(&pitch_axis) > 0.000001f) {
                     if (pitch < 0.0f) {
                         hal_quat_SetAxisAngleNormalized(&pitch_rot, &pitch_axis,
-                                                        pitch < -MAX_PITCH_STEP ? -MAX_PITCH_STEP : pitch);
+                                                        pitch < -max_pitch ? -max_pitch : pitch);
                         hal_quat_RotateVector(&pitch_rot, &mv->common.dir, &dir);
                         mv->common.dir = dir;
                         hal_quat_RotateVector(&pitch_rot, &mv->common.down, &dir);
@@ -659,7 +686,7 @@ void __cdecl wpn_missile_UpdateHoming(MISSILE_VARS *mv, hal_vec3 *targetPos, flo
                         obj_common_Orthonormalize(&mv->common);
                     } else if (pitch > 0.0f) {
                         hal_quat_SetAxisAngleNormalized(&pitch_rot, &pitch_axis,
-                                                        pitch > MAX_PITCH_STEP ? MAX_PITCH_STEP : pitch);
+                                                        pitch > max_pitch ? max_pitch : pitch);
                         hal_quat_RotateVector(&pitch_rot, &mv->common.dir, &dir);
                         mv->common.dir = dir;
                         hal_quat_RotateVector(&pitch_rot, &mv->common.down, &dir);
@@ -671,8 +698,9 @@ void __cdecl wpn_missile_UpdateHoming(MISSILE_VARS *mv, hal_vec3 *targetPos, flo
         }
     }
 
-    mv->extra_speed += 0.4f;
-    mv->Speed += mv->extra_speed;
+    /* in a whole frame, as in the original: extra_speed grows by 0.4, and Speed by the new extra_speed */
+    mv->Speed += (mv->extra_speed + 0.2f * (frames + 1.0f)) * frames;
+    mv->extra_speed += 0.4f * frames;
     if (mv->Speed > mv->MaxSpeed) {
         mv->Speed = mv->MaxSpeed;
     }
@@ -713,15 +741,18 @@ void __cdecl wpn_missile_StartWarningSound(MISSILE_VARS *mv)
     }
 }
 
-/* Moves a burnt-out missile by dt seconds: turns its nose down, by MAX_PITCH_STEP degrees at most, and adds a
-   fall speed to its velocity that grows by 0.4 with every call. */
+/* Moves a burnt-out missile by dt seconds: turns its nose down, by MAX_PITCH_STEP degrees at most in 1/30 second,
+   and adds a fall speed to its velocity that grows by 0.4 in that time. The original does both in every call,
+   however short dt is. */
 void __cdecl wpn_missile_UpdateFall(MISSILE_VARS *mv, float dt)
 {
     float angle;
     hal_quat rot;
     hal_vec3 down;
     hal_vec3 vec; /* the axis; then the result of each rotation */
+    float frames; /* how many thirtieths of a second dt is */
 
+    frames = frame_time_Frames(dt);
     down.x = 0.0f;
     down.y = 1.0f;
     down.z = 0.0f;
@@ -732,9 +763,9 @@ void __cdecl wpn_missile_UpdateFall(MISSILE_VARS *mv, float dt)
             /* note: the axis is as long as the sine of the angle to down, where hal_quat_SetAxisAngle wants a
                unit vector, so the turn is smaller than the angle says, except from level flight */
             if (angle < 0.0f) {
-                hal_quat_SetAxisAngle(&rot, &vec, angle < -MAX_PITCH_STEP ? -MAX_PITCH_STEP : angle);
+                hal_quat_SetAxisAngle(&rot, &vec, (angle < -MAX_PITCH_STEP ? -MAX_PITCH_STEP : angle) * frames);
             } else if (angle > 0.0f) {
-                hal_quat_SetAxisAngle(&rot, &vec, angle > MAX_PITCH_STEP ? MAX_PITCH_STEP : angle);
+                hal_quat_SetAxisAngle(&rot, &vec, (angle > MAX_PITCH_STEP ? MAX_PITCH_STEP : angle) * frames);
             }
             hal_quat_RotateVector(&rot, &mv->common.dir, &vec);
             mv->common.dir = vec;
@@ -743,7 +774,7 @@ void __cdecl wpn_missile_UpdateFall(MISSILE_VARS *mv, float dt)
             obj_common_Orthonormalize(&mv->common);
         }
     }
-    mv->extra_speed += 0.4f;
+    mv->extra_speed += 0.4f * frames;
     mv->common.vel.x = mv->common.dir.x * mv->Speed;
     mv->common.vel.y = mv->common.dir.y * mv->Speed + mv->extra_speed;
     mv->common.vel.z = mv->common.dir.z * mv->Speed;

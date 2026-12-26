@@ -174,6 +174,7 @@ Each change has its own commit, and a comment marks every changed place in the s
     was thrown up steeply.
   - the weaving and bobbing of enemies, and the hovering of probe droids
   - lasers: your own fired faster the more frames there were, those of enemies a little, and the V-wing's hardly ever overheated
+  - missiles, which turned less and fell faster, the end of a laser shot, and the smoke of explosions
 - **Window version:** it shows the game in a window, or in one that covers the whole screen, at 60 frames per second. The game
   code is the same.
 

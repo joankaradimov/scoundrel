@@ -483,6 +483,7 @@ int __cdecl weapons_LaserHandler(message_obj *obj, ushort msg, void *data)
     DLIGHT_MSG light;
     OBJECT_TYPE_MSG owner_type;
     float *dt;
+    int steps;
     bool impact;
     bool hit_water;
     uint frame;
@@ -647,8 +648,9 @@ int __cdecl weapons_LaserHandler(message_obj *obj, ushort msg, void *data)
                     message_DeleteObject(laser->light_id);
                     laser->light_id = NODE_NIL;
                 }
-                laser->scale.z -= 0.2f;
-                if (laser->power > 1) {
+                /* the original takes this off in each frame, however short that is */
+                laser->scale.z -= 0.2f * frame_time_Frames(*dt);
+                for (steps = frame_time_Count(*dt); steps > 0 && laser->power > 1; steps--) {
                     laser->power--;
                 }
                 if (laser->scale.z <= 0.0f) {
