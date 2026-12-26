@@ -180,6 +180,9 @@ Each change has its own commit, and a comment marks every changed place in the s
     when the computer is too slow
   - explosions and debris in the scenes between the missions, the movements in the menu and the hangar, and the volume
     sliders
+- **Jerking fighters:** enemy and allied fighters weave from side to side while they follow their path, and turn their nose the
+  way they swerve. In the original, the nose jumps to the other side within one frame, at 30 frames per second about once a
+  second and at higher rates many times a second. Now it swings over in about a third of a second.
 - **Window version:** it shows the game in a window, or in one that covers the whole screen, at 60 frames per second. The game
   code is the same.
 

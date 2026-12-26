@@ -887,6 +887,9 @@ bool __cdecl ai_movement_TestFlag(AI_VARS *AI, int flag)
 #ifndef BOX_ABOVE_Z
 #define BOX_ABOVE_Z 0x8
 #endif
+#ifndef TURN_SHARE
+#define TURN_SHARE 0.2f /* not in the original: the part of the way to a new turn that 1/30 second takes */
+#endif
 #ifndef SQRT_HALF
 #define SQRT_HALF 0.70710677f
 #endif
@@ -904,8 +907,10 @@ bool __cdecl ai_movement_TestFlag(AI_VARS *AI, int flag)
    offset's angle around dir (SwayAngle) each ease to a random value and get the next one when they are
    there, or after 120 seconds; the easing goes by calls, not by dt.
    dir and down turn toward the change of the motion since the last step, by the angle between dir and the
-   motion, times a quarter of the speed; a turn over TurnLimit is cut by interpolating from the last
-   step's turn. With all three variances 0 nothing moves, and only the last step's turn and motion (Turn,
+   motion, times a quarter of the speed. The original takes that turn at once, and only one over TurnLimit in parts;
+   but each time the sway slows down or speeds up the change of the motion points the other way, and the nose jumped
+   from one side to the other within one frame. Here Turn always goes to the new turn in parts, TURN_SHARE of what is
+   left in 1/30 second. With all three variances 0 nothing moves, and only the last step's turn and motion (Turn,
    LastMotion) are reset: Sway, SwayAngle and their timers stay. */
 void __cdecl ai_movement_ApplyVariance(AI_VARS *AI, AI_SPLINE *sp, obj_common *common, float dt)
 {
@@ -919,6 +924,9 @@ void __cdecl ai_movement_ApplyVariance(AI_VARS *AI, AI_SPLINE *sp, obj_common *c
         hal_vec3 ofs_rot;
         hal_vec3 motion;
         hal_vec3 delta;
+        hal_quat turn;
+        float share; /* the part of the way from the last turn to the new one */
+        float length;
         float bank;
         float frames; /* how many thirtieths of a second dt is */
 
@@ -1073,10 +1081,10 @@ void __cdecl ai_movement_ApplyVariance(AI_VARS *AI, AI_SPLINE *sp, obj_common *c
             sp->LastMotion.z += delta.z * frames;
         }
 
+        hal_quat_SetCardinalAxisAngle(&turn, CARDINAL_AXIS_Z, 0.0f); /* no turn */
+        share = TURN_SHARE;
         if (hal_vec_Length(&motion) > 1e-05f && hal_vec_Length(&delta) > 1e-05f) {
             hal_vec3 axis;
-            hal_quat turn;
-            hal_quat limited;
             float angle;
 
             hal_vec_Normalize(&motion);
@@ -1087,19 +1095,37 @@ void __cdecl ai_movement_ApplyVariance(AI_VARS *AI, AI_SPLINE *sp, obj_common *c
             /* note: axis is not made a unit vector, as hal_quat_SetAxisAngle wants it: the turn is smaller
                than angle where the change of the motion is not square to dir */
             hal_quat_SetAxisAngle(&turn, &axis, -angle);
-            if (angle > sp->TurnLimit) {
-                /* the original takes this part of the way in each frame */
-                hal_quat_Slerp(&sp->Turn, &turn, frame_time_Share(sp->TurnLimit / angle, dt), &limited);
-                turn = limited;
+            if (angle * TURN_SHARE > sp->TurnLimit) {
+                share = sp->TurnLimit / angle;
             }
-            sp->Turn = turn;
-
-            hal_quat_RotateVector(&turn, &common->dir, &delta);
-            common->dir = delta;
-            hal_quat_RotateVector(&turn, &common->down, &delta);
-            common->down = delta;
-            obj_common_Orthonormalize(common);
         }
+
+        /* not hal_quat_Slerp, which the original takes for a turn over TurnLimit: its result is shorter than a unit
+           quaternion, the more so the smaller the part is */
+        if (turn.x * sp->Turn.x + turn.y * sp->Turn.y + turn.z * sp->Turn.z + turn.w * sp->Turn.w < 0.0f) {
+            /* the same turn, by the quaternion that is nearer to the last one */
+            turn.x = -turn.x;
+            turn.y = -turn.y;
+            turn.z = -turn.z;
+            turn.w = -turn.w;
+        }
+        share = frame_time_Share(share, dt);
+        turn.x = sp->Turn.x + (turn.x - sp->Turn.x) * share;
+        turn.y = sp->Turn.y + (turn.y - sp->Turn.y) * share;
+        turn.z = sp->Turn.z + (turn.z - sp->Turn.z) * share;
+        turn.w = sp->Turn.w + (turn.w - sp->Turn.w) * share;
+        length = (float)sqrt(turn.x * turn.x + turn.y * turn.y + turn.z * turn.z + turn.w * turn.w);
+        turn.x /= length;
+        turn.y /= length;
+        turn.z /= length;
+        turn.w /= length;
+        sp->Turn = turn;
+
+        hal_quat_RotateVector(&turn, &common->dir, &delta);
+        common->dir = delta;
+        hal_quat_RotateVector(&turn, &common->down, &delta);
+        common->down = delta;
+        obj_common_Orthonormalize(common);
     } else {
         hal_quat_SetCardinalAxisAngle(&sp->Turn, CARDINAL_AXIS_Z, 0.0f);
         sp->LastMotion.x = 0.0f;
