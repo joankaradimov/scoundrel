@@ -371,17 +371,19 @@ void __cdecl naboo_UpdateWeapons(NABOO_VARS *nv, float dt)
     float range;
 
     if (players[cv->player].craft.flags & PLAYER_CRAFT_ALIVE) {
+        /* note: the frame of a shot does not count, so in the original the guns fire faster the shorter the frames
+           are. frame_time_Rest makes up for it */
         if (cv->fire_timer > 0.0f) {
             cv->fire_timer -= dt;
         } else if (controller_IsPressed(nv->player, KEYFN_FIRE_MAIN)) {
             if (players[nv->player].craft.fire_mode == FIRE_MODE_LINKED) {
-                cv->fire_timer += cv->linked_fire_delay;
+                cv->fire_timer += cv->linked_fire_delay + frame_time_Rest(dt);
                 naboo_FireLaser(nv, cv->gun, NULL);
                 naboo_FireLaser(nv, cv->gun + 1, NULL);
                 /* one sound for the two shots, at the craft */
                 sndAddEmitter(NULL, &cv->common.pos.x, &cv->common.vel.x, 20.0f, 0.2f, 0, FX_NABOO_LASER, 90, 40);
             } else {
-                cv->fire_timer += cv->fire_delay;
+                cv->fire_timer += cv->fire_delay + frame_time_Rest(dt);
                 naboo_FireLaser(nv, cv->gun, &muzzle);
                 cv->gun ^= 1;
                 sndAddEmitter(NULL, &muzzle.x, &cv->common.vel.x, 20.0f, 0.2f, 0, FX_NABOO_LASER, 90, 40);

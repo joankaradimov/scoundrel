@@ -500,19 +500,21 @@ void __cdecl xwing_UpdateWeapons(XWING_VARS *xv, float dt)
     if (players[cv->player].craft.flags & PLAYER_CRAFT_ALIVE) {
         xwing_wing_state[xv->player] = xv->wing_state;
         xwing_wing_t[xv->player] = xv->wing_t;
+        /* note: the frame of a shot does not count, so in the original the guns fire faster the shorter the frames
+           are. frame_time_Rest makes up for it */
         if (cv->fire_timer > 0.0f) {
             cv->fire_timer -= dt;
         } else if (controller_IsPressed(xv->player, KEYFN_FIRE_MAIN)) {
             if (xv->wing_state != WINGS_CLOSED) {
                 if (players[xv->player].craft.fire_mode == FIRE_MODE_LINKED) {
-                    cv->fire_timer += cv->linked_fire_delay;
+                    cv->fire_timer += cv->linked_fire_delay + frame_time_Rest(dt);
                     xwing_FireLaser(xv, cv->gun, NULL);
                     xwing_FireLaser(xv, cv->gun + 1, NULL);
                     cv->gun ^= 2;
                     sndAddEmitter(NULL, &cv->common.pos.x, &cv->common.vel.x, 20.0f, 0.2f, 0,
                                   FX_XWING_LASER_LINKED, 90, 40);
                 } else if (players[xv->player].craft.fire_mode == FIRE_MODE_ALL) {
-                    cv->fire_timer = (float)(cv->fire_timer + cv->linked_fire_delay * 1.5);
+                    cv->fire_timer = (float)(cv->fire_timer + cv->linked_fire_delay * 1.5) + frame_time_Rest(dt);
                     xwing_FireLaser(xv, 0, NULL);
                     xwing_FireLaser(xv, 1, NULL);
                     xwing_FireLaser(xv, 2, NULL);
@@ -520,7 +522,7 @@ void __cdecl xwing_UpdateWeapons(XWING_VARS *xv, float dt)
                     sndAddEmitter(NULL, &cv->common.pos.x, &cv->common.vel.x, 20.0f, 0.2f, 0,
                                   FX_XWING_LASER_ALL, 90, 40);
                 } else {
-                    cv->fire_timer += cv->fire_delay;
+                    cv->fire_timer += cv->fire_delay + frame_time_Rest(dt);
                     xwing_FireLaser(xv, cv->gun, &muzzle);
                     cv->gun = (cv->gun + 1) & (XWING_NUM_GUNS - 1);
                     sndAddEmitter(NULL, &muzzle.x, &cv->common.vel.x, 20.0f, 0.2f, 0, FX_CRAFT_LASER, 90, 40);

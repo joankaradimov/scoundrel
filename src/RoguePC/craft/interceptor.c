@@ -315,22 +315,24 @@ void __cdecl interceptor_UpdateWeapons(INTERCEPTOR_VARS *iv, float dt)
     ushort target;
 
     if (players[cv->player].craft.flags & PLAYER_CRAFT_ALIVE) {
+        /* note: the frame of a shot does not count, so in the original the guns fire faster the shorter the frames
+           are. frame_time_Rest makes up for it */
         if (cv->fire_timer > 0.0f) {
             cv->fire_timer -= dt;
         } else if (controller_IsPressed(iv->player, KEYFN_FIRE_MAIN)) {
             if (players[iv->player].craft.fire_mode == FIRE_MODE_LINKED) {
-                cv->fire_timer += cv->linked_fire_delay;
+                cv->fire_timer += cv->linked_fire_delay + frame_time_Rest(dt);
                 interceptor_FireLaser(iv, cv->gun);
                 interceptor_FireLaser(iv, cv->gun + 1);
                 cv->gun ^= 2;
             } else if (players[iv->player].craft.fire_mode == FIRE_MODE_ALL) {
-                cv->fire_timer = (float)(cv->fire_timer + cv->linked_fire_delay * 1.5);
+                cv->fire_timer = (float)(cv->fire_timer + cv->linked_fire_delay * 1.5) + frame_time_Rest(dt);
                 interceptor_FireLaser(iv, 0);
                 interceptor_FireLaser(iv, 1);
                 interceptor_FireLaser(iv, 2);
                 interceptor_FireLaser(iv, 3);
             } else {
-                cv->fire_timer += cv->fire_delay;
+                cv->fire_timer += cv->fire_delay + frame_time_Rest(dt);
                 interceptor_FireLaser(iv, cv->gun);
                 cv->gun = (cv->gun + 1) & 3;
             }

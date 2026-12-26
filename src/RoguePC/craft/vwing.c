@@ -594,6 +594,8 @@ void __cdecl vwing_UpdateWeapons(VWING_VARS *vv, float dt)
     hal_vec3 muzzle;
 
     if (players[cv->player].craft.flags & PLAYER_CRAFT_ALIVE) {
+        /* note: the frame of a shot does not count, so in the original the guns fire faster the shorter the frames
+           are. frame_time_Rest makes up for it */
         if (cv->fire_timer > 0.0f) {
             cv->fire_timer -= dt;
         } else {
@@ -602,17 +604,19 @@ void __cdecl vwing_UpdateWeapons(VWING_VARS *vv, float dt)
                     if (vv->heat < GUN_HEAT_READY || !vv->overheated) {
                         vv->overheated = 0;
                         if (!vv->wait_release) {
-                            cv->fire_timer += cv->linked_fire_delay;
+                            cv->fire_timer += cv->linked_fire_delay + frame_time_Rest(dt);
                             /* one shot in six has a light */
                             vwing_FireLaser(vv, 0, vv->gun_roll, vv->shot_count % 6 == 0, &muzzle);
                             vv->shot_count++;
                             vwing_FireLaser(vv, 1, -vv->gun_roll, vv->shot_count % 6 == 0, &muzzle);
                             vv->shot_count++;
-                            vv->gun_roll += 800.0f * dt;
+                            vv->gun_roll += 800.0f * (dt + frame_time_Rest(dt));
                             if (vv->gun_roll > 360.0f) {
                                 vv->gun_roll -= 360.0f;
                             }
-                            vv->heat += 100.0f * dt;
+                            /* by the frame of the shot, or 1/30 second if it is shorter. In the original by the frame
+                               alone, so that at a high rate the guns hardly ever overheated */
+                            vv->heat += 100.0f * (dt + frame_time_Rest(dt));
                             if (vv->heat > GUN_HEAT_MAX) {
                                 vv->overheated = 1;
                                 craft_PlaySpeechOnce(SPEECH_VWING_OVERHEATED_1, SPEECH_SUBTITLE);
@@ -630,7 +634,7 @@ void __cdecl vwing_UpdateWeapons(VWING_VARS *vv, float dt)
                     if (vv->heat < GUN_HEAT_READY || !vv->overheated) {
                         vv->overheated = 0;
                         if (!vv->wait_release) {
-                            cv->fire_timer += cv->fire_delay;
+                            cv->fire_timer += cv->fire_delay + frame_time_Rest(dt);
                             vwing_FireLaser(vv, cv->gun, 0.0f, true, &muzzle);
                             cv->gun ^= 1;
                             sndAddEmitter(NULL, &muzzle.x, &cv->common.vel.x, 20.0f, 0.2f, 0, FX_CRAFT_LASER, 90, 40);

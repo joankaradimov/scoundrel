@@ -293,10 +293,12 @@ void __cdecl t16_UpdateWeapons(T16_VARS *tv, float dt)
     ushort target_id;
 
     if (players[cv->player].craft.flags & PLAYER_CRAFT_ALIVE) {
+        /* note: the frame of a shot does not count, so in the original the guns fire faster the shorter the frames
+           are. frame_time_Rest makes up for it */
         if (cv->fire_timer > 0.0f) {
             cv->fire_timer -= dt;
         } else if (controller_IsPressed(tv->player, KEYFN_FIRE_MAIN)) {
-            cv->fire_timer += cv->fire_delay;
+            cv->fire_timer += cv->fire_delay + frame_time_Rest(dt);
             t16_FireLaser(tv, cv->gun);
             cv->gun ^= 1;
         }

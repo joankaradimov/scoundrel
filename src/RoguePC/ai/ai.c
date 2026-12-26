@@ -1008,9 +1008,18 @@ void __cdecl ai_SetupGun(AI_VARS *AI, float BurstTime, float PauseTime, float Sh
    waits, no regular one is fired. */
 void __cdecl ai_TickGun(AI_VARS *AI, AI_GUN *gun, float dt, int unused)
 {
+    float tick;
+
     if (gun->FireFn == NULL) {
         return;
     }
+    /* not in the original: with short frames a shot comes only where one of the original's frames would begin. Else
+       each waits a little less, and the enemies fire faster */
+    tick = frame_time_Tick(dt);
+    if (tick == 0.0f && dt > 0.0f) {
+        return;
+    }
+    dt = tick;
     gun->Timer -= dt;
     if (gun->Timer > 0.0f && !(gun->ShotDelay > 0.0f)) {
         return;

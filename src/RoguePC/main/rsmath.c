@@ -843,7 +843,7 @@ void __cdecl rsmath_UpdateControls(rsFoovars *foo, float dt)
     foo->common.pos.y = ground_y;
 
     if (foo->FireDelay != 0.0f) {
-        foo->FireDelay -= dt;
+        foo->FireDelay -= frame_time_Tick(dt); /* the original: dt, so that it fires a little faster in short frames */
         if (foo->FireDelay < 0.0f) {
             foo->FireDelay = 0.0f;
         }

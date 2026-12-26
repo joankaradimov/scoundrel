@@ -399,18 +399,20 @@ void __cdecl ywing_UpdateWeapons(YWING_VARS *yv, float dt)
     ushort target;
 
     if (players[cv->player].craft.flags & PLAYER_CRAFT_ALIVE) {
+        /* note: the frame of a shot does not count, so in the original the guns fire faster the shorter the frames
+           are. frame_time_Rest makes up for it */
         if (cv->fire_timer > 0.0f) {
             cv->fire_timer -= dt;
         } else if (controller_IsPressed(yv->player, KEYFN_FIRE_MAIN)) {
             if (players[yv->player].craft.fire_mode == FIRE_MODE_LINKED) {
-                cv->fire_timer += cv->linked_fire_delay;
+                cv->fire_timer += cv->linked_fire_delay + frame_time_Rest(dt);
                 ywing_FireLaser(yv, cv->gun, &muzzle);
                 ywing_FireLaser(yv, cv->gun + 1, &muzzle);
                 /* note: ywing_FireLaser takes the lowest bit of gun only; the 2 shows in the index of the
                    point that weapons2_Fire is given below */
                 cv->gun ^= 2;
             } else {
-                cv->fire_timer += cv->fire_delay;
+                cv->fire_timer += cv->fire_delay + frame_time_Rest(dt);
                 ywing_FireLaser(yv, cv->gun, &muzzle);
                 cv->gun = (cv->gun + 1) & 1;
             }

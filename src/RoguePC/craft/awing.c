@@ -514,11 +514,13 @@ void __cdecl awing_UpdateWeapons(AWING_VARS *av, float dt)
     hal_matrix inv_mtx;
 
     if (players[cv->player].craft.flags & PLAYER_CRAFT_ALIVE) {
+        /* note: the frame of a shot does not count, so in the original the guns fire faster the shorter the frames
+           are. frame_time_Rest makes up for it */
         if (cv->fire_timer > 0.0f) {
             cv->fire_timer -= dt;
         } else if (controller_IsPressed(av->player, KEYFN_FIRE_MAIN)) {
             if (players[av->player].craft.fire_mode == FIRE_MODE_LINKED) {
-                cv->fire_timer += cv->linked_fire_delay;
+                cv->fire_timer += cv->linked_fire_delay + frame_time_Rest(dt);
                 awing_FireLaser(av, cv->gun, &muzzle);
                 sndAddEmitter(NULL, &muzzle.x, &cv->common.vel.x, 20.0f, 0.2f, 0, FX_CRAFT_LASER, 90, 40);
                 awing_FireLaser(av, cv->gun + 1, &muzzle);
@@ -526,7 +528,7 @@ void __cdecl awing_UpdateWeapons(AWING_VARS *av, float dt)
                 /* note: only the lowest bit of gun counts for the A-wing's two guns, so this changes nothing */
                 cv->gun ^= 2;
             } else {
-                cv->fire_timer += cv->fire_delay;
+                cv->fire_timer += cv->fire_delay + frame_time_Rest(dt);
                 awing_FireLaser(av, cv->gun, &muzzle);
                 cv->gun = (cv->gun + 1) & 1;
                 sndAddEmitter(NULL, &muzzle.x, &cv->common.vel.x, 20.0f, 0.2f, 0, FX_CRAFT_LASER, 90, 40);
