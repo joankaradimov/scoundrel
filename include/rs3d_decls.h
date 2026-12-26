@@ -902,6 +902,7 @@ void __cdecl object_FreeInstance(object_inst *inst);   /* 0x4710e0 */
 void __cdecl object_UncacheMeshLists(hob_object *obj);   /* 0x47121d */
 void __cdecl object_UncacheObjects(object_inst *inst);   /* 0x4712d5 */
 hob_object * __cdecl object_FindObject(char *name);   /* 0x47136c */
+float __cdecl object_GetLodDistScale(void);   /* not in the original */
 void __cdecl object_SetInstanceLod(object_inst *inst, int lod);   /* 0x47147e */
 int __cdecl object_DrawInstance(hal_view *view, object_inst *inst, hal_vec3 *center, float radius);   /* 0x4715b2 */
 int __cdecl object_IsInstanceVisible(hal_view *view, object_inst *inst, hal_vec3 *center, float radius);   /* 0x4719a6 */

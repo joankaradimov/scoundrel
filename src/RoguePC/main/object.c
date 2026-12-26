@@ -831,6 +831,14 @@ void __cdecl object_SetInstanceLod(object_inst *inst, int lod)
 
 #define CLAMP_COLOR(value) ((value) < 0.0f ? 0.0f : (value) >= 256.0f ? 255.0f : (value))
 
+/* Not in the original, which takes the distances as they are. Returns by how much the distances at which a model changes
+   to a coarser one are multiplied: the screen's height in units of 480 lines, so that a model changes at the same number
+   of pixels at every size. The coarsest models have no textures and look flat on a large screen. */
+float __cdecl object_GetLodDistScale(void)
+{
+    return hal_display_height > 480 ? hal_display_height / 480.0f : 1.0f;
+}
+
 /* Links the instance's first node into the view's render list when the sphere around center is in
    the view, and returns whether it did. Each instance is tested on every other frame only, in the
    set of the even or of the odd frames, which are filled evenly, and keeps the result in between;
@@ -904,7 +912,7 @@ int __cdecl object_DrawInstance(hal_view *view, object_inst *inst, hal_vec3 *cen
         for (lod = 0; lod < 4; lod++) {
             if (obj->mesh_lists[lod + 1] == NULL)
                 break;
-            if (lod_dist_tab[lod] > depth)
+            if (lod_dist_tab[lod] * object_GetLodDistScale() > depth) /* the original does not scale it */
                 break;
         }
         if (lod != inst->lod)
@@ -966,7 +974,7 @@ int __cdecl object_DrawInstanceScaled(hal_view *view, object_inst *inst, obj_com
             for (lod = 0; lod < 4; lod++) {
                 if (obj->mesh_lists[lod + 1] == NULL)
                     break;
-                if (lod_dist_tab[lod] > depth)
+                if (lod_dist_tab[lod] * object_GetLodDistScale() > depth) /* the original does not scale it */
                     break;
             }
             if (lod != inst->lod)

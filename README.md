@@ -161,6 +161,10 @@ Each change has its own commit, and a comment marks every changed place in the s
   be seen around the radar and the other displays, and dark boxes around the letters of the score screen. The empty part of
   these pictures is fully transparent, but drawing it still made what is behind it one step darker. Now the game leaves out
   what is fully transparent.
+- **Distant craft and vehicles:** the game draws them with simpler models the farther away they are, and the simplest have no
+  textures. The original changes models at fixed distances, chosen for the small screens of 1998: a TIE fighter loses its
+  textures at the same distance on every screen, and on a large one it is still easy to see there. Now these distances grow
+  with the height of the picture, so that a model changes when it is as many pixels large as in the original at 640x480.
 - **Briefing room, hangar and opening text:** in the original they always have 640x480 pixels. Now they have the size that is
   chosen for the missions, and show more at the sides on a wide screen. Their letters and pictures grow with the screen. If the
   chosen size is smaller than 640x480, they stay at 640x480.
