@@ -108,10 +108,10 @@
 #define INTERCEPTOR_MAX_SPEED 4.5f
 #endif
 #ifndef INTERCEPTOR_SPEED_STEP
-#define INTERCEPTOR_SPEED_STEP 0.225f /* an update's change of the target speed: down by the brakes, up back to the mid speed */
+#define INTERCEPTOR_SPEED_STEP 0.225f /* the change of the target speed in 1/30 second: down by the brakes, up back to the mid speed */
 #endif
 #ifndef INTERCEPTOR_THRUST_STEP
-#define INTERCEPTOR_THRUST_STEP 0.45f /* the most the throttle adds to the target speed in an update; the thrust control adds it for each second it has been held */
+#define INTERCEPTOR_THRUST_STEP 0.45f /* the most the throttle adds to the target speed in 1/30 second; the thrust control adds it for each second it has been held */
 #endif
 #ifndef INTERCEPTOR_CAM_DIST
 #define INTERCEPTOR_CAM_DIST 0.375f /* the chase camera's distance, and the step the brakes and the throttle change it by */
@@ -190,24 +190,27 @@ void __cdecl interceptor_Update(INTERCEPTOR_VARS *iv, float dt)
     float target_speed;
     float speed_scale;
     float thrust;
+    float frames; /* how many thirtieths of a second dt is */
     float accel;
     float decel;
 
     if (players[cv->player].craft.flags & PLAYER_CRAFT_ALIVE) {
         target_speed = cv->target_speed;
+        /* not in the original, which changes the speed by a whole step in each frame, however short that is */
+        frames = frame_time_Frames(dt);
         cam_dist = INTERCEPTOR_CAM_DIST;
         if (!controller_IsPressed(iv->player, KEYFN_BRAKES) && !controller_IsPressed(iv->player, KEYFN_THRUST)) {
             throttle_Update(&target_speed, &cam_dist, false, dt);
         }
         if (controller_IsPressed(iv->player, KEYFN_BRAKES) && !controller_IsPressed(iv->player, KEYFN_THRUST)) {
-            target_speed -= INTERCEPTOR_SPEED_STEP;
+            target_speed -= INTERCEPTOR_SPEED_STEP * frames;
             cam_dist -= INTERCEPTOR_CAM_DIST;
         }
         if (target_speed < INTERCEPTOR_MIN_SPEED * iv->speed_scale) {
             target_speed = INTERCEPTOR_MIN_SPEED * iv->speed_scale;
         }
 
-        target_speed += controller_GetHoldTime(iv->player, KEYFN_THRUST) / 1.0f * INTERCEPTOR_THRUST_STEP;
+        target_speed += controller_GetHoldTime(iv->player, KEYFN_THRUST) / 1.0f * INTERCEPTOR_THRUST_STEP * frames;
         /* note: the hold time, limited to 1, which nothing uses */
         thrust = controller_GetHoldTime(iv->player, KEYFN_THRUST) / 1.0f;
         if (thrust > 1.0f) {
@@ -218,7 +221,7 @@ void __cdecl interceptor_Update(INTERCEPTOR_VARS *iv, float dt)
         if (!controller_IsAxisActive(JOYSTICK, AXISFN_ACCEL) && !controller_IsAxisActive(MOUSE, AXISFN_ACCEL) &&
             !controller_IsPressed(iv->player, KEYFN_BRAKES) && !controller_IsPressed(iv->player, KEYFN_THRUST) &&
             cv->speed < INTERCEPTOR_MID_SPEED) {
-            target_speed += INTERCEPTOR_SPEED_STEP;
+            target_speed += INTERCEPTOR_SPEED_STEP * frames;
             if (target_speed > INTERCEPTOR_MID_SPEED * iv->speed_scale) {
                 target_speed = INTERCEPTOR_MID_SPEED * iv->speed_scale;
             }

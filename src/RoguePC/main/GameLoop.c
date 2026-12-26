@@ -445,6 +445,7 @@ void __cdecl GameLoop_Run(void)
         if (current_game.Flags & GAME_FLAG_DEMO) {
             dt = controller_GetDemoFrameTime(dt);
         }
+        frame_time_Begin(dt); /* not in the original */
         update_msg[0] = dt;
         gsys_ReadInput();
         controller_Update(dt);

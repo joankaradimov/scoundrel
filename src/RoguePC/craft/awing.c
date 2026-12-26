@@ -130,7 +130,7 @@
 #define AWING_MAX_SPEED 5.625f
 #endif
 #ifndef AWING_SPEED_STEP
-#define AWING_SPEED_STEP 0.09375f /* what thrust and brakes change the target speed by in an update */
+#define AWING_SPEED_STEP 0.09375f /* what thrust and brakes change the target speed by in 1/30 second */
 #endif
 #ifndef AWING_DIST_STEP
 #define AWING_DIST_STEP 0.375f
@@ -244,23 +244,26 @@ void __cdecl awing_Update(AWING_VARS *av, float dt)
     float cam_dist = AWING_CAMERA_DIST;
     float target_speed;
     float speed_scale;
+    float frames; /* how many thirtieths of a second dt is */
     float accel;
     float decel;
 
     if (players[cv->player].craft.flags & PLAYER_CRAFT_ALIVE) {
         target_speed = cv->target_speed;
+        /* not in the original, which changes the speed by a whole step in each frame, however short that is */
+        frames = frame_time_Frames(dt);
         if (!controller_IsPressed(av->player, KEYFN_BRAKES) && !controller_IsPressed(av->player, KEYFN_THRUST)) {
             throttle_Update(&target_speed, &cam_dist, false, dt);
         }
         if (controller_IsPressed(av->player, KEYFN_BRAKES)) {
-            target_speed -= AWING_SPEED_STEP;
+            target_speed -= AWING_SPEED_STEP * frames;
             cam_dist -= AWING_DIST_STEP;
         }
         if (target_speed < AWING_MIN_SPEED) {
             target_speed = AWING_MIN_SPEED;
         }
         if (controller_IsPressed(av->player, KEYFN_THRUST)) {
-            target_speed += AWING_SPEED_STEP;
+            target_speed += AWING_SPEED_STEP * frames;
             cam_dist += AWING_DIST_STEP;
         }
 
@@ -278,7 +281,7 @@ void __cdecl awing_Update(AWING_VARS *av, float dt)
         if (!controller_IsAxisActive(JOYSTICK, AXISFN_ACCEL) && !controller_IsAxisActive(MOUSE, AXISFN_ACCEL) &&
             !controller_IsPressed(av->player, KEYFN_BRAKES) && !controller_IsPressed(av->player, KEYFN_THRUST) &&
             cv->speed < AWING_MID_SPEED) {
-            target_speed += AWING_SPEED_STEP;
+            target_speed += AWING_SPEED_STEP * frames;
             if (target_speed > AWING_MID_SPEED) {
                 target_speed = AWING_MID_SPEED;
             }

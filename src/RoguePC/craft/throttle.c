@@ -3,9 +3,9 @@
 /* throttle: the throttle axis of the player's craft, and the force feedback that goes with its speed. Each
    craft type gives its min, mid and max speed when it is set up; from then on the axis asks for the mid
    speed in its dead zone and for more or less on either side of it. A higher speed than the present target
-   speed is approached by a fixed step a call, whatever the time step is, and a lower one is taken at once,
-   except in the two seconds after the X-wing's wings open again or the V-wing's boost ends: then the target
-   speed falls by steps too. The force feedback is a steady effect whose strength follows the speed, and
+   speed is approached by a fixed step for each 1/30 second, and a lower one is taken at once, except in the two
+   seconds after the X-wing's wings open again or the V-wing's boost ends: then the target speed falls by steps
+   too. The force feedback is a steady effect whose strength follows the speed, and
    another one when the craft speeds up or slows down; each of the two needs a cheat of its own to be on. */
 
 /* throttle_last_target while no target speed has been seen since throttle_SetConstants */
@@ -47,7 +47,7 @@
 
 /* Takes over the throttle settings of the craft the player flies: its three speed steps, what
    throttle_Update adds to its *cam_dist in a call with the axis at 1 (dist_rate), the most the
-   target speed rises in a call (accel), twice the step by which it falls in a call after braking
+   target speed rises in 1/30 second (accel), twice the step by which it falls in that time after braking
    (decel), and from cv the craft's type, acceleration and deceleration, which have to be set by
    then. max_speed has to differ from mid_speed. */
 void __cdecl throttle_SetConstants(float min_speed, float mid_speed, float max_speed,
@@ -73,14 +73,17 @@ void __cdecl throttle_SetConstants(float min_speed, float mid_speed, float max_s
 /* Moves *target_speed towards the speed the throttle axis asks for: the mid speed inside the dead
    zone, and outside it one that grows with the axis to the max speed at 0.9 and falls to the min
    speed at -0.95, and goes past them up to the axis's ends at 1 and -1. An asked speed above
-   *target_speed is approached by at most the thrust rate a call. One below it is taken at once,
+   *target_speed is approached by at most the thrust rate in 1/30 second. One below it is taken at once,
    except in the 2 seconds after a call with braking set: then *target_speed falls by half the brake
-   rate a call and stays where less than that is left. Also adds the axis times the distance rate to
-   *cam_dist, twice for the speeder while the axis asks for more than the mid speed. dt only runs
-   the 2 seconds down; the steps are the same whatever it is. */
+   rate in 1/30 second and stays where less than that is left. Also adds the axis times the distance rate to
+   *cam_dist, twice for the speeder while the axis asks for more than the mid speed.
+   In the original both steps are the same in each call, whatever dt is, so that a craft got faster and
+   slower too quickly at more than 30 frames a second. */
 void __cdecl throttle_Update(float *target_speed, float *cam_dist, bool braking, float dt)
 {
     float target;
+    float thrust_step = throttle_thrust_rate * frame_time_Frames(dt); /* the original does not multiply the two */
+    float brake_step = throttle_brake_rate / 2.0f * frame_time_Frames(dt);
 
     if (throttle_GetDirection() < 0) {
         target = (axis_values[0][AXISFN_ACCEL] + throttle_dead_zone_neg) / (-0.95f + throttle_dead_zone_neg);
@@ -99,13 +102,13 @@ void __cdecl throttle_Update(float *target_speed, float *cam_dist, bool braking,
     }
 
     if (target > *target_speed || throttle_brake_timer <= 0.0) {
-        if (target - *target_speed > throttle_thrust_rate) {
-            *target_speed += throttle_thrust_rate;
+        if (target - *target_speed > thrust_step) {
+            *target_speed += thrust_step;
         } else {
             *target_speed = target;
         }
-    } else if (throttle_brake_timer > 0.0 && *target_speed - target >= throttle_brake_rate / 2.0f) {
-        *target_speed -= throttle_brake_rate / 2.0f;
+    } else if (throttle_brake_timer > 0.0 && *target_speed - target >= brake_step) {
+        *target_speed -= brake_step;
     }
 
     *cam_dist += axis_values[0][AXISFN_ACCEL] * throttle_dist_rate;

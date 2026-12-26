@@ -1033,5 +1033,6 @@ float __cdecl main_frontend_GetFrameTime(void)
     if (dt > 1.0f / 6.0f) {
         dt = 1.0f / 6.0f;
     }
+    frame_time_Begin(dt); /* not in the original */
     return dt;
 }

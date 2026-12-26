@@ -3750,6 +3750,7 @@ float __cdecl cutscene_GetFrameTime(void)
         dt = rem / stats.display_period < 0.5f ? dt - rem : dt + stats.display_period - rem;
     if (dt <= 0.0f)
         dt = 1.0f / 60.0f;
+    frame_time_Begin(dt); /* not in the original */
     return dt;
 }
 

@@ -119,10 +119,10 @@
 #define YWING_MAX_SPEED 3.375f
 #endif
 #ifndef YWING_BRAKE_STEP
-#define YWING_BRAKE_STEP 0.1125f /* what the brakes take off the target speed in an update */
+#define YWING_BRAKE_STEP 0.1125f /* what the brakes take off the target speed in 1/30 second */
 #endif
 #ifndef YWING_THRUST_STEP
-#define YWING_THRUST_STEP 0.075f /* what the thrust key adds to it in an update */
+#define YWING_THRUST_STEP 0.075f /* what the thrust key adds to it in 1/30 second */
 #endif
 #ifndef YWING_DIST_STEP
 #define YWING_DIST_STEP 0.375f
@@ -213,23 +213,26 @@ void __cdecl ywing_Update(YWING_VARS *yv, float dt)
     float cam_dist = YWING_CAMERA_DIST;
     float target_speed;
     float speed_scale;
+    float frames; /* how many thirtieths of a second dt is */
     float accel;
     float decel;
 
     if (players[cv->player].craft.flags & PLAYER_CRAFT_ALIVE) {
         target_speed = cv->target_speed;
+        /* not in the original, which changes the speed by a whole step in each frame, however short that is */
+        frames = frame_time_Frames(dt);
         if (!controller_IsPressed(yv->player, KEYFN_BRAKES) && !controller_IsPressed(yv->player, KEYFN_THRUST)) {
             throttle_Update(&target_speed, &cam_dist, false, dt);
         }
         if (controller_IsPressed(yv->player, KEYFN_BRAKES) && !controller_IsPressed(yv->player, KEYFN_THRUST)) {
-            target_speed -= YWING_BRAKE_STEP;
+            target_speed -= YWING_BRAKE_STEP * frames;
             cam_dist -= YWING_DIST_STEP;
         }
         if (target_speed < YWING_MIN_SPEED) {
             target_speed = YWING_MIN_SPEED;
         }
         if (controller_IsPressed(yv->player, KEYFN_THRUST)) {
-            target_speed += YWING_THRUST_STEP;
+            target_speed += YWING_THRUST_STEP * frames;
             cam_dist += YWING_DIST_STEP;
         }
 

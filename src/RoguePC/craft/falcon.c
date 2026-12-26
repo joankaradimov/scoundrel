@@ -135,10 +135,10 @@
 #define FALCON_MAX_SPEED 5.625f
 #endif
 #ifndef FALCON_SPEED_STEP
-#define FALCON_SPEED_STEP 0.09375f /* what brakes take off the target speed in an update, and what brings it back to the mid speed */
+#define FALCON_SPEED_STEP 0.09375f /* what brakes take off the target speed in 1/30 second, and what brings it back to the mid speed */
 #endif
 #ifndef FALCON_THRUST_STEP
-#define FALCON_THRUST_STEP 0.1875f /* what thrust adds in an update, times the hold time over THRUST_FULL_TIME */
+#define FALCON_THRUST_STEP 0.1875f /* what thrust adds in 1/30 second, times the hold time over THRUST_FULL_TIME */
 #endif
 #ifndef THRUST_FULL_TIME
 #define THRUST_FULL_TIME 1.0f /* seconds */
@@ -250,24 +250,27 @@ void __cdecl falcon_Update(FALCON_VARS *fv, float dt)
     float target_speed;
     float speed_scale;
     float thrust;
+    float frames; /* how many thirtieths of a second dt is */
     float accel;
     float decel;
 
     if (players[cv->player].craft.flags & PLAYER_CRAFT_ALIVE) {
         target_speed = cv->target_speed;
+        /* not in the original, which changes the speed by a whole step in each frame, however short that is */
+        frames = frame_time_Frames(dt);
         cam_dist = FALCON_CAMERA_DIST;
         if (!controller_IsPressed(fv->player, KEYFN_BRAKES) && !controller_IsPressed(fv->player, KEYFN_THRUST)) {
             throttle_Update(&target_speed, &cam_dist, false, dt);
         }
         if (controller_IsPressed(fv->player, KEYFN_BRAKES) && !controller_IsPressed(fv->player, KEYFN_THRUST)) {
-            target_speed -= FALCON_SPEED_STEP;
+            target_speed -= FALCON_SPEED_STEP * frames;
             cam_dist -= FALCON_DIST_STEP;
         }
         if (FALCON_MIN_SPEED * fv->speed_scale > target_speed) {
             target_speed = FALCON_MIN_SPEED * fv->speed_scale;
         }
         /* the longer the thrust key is held, the more it adds */
-        target_speed += controller_GetHoldTime(fv->player, KEYFN_THRUST) / THRUST_FULL_TIME * FALCON_THRUST_STEP;
+        target_speed += controller_GetHoldTime(fv->player, KEYFN_THRUST) / THRUST_FULL_TIME * FALCON_THRUST_STEP * frames;
         /* note: nothing reads this limited value; the line above goes on growing after THRUST_FULL_TIME */
         thrust = controller_GetHoldTime(fv->player, KEYFN_THRUST) / THRUST_FULL_TIME;
         if (thrust > 1.0f) {
@@ -288,7 +291,7 @@ void __cdecl falcon_Update(FALCON_VARS *fv, float dt)
         if (!controller_IsAxisActive(JOYSTICK, AXISFN_ACCEL) && !controller_IsAxisActive(MOUSE, AXISFN_ACCEL) &&
             !controller_IsPressed(fv->player, KEYFN_BRAKES) && !controller_IsPressed(fv->player, KEYFN_THRUST) &&
             cv->speed < FALCON_MID_SPEED) {
-            target_speed += FALCON_SPEED_STEP;
+            target_speed += FALCON_SPEED_STEP * frames;
             if (FALCON_MID_SPEED * fv->speed_scale < target_speed) {
                 target_speed = FALCON_MID_SPEED * fv->speed_scale;
             }

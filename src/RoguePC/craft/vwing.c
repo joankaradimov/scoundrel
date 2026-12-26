@@ -186,7 +186,7 @@
 #define VWING_BOOST_SPEED 6.0f
 #endif
 #ifndef VWING_BRAKE_STEP
-#define VWING_BRAKE_STEP 1.0f /* what the brakes take in a call, and what a slow craft gets back */
+#define VWING_BRAKE_STEP 1.0f /* what the brakes take in 1/30 second, and what a slow craft gets back */
 #endif
 #ifndef VWING_THRUST_STEP
 #define VWING_THRUST_STEP 0.45f
@@ -341,6 +341,7 @@ void __cdecl vwing_Update(VWING_VARS *vv, float dt)
     bool banked = false;
     float target_speed;
     float speed_scale;
+    float frames; /* how many thirtieths of a second dt is */
     float accel;
     float decel;
     hal_vec3 right;
@@ -351,6 +352,8 @@ void __cdecl vwing_Update(VWING_VARS *vv, float dt)
 
     if (players[cv->player].craft.flags & PLAYER_CRAFT_ALIVE) {
         target_speed = cv->target_speed;
+        /* not in the original, which changes the speed by a whole step in each frame, however short that is */
+        frames = frame_time_Frames(dt);
         if (!controller_IsPressed(vv->player, KEYFN_BRAKES) && !controller_IsPressed(vv->player, KEYFN_THRUST) &&
             cv->boost_timer == 0.0) {
             throttle_Update(&target_speed, &cam_dist, (bool)(int)vwing_boost_brake, dt);
@@ -371,7 +374,7 @@ void __cdecl vwing_Update(VWING_VARS *vv, float dt)
 
         if (controller_IsPressed(vv->player, KEYFN_BRAKES) && !controller_IsPressed(vv->player, KEYFN_THRUST) &&
             cv->boost_timer == 0.0f) {
-            target_speed -= VWING_BRAKE_STEP;
+            target_speed -= VWING_BRAKE_STEP * frames;
             cam_dist -= VWING_DIST_STEP;
             cv->heading_rate = 90.0f;
         } else {
@@ -385,7 +388,7 @@ void __cdecl vwing_Update(VWING_VARS *vv, float dt)
         }
         if (controller_IsPressed(vv->player, KEYFN_THRUST) && !controller_IsPressed(vv->player, KEYFN_BRAKES) &&
             cv->boost_timer == 0.0f) {
-            target_speed += VWING_THRUST_STEP;
+            target_speed += VWING_THRUST_STEP * frames;
             cam_dist += VWING_DIST_STEP;
         }
 
@@ -404,7 +407,7 @@ void __cdecl vwing_Update(VWING_VARS *vv, float dt)
         if (!controller_IsAxisActive(JOYSTICK, AXISFN_ACCEL) && !controller_IsAxisActive(MOUSE, AXISFN_ACCEL) &&
             !controller_IsPressed(vv->player, KEYFN_BRAKES) && !controller_IsPressed(vv->player, KEYFN_THRUST) &&
             cv->speed < VWING_MID_SPEED && cv->boost_timer == 0.0f) {
-            target_speed += VWING_BRAKE_STEP;
+            target_speed += VWING_BRAKE_STEP * frames;
             if (target_speed > VWING_MID_SPEED) {
                 target_speed = VWING_MID_SPEED;
             }

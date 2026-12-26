@@ -165,6 +165,10 @@ Each change has its own commit, and a comment marks every changed place in the s
   its upper and lower edges are cut off.
 - **End of a mission:** the original can crash when a mission ends and the choice of missions comes back. It then puts a picture
   for the whole screen 70 lines too low, past the end of the screen's memory. Now the picture starts at the top.
+- **Frame rate:** most of the game goes by the time that has passed, but some parts take a fixed step in every frame. The game
+  seems to have been made for 30 frames per second. `scoundrel.exe` draws as many as the screen shows, so those parts went too
+  fast, and a few too slowly. Now they go as they do at 30, however many frames there are:
+  - speeding up and braking
 - **Window version:** it shows the game in a window, or in one that covers the whole screen, at 60 frames per second. The game
   code is the same.
 

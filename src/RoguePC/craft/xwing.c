@@ -291,11 +291,14 @@ void __cdecl xwing_Update(XWING_VARS *xv, float dt)
     float cam_scale;
     float target_speed;
     float thrust_time;
+    float frames; /* how many thirtieths of a second dt is */
     float accel;
     float decel;
 
     if (players[cv->player].craft.flags & PLAYER_CRAFT_ALIVE) {
         target_speed = cv->target_speed;
+        /* not in the original, which changes the speed by a whole step in each frame, however short that is */
+        frames = frame_time_Frames(dt);
         cam_dist = XWING_CAMERA_DIST;
         if (!controller_IsPressed(xv->player, KEYFN_BRAKES) && !controller_IsPressed(xv->player, KEYFN_THRUST) &&
             xv->wing_state == WINGS_OPEN) {
@@ -303,12 +306,12 @@ void __cdecl xwing_Update(XWING_VARS *xv, float dt)
             xwing_brake_request = 0.0f;
         }
         if (controller_IsPressed(xv->player, KEYFN_BRAKES) && !controller_IsPressed(xv->player, KEYFN_THRUST)) {
-            target_speed -= XWING_SPEED_STEP;
+            target_speed -= XWING_SPEED_STEP * frames;
             cam_dist -= XWING_DIST_STEP;
         }
         if (controller_IsPressed(xv->player, KEYFN_ROLL) && !(current_game.Options[xv->player] & OPTION_CTRL_REL)) {
             cv->max_bank = 85.0f;
-            target_speed -= XWING_SPEED_STEP;
+            target_speed -= XWING_SPEED_STEP * frames;
             cam_dist -= XWING_DIST_STEP;
         } else {
             cv->max_bank = XWING_MAX_BANK;
@@ -316,7 +319,7 @@ void __cdecl xwing_Update(XWING_VARS *xv, float dt)
         if (target_speed < XWING_MIN_SPEED * xv->speed_scale) {
             target_speed = XWING_MIN_SPEED * xv->speed_scale;
         }
-        target_speed += controller_GetHoldTime(xv->player, KEYFN_THRUST) / 1.0f * XWING_SPEED_STEP;
+        target_speed += controller_GetHoldTime(xv->player, KEYFN_THRUST) / 1.0f * XWING_SPEED_STEP * frames;
         /* note: nothing reads this value */
         thrust_time = controller_GetHoldTime(xv->player, KEYFN_THRUST) / 1.0f;
         if (thrust_time > 1.0f) {
@@ -338,7 +341,7 @@ void __cdecl xwing_Update(XWING_VARS *xv, float dt)
         if (!controller_IsAxisActive(JOYSTICK, AXISFN_ACCEL) && !controller_IsAxisActive(MOUSE, AXISFN_ACCEL) &&
             !controller_IsPressed(xv->player, KEYFN_BRAKES) && !controller_IsPressed(xv->player, KEYFN_THRUST) &&
             cv->speed < XWING_MID_SPEED) {
-            target_speed += XWING_SPEED_STEP;
+            target_speed += XWING_SPEED_STEP * frames;
             if (target_speed > XWING_MID_SPEED * xv->speed_scale) {
                 target_speed = XWING_MID_SPEED * xv->speed_scale;
             }

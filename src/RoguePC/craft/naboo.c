@@ -117,7 +117,7 @@
 #define NABOO_MAX_SPEED 6.0f
 #endif
 #ifndef NABOO_SPEED_STEP
-#define NABOO_SPEED_STEP 0.3f /* an update's change of the target speed: down by the brakes and by the roll control, up back to the mid speed */
+#define NABOO_SPEED_STEP 0.3f /* the change of the target speed in 1/30 second: down by the brakes and by the roll control, up back to the mid speed */
 #endif
 #ifndef NABOO_CAM_DIST
 #define NABOO_CAM_DIST 0.375f /* the chase camera's distance, and the step the controls change it by */
@@ -209,23 +209,26 @@ void __cdecl naboo_Update(NABOO_VARS *nv, float dt)
     float target_speed;
     float cam_dist;
     float thrust_time;
+    float frames; /* how many thirtieths of a second dt is */
     float accel;
     float decel;
     float speed_scale;
 
     if (players[cv->player].craft.flags & PLAYER_CRAFT_ALIVE) {
         target_speed = cv->target_speed;
+        /* not in the original, which changes the speed by a whole step in each frame, however short that is */
+        frames = frame_time_Frames(dt);
         cam_dist = NABOO_CAM_DIST;
         if (!controller_IsPressed(nv->player, KEYFN_BRAKES) && !controller_IsPressed(nv->player, KEYFN_THRUST)) {
             throttle_Update(&target_speed, &cam_dist, false, dt);
         }
         if (controller_IsPressed(nv->player, KEYFN_BRAKES) && !controller_IsPressed(nv->player, KEYFN_THRUST)) {
-            target_speed -= NABOO_SPEED_STEP;
+            target_speed -= NABOO_SPEED_STEP * frames;
             cam_dist -= NABOO_CAM_DIST;
         }
         if (controller_IsPressed(nv->player, KEYFN_ROLL) && !(current_game.Options[nv->player] & OPTION_CTRL_REL)) {
             cv->max_bank = 85.0f;
-            target_speed -= NABOO_SPEED_STEP;
+            target_speed -= NABOO_SPEED_STEP * frames;
             cam_dist -= NABOO_CAM_DIST;
         } else {
             cv->max_bank = 60.0f;
@@ -234,7 +237,7 @@ void __cdecl naboo_Update(NABOO_VARS *nv, float dt)
             target_speed = NABOO_MIN_SPEED;
         }
 
-        target_speed += controller_GetHoldTime(nv->player, KEYFN_THRUST) / 1.0f * NABOO_SPEED_STEP;
+        target_speed += controller_GetHoldTime(nv->player, KEYFN_THRUST) / 1.0f * NABOO_SPEED_STEP * frames;
         /* note: nothing reads thrust_time; the line above takes the hold time without this limit */
         thrust_time = controller_GetHoldTime(nv->player, KEYFN_THRUST) / 1.0f;
         if (thrust_time > 1.0f) {
@@ -245,7 +248,7 @@ void __cdecl naboo_Update(NABOO_VARS *nv, float dt)
         if (!controller_IsAxisActive(JOYSTICK, AXISFN_ACCEL) && !controller_IsAxisActive(MOUSE, AXISFN_ACCEL) &&
             !controller_IsPressed(nv->player, KEYFN_BRAKES) && !controller_IsPressed(nv->player, KEYFN_THRUST) &&
             cv->speed < NABOO_MID_SPEED) {
-            target_speed += NABOO_SPEED_STEP;
+            target_speed += NABOO_SPEED_STEP * frames;
             if (target_speed > NABOO_MID_SPEED) {
                 target_speed = NABOO_MID_SPEED;
             }

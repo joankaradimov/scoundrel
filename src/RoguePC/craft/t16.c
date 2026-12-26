@@ -181,25 +181,28 @@ void __cdecl t16_Update(T16_VARS *tv, float dt)
     float target_speed;
     float cam_dist;
     float thrust_time;
+    float frames; /* how many thirtieths of a second dt is */
     float accel;
     float decel;
     float cam_speed_scale;
 
     if (players[cv->player].craft.flags & PLAYER_CRAFT_ALIVE) {
         target_speed = cv->target_speed;
+        /* not in the original, which changes the speed by a whole step in each frame, however short that is */
+        frames = frame_time_Frames(dt);
         cam_dist = T16_CAM_DIST;
         if (!controller_IsPressed(tv->player, KEYFN_BRAKES) && !controller_IsPressed(tv->player, KEYFN_THRUST)) {
             throttle_Update(&target_speed, &cam_dist, false, dt);
         }
         if (controller_IsPressed(tv->player, KEYFN_BRAKES) && !controller_IsPressed(tv->player, KEYFN_THRUST)) {
-            target_speed -= T16_BRAKE_RATE;
+            target_speed -= T16_BRAKE_RATE * frames;
             cam_dist -= T16_CAM_DIST;
         }
         if (T16_MIN_SPEED * tv->speed_scale > target_speed) {
             target_speed = T16_MIN_SPEED * tv->speed_scale;
         }
 
-        target_speed += controller_GetHoldTime(tv->player, KEYFN_THRUST) / 1.0f * T16_THRUST_RATE;
+        target_speed += controller_GetHoldTime(tv->player, KEYFN_THRUST) / 1.0f * T16_THRUST_RATE * frames;
         /* note: nothing reads thrust_time; the line above takes the hold time without this limit */
         thrust_time = controller_GetHoldTime(tv->player, KEYFN_THRUST) / 1.0f;
         if (thrust_time > 1.0f) {
@@ -220,7 +223,7 @@ void __cdecl t16_Update(T16_VARS *tv, float dt)
         if (!controller_IsAxisActive(JOYSTICK, AXISFN_ACCEL) && !controller_IsAxisActive(MOUSE, AXISFN_ACCEL) &&
             !controller_IsPressed(tv->player, KEYFN_BRAKES) && !controller_IsPressed(tv->player, KEYFN_THRUST) &&
             cv->speed < T16_MID_SPEED) {
-            target_speed += 0.3f;
+            target_speed += 0.3f * frames;
             if (T16_MID_SPEED * tv->speed_scale < target_speed) {
                 target_speed = T16_MID_SPEED * tv->speed_scale;
             }

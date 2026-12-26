@@ -548,4 +548,6 @@ set(SCOUNDREL_SOURCES
   src/stream/stream_decode.c
   src/stream/stream_decode_data.c
   src/stream/stream_decoder.c
+  # not in the original:
+  src/RoguePC/main/frame_time.c
 )

@@ -768,6 +768,15 @@ void __cdecl controller_LoadDemo(int demo);   /* 0x46625a */
 void __cdecl controller_InitDemo(void);   /* 0x4662c5 */
 void __cdecl controller_PlayDemoFrame(int joystick, demo_frame *frames);   /* 0x4663c8 */
 float __cdecl controller_GetDemoFrameTime(float dt);   /* 0x466549 */
+void __cdecl frame_time_Begin(float dt);   /* not in the original, as the next eight */
+float __cdecl frame_time_GetStep(void);
+float __cdecl frame_time_Frames(float dt);
+float __cdecl frame_time_Keep(float part, float dt);
+float __cdecl frame_time_Share(float share, float dt);
+int __cdecl frame_time_Whole(float rate, float dt);
+int __cdecl frame_time_Count(float dt);
+float __cdecl frame_time_Rest(float dt);
+float __cdecl frame_time_Tick(float dt);
 void __cdecl controller_ResetDevice(control_device device);   /* 0x466570 */
 void __cdecl controller_SetControlSet(int player, int set);   /* 0x4667f7 */
 void __cdecl controller_SetControls(int player, ushort *joystick_keys, ushort *mouse_keys, ushort *keyboard1_keys, ushort *keyboard2_keys, ushort *keyboard3_keys, ushort *joystick_axes, ushort *mouse_axes, ushort *joystick_misc, ushort *mouse_misc);   /* 0x4668b5 */
