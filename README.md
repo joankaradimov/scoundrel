@@ -178,6 +178,8 @@ Each change has its own commit, and a comment marks every changed place in the s
   - craft and vehicles that fall, spin or slide after they are shot down
   - lamps, trails, shadows and other small effects, the time until distant objects disappear, and how fast the view gets shorter
     when the computer is too slow
+  - explosions and debris in the scenes between the missions, the movements in the menu and the hangar, and the volume
+    sliders
 - **Window version:** it shows the game in a window, or in one that covers the whole screen, at 60 frames per second. The game
   code is the same.
 

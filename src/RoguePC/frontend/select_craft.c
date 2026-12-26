@@ -1129,9 +1129,10 @@ void __cdecl select_craft_UpdateHangar(uchar level)
             target_speed = 0.13f;
         }
         target_speed *= delta < 0.0f ? -1.0f : 1.0f;
+        /* the original changes the speed by a whole step in each frame, however short that is; so below */
         step = DISTANCE(target_speed, hangar_eye_speed) > 0.004f
-                   ? 0.004f
-                   : DISTANCE(target_speed, hangar_eye_speed) / 2.0f;
+                   ? 0.004f * frame_time_Frames(hangar_dt)
+                   : DISTANCE(target_speed, hangar_eye_speed) * frame_time_Share(0.5f, hangar_dt);
         if (hangar_eye_speed < target_speed) {
             hangar_eye_speed += step;
         }
@@ -1154,8 +1155,8 @@ void __cdecl select_craft_UpdateHangar(uchar level)
         }
         target_speed *= delta < 0.0f ? -1.0f : 1.0f;
         step = DISTANCE(target_speed, hangar_look_speed) > 0.007f
-                   ? 0.007f
-                   : DISTANCE(target_speed, hangar_look_speed) / 2.0f;
+                   ? 0.007f * frame_time_Frames(hangar_dt)
+                   : DISTANCE(target_speed, hangar_look_speed) * frame_time_Share(0.5f, hangar_dt);
         if (hangar_look_speed < target_speed) {
             hangar_look_speed += step;
         }

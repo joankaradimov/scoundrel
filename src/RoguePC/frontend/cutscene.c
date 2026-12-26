@@ -547,7 +547,7 @@
 #define CUT_EFFECT_NONE 0 /* a free slot */
 #endif
 #ifndef CUT_EFFECT_EXPLOSIONS
-#define CUT_EFFECT_EXPLOSIONS 1 /* explosion sprites, in one of State updates on average */
+#define CUT_EFFECT_EXPLOSIONS 1 /* explosion sprites, in one of State thirtieths of a second on average */
 #endif
 #ifndef CUT_EFFECT_DEBRIS
 #define CUT_EFFECT_DEBRIS 2
@@ -3063,6 +3063,7 @@ void __cdecl cutscene_UpdateEffects(hal_view *view, float dt)
     float size;
     float rate;
     ushort fx;
+    int count;
 
     vel.x = 0.0f;
     vel.y = 0.0f;
@@ -3079,17 +3080,22 @@ void __cdecl cutscene_UpdateEffects(hal_view *view, float dt)
 
         switch (effect->Type) {
         case CUT_EFFECT_EXPLOSIONS:
-            if (rand() % effect->State == 0) {
-                blast.x = RANDOM_SPREAD(effect->Spread.x) + effect->Pos.x;
-                blast.y = RANDOM_SPREAD(effect->Spread.y) + effect->Pos.y;
-                blast.z = RANDOM_SPREAD(effect->Spread.z) + effect->Pos.z;
-                explosions_CreateExplosion(&blast, RANDOM_SPREAD(effect->SizeSpread) + effect->Size);
+            /* the original does this in each frame, however short, so that there were too many at a high rate */
+            for (count = frame_time_Count(dt); count > 0; count--) {
+                if (rand() % effect->State == 0) {
+                    blast.x = RANDOM_SPREAD(effect->Spread.x) + effect->Pos.x;
+                    blast.y = RANDOM_SPREAD(effect->Spread.y) + effect->Pos.y;
+                    blast.z = RANDOM_SPREAD(effect->Spread.z) + effect->Pos.z;
+                    explosions_CreateExplosion(&blast, RANDOM_SPREAD(effect->SizeSpread) + effect->Size);
+                }
             }
             break;
 
         case CUT_EFFECT_DEBRIS:
-            /* up to three pieces, which get smaller in the last second */
-            for (j = 0; j < 3; j++) {
+            /* up to three pieces in each 1/30 second, in the original in each frame; they get smaller in the last
+               second */
+            count = 3 * frame_time_Count(dt);
+            for (j = 0; j < (uint)count; j++) {
                 if (rand() & 1) {
                     fade = effect->Life > 1.0f ? 1.0f : effect->Life;
                     sfx_holger_GetRandomDir(&pos, &dir, 2.0f, 35, 96, -2);

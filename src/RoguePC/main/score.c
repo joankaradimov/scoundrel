@@ -1539,7 +1539,8 @@ void __cdecl score_UpdatePauseMenu(score_vars *sv, float dt)
                                                    : (float)current_game.Volumes[VOICE_VOLUME];
             step = dt * 32.0f;
             if (step < 1.0f) {
-                step = 1.0f;
+                /* 1 in 1/30 second; in the original in each frame, however short */
+                step = (float)frame_time_Count(dt);
             }
             if (score_IsMenuPressed(sv->player, PAUSE_INPUT_LEFT)) {
                 volume -= step;

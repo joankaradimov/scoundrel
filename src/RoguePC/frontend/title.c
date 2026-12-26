@@ -942,6 +942,7 @@ void __cdecl title_RunMenu(uchar player, uchar flags)
     uchar confirm_step;
     uchar confirm_entry;
     uchar slider_step;
+    bool slider_moves;
     uchar volume_idx;
     uchar heard_fx_vol;
     uchar heard_speech_vol;
@@ -2065,12 +2066,14 @@ void __cdecl title_RunMenu(uchar player, uchar flags)
                     VoiceQueue = queue_Create(SpeechSampleList, 0.7f, MAX_VOLUME);
                     heard_speech_vol = volumes[VOICE_VOLUME];
                 }
-                if ((buttons_GetCurrent(player) & BUTTONS_LEFT) && volumes[volume_idx] > 0) {
+                /* one step in 1/30 second; in the original in each frame, however short */
+                slider_moves = frame_time_Count(dt) > 0;
+                if (slider_moves && (buttons_GetCurrent(player) & BUTTONS_LEFT) && volumes[volume_idx] > 0) {
                     volumes[volume_idx]--;
                     load_save_ApplyAudioSettings();
                 }
                 /* note: the volume can go one above MAX_VOLUME */
-                if ((buttons_GetCurrent(player) & BUTTONS_RIGHT) && volumes[volume_idx] < 128) {
+                if (slider_moves && (buttons_GetCurrent(player) & BUTTONS_RIGHT) && volumes[volume_idx] < 128) {
                     volumes[volume_idx]++;
                     load_save_ApplyAudioSettings();
                 }
@@ -2763,7 +2766,7 @@ void __cdecl title_DrawControllerModel(hal_view *view, float scale, float time, 
 /* Turns a Rebel logo over every slot of the carousel that is marked empty, and puts the
    logos at the head of SlotLogoNodes. The slot's size and opacity and scale give the logo's size; one
    that comes out at 0.005 or less is left out. Does nothing up to a scale of 0.05. The logos turn by
-   the call, not by time; view and time are not used.
+   time, in the original by the call; view and time are not used.
    note: a logo is drawn from the slot's own RebelLogo, and nothing in the program makes more than the
    first of the three. */
 void __cdecl title_DrawSlotLogos(hal_view *view, float scale, float time)
@@ -2775,8 +2778,10 @@ void __cdecl title_DrawSlotLogos(hal_view *view, float scale, float time)
     float angle;
     float x;
     float y;
+    float frames; /* how many thirtieths of a second the frame is */
 
     if (scale > 0.05f) {
+        frames = frame_time_Frames(frame_time_GetStep());
         for (i = 0; i < TITLE_NUM_SLOTS; i++) {
             if (Slot[i].IsEmpty) {
                 logo_scale = scale * 0.4f * Slot[i].Scale * Slot[i].Alpha * Slot[i].Fade;
@@ -2787,9 +2792,9 @@ void __cdecl title_DrawSlotLogos(hal_view *view, float scale, float time)
                     mtx = &node->matrix;
                     hal_mtx_SetScale(mtx, logo_scale, logo_scale, logo_scale);
                     hal_mtx_RotateX(mtx, 180.0f);
-                    Slot[i].LogoAngle += Slot[i].Scale / 2.0f + 2.0f;
+                    Slot[i].LogoAngle += (Slot[i].Scale / 2.0f + 2.0f) * frames;
                     angle = (float)(fmod(Slot[i].LogoAngle, 180.0) - 90.0);
-                    Slot[i].LogoAngle += math_utility_EaseInOut((float)(fabs(angle) / 90.0)) * 3.5f;
+                    Slot[i].LogoAngle += math_utility_EaseInOut((float)(fabs(angle) / 90.0)) * 3.5f * frames;
                     hal_mtx_RotateY(mtx, angle);
                     hal_mtx_RotateZ(mtx, 180.0f);
                     hal_mtx_Translate(mtx, x, y, 15.0f);
@@ -4079,24 +4084,25 @@ uchar __cdecl title_UpdateLetters(hal_view *view, title_letters *tl, uchar playe
     float scale;
     uchar j;
 
+    /* the original changes the speed by a whole step in each frame, however short that is */
     if (input && (buttons_GetCurrent(player) & BUTTONS_RIGHT) != 0) {
-        tl->Speed += 7.5f;
+        tl->Speed += 7.5f * frame_time_Frames(dt);
         if (tl->Speed > 150.0f) {
             tl->Speed = 150.0f;
         }
     } else if (input && (buttons_GetCurrent(player) & BUTTONS_LEFT) != 0) {
-        tl->Speed -= 7.5f;
+        tl->Speed -= 7.5f * frame_time_Frames(dt);
         if (tl->Speed < -150.0f) {
             tl->Speed = -150.0f;
         }
     } else if (tl->Speed != 0.0f) {
         if (tl->Speed < 0.0f) {
-            tl->Speed += fabs(tl->Speed) * 5.0 / 25.0;
+            tl->Speed += (float)fabs(tl->Speed) * frame_time_Share(5.0f / 25.0f, dt);
             if (tl->Speed > -20.0f) {
                 tl->Speed = -20.0f;
             }
         } else if (tl->Speed > 0.0f) {
-            tl->Speed -= fabs(tl->Speed) * 5.0 / 25.0;
+            tl->Speed -= (float)fabs(tl->Speed) * frame_time_Share(5.0f / 25.0f, dt);
             if (tl->Speed < 20.0f) {
                 tl->Speed = 20.0f;
             }
