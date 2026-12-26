@@ -771,6 +771,20 @@ void __cdecl craft_RegenerateHealth(player_craft *cv, float dt)
     }
 }
 
+/* Not in the original, which has it inside craft_Update. Returns the angle by which the jolt hit turns the craft while
+   it loses decay in each thirtieth of a second, in a step of that many frames. For a whole frame that is hit less
+   decay, as in the original, but never less than 0; short frames add up to nearly the same angle. */
+static float craft_GetJoltTurn(float hit, float decay, float frames)
+{
+    float turn;
+
+    turn = (float)(fabs(hit) - decay * (1.0f + frames) / 2.0f) * frames;
+    if (turn < 0.0f) {
+        turn = 0.0f;
+    }
+    return hit < 0.0f ? -turn : turn;
+}
+
 /* Moves the player's craft on by dt seconds; the update functions of the craft files call it. It does nothing
    in a cut scene. Otherwise it drains a shield that is below 1 and runs the speech timer; then it stops where
    the free camera steers the view, and leaves a craft that crashes, explodes or is dead to the function for
@@ -786,6 +800,9 @@ void __cdecl craft_Update(player_craft *cv, float dt)
 {
     obj_common *common;
     hal_matrix *matrix;
+    float frames; /* how many thirtieths of a second dt is */
+    float hit_roll_turn;
+    float hit_pitch_turn;
     float turn_input;
     float pitch_input;
     float heading;
@@ -991,22 +1008,27 @@ void __cdecl craft_Update(player_craft *cv, float dt)
        auto_roll replace those below: with auto_roll a roll jolt counts only while the bank is within 0.1
        degrees */
     cv->angles.z += cv->hit_roll;
+    /* the original takes the whole decay off in each frame and turns the craft by all that is left, however short
+       the frame is */
+    frames = frame_time_Frames(dt);
+    hit_roll_turn = craft_GetJoltTurn(cv->hit_roll, cv->hit_roll_decay, frames);
     if (cv->hit_roll > 0.0f) {
-        cv->hit_roll -= cv->hit_roll_decay;
+        cv->hit_roll -= cv->hit_roll_decay * frames;
         if (cv->hit_roll < 0.0f)
             cv->hit_roll = 0.0f;
     } else {
-        cv->hit_roll += cv->hit_roll_decay;
+        cv->hit_roll += cv->hit_roll_decay * frames;
         if (cv->hit_roll > 0.0f)
             cv->hit_roll = 0.0f;
     }
     cv->angles.y += cv->hit_pitch;
+    hit_pitch_turn = craft_GetJoltTurn(cv->hit_pitch, cv->hit_pitch_decay, frames);
     if (cv->hit_pitch > 0.0f) {
-        cv->hit_pitch -= cv->hit_pitch_decay;
+        cv->hit_pitch -= cv->hit_pitch_decay * frames;
         if (cv->hit_pitch < 0.0f)
             cv->hit_pitch = 0.0f;
     } else {
-        cv->hit_pitch += cv->hit_pitch_decay;
+        cv->hit_pitch += cv->hit_pitch_decay * frames;
         if (cv->hit_pitch > 0.0f)
             cv->hit_pitch = 0.0f;
     }
@@ -1091,8 +1113,8 @@ void __cdecl craft_Update(player_craft *cv, float dt)
         cv->pitch_delta = 0.0f;
         cv->roll_delta = 0.0f;
     }
-    cv->pitch_delta += cv->hit_pitch;
-    cv->roll_delta += cv->hit_roll;
+    cv->pitch_delta += hit_pitch_turn;
+    cv->roll_delta += hit_roll_turn;
 
     down.x = 0.0f;
     down.y = 1.0f;
@@ -1118,7 +1140,8 @@ void __cdecl craft_Update(player_craft *cv, float dt)
         if (!(current_game.Options[cv->player] & OPTION_INVULNERABLE) &&
             !(players[cv->player].craft.flags & (PLAYER_CRAFT_CRASHING | PLAYER_CRAFT_EXPLODING |
                                                  PLAYER_CRAFT_DEAD | PLAYER_CRAFT_RESPAWNING))) {
-            damage = craft_CheckShield(cv) ? 0.0f : 20.0f;
+            /* the original takes 20 in each frame of contact, however short that is */
+            damage = craft_CheckShield(cv) ? 0.0f : 20.0f * frames;
             cv->health -= damage;
             if (cv->health <= 0.0f) {
                 if (contact == COLLIDE_KIND_OBJECT) {
@@ -1223,11 +1246,13 @@ void __cdecl craft_Update(player_craft *cv, float dt)
             cv->roll_delta = (float)(-(cv->max_bank - fabs(bank)) * dt);
     }
 
-    if (fabs(cv->heading_delta) < 0.1f)
+    /* the original drops a turn below 0.1 degrees a frame: 3 degrees a second at 30 frames a second, but 14 at 143,
+       so that the craft did not follow a gentle push of the stick */
+    if (fabs(cv->heading_delta) < 0.1f * frames)
         cv->heading_delta = 0.0f;
-    if (fabs(cv->pitch_delta) < 0.1f)
+    if (fabs(cv->pitch_delta) < 0.1f * frames)
         cv->pitch_delta = 0.0f;
-    if (fabs(cv->roll_delta) < 0.1f)
+    if (fabs(cv->roll_delta) < 0.1f * frames)
         cv->roll_delta = 0.0f;
     /* note: the three remainders are thrown away, so the angles are not kept within 180 degrees */
     cv->angles.x = heading + cv->heading_delta;
@@ -1336,8 +1361,8 @@ void __cdecl craft_Update(player_craft *cv, float dt)
                     cv->roll_delta = 0.0f;
                 }
                 cv->heading_delta = 0.0f;
-                /* note: a step for each frame, whatever dt is */
-                cv->pitch_delta = cv->loop_pitch_delta;
+                /* the original turns by the whole step in each frame, whatever dt is */
+                cv->pitch_delta = cv->loop_pitch_delta * frames;
                 if (cv->common.down.y > 0.0f)
                     cv->flags &= ~PLAYER_CRAFT_LOOPING;
             }
@@ -1490,8 +1515,8 @@ void __cdecl craft_PlayDeathSpeech(player_craft *cv)
 }
 
 /* Moves the craft by its external velocity (craft_SetExternalVelocity) for dt seconds and sets that
-   velocity to 0, so that it counts for one call. While there is one, EFFECT_DEV_SUCK plays; the four calls
-   after it play the effect with a gain of 40, 30, 20 and 10, and the last of them stops it. */
+   velocity to 0, so that it counts for one call. While there is one, EFFECT_DEV_SUCK plays; for the four
+   thirtieths of a second after it the effect plays with a gain of 40, 30, 20 and 10, then it stops. */
 void __cdecl craft_ApplyExternalVelocity(player_craft *cv, float dt)
 {
     float speed;
@@ -1512,8 +1537,10 @@ void __cdecl craft_ApplyExternalVelocity(player_craft *cv, float dt)
         }
     } else if (craft_extvel_ff_level != 0) {
         pc_cifr_PlayEffect(EFFECT_DEV_SUCK, craft_extvel_ff_level, -1, -1, 0);
-        craft_extvel_ff_level -= 10;
-        if (craft_extvel_ff_level == 0) {
+        /* the original takes 10 off in each frame */
+        craft_extvel_ff_level -= 10 * frame_time_Count(dt);
+        if (craft_extvel_ff_level <= 0) {
+            craft_extvel_ff_level = 0;
             pc_cifr_StopEffectById(EFFECT_DEV_SUCK);
         }
     }
@@ -1524,8 +1551,8 @@ void __cdecl craft_ApplyExternalVelocity(player_craft *cv, float dt)
    in degrees; heading is only read.
    - Near the ground the craft leaves a wake (not in the cockpit view) and has the wake sound.
    - Within 2.5 of its greatest height a climbing craft is turned toward level, and one above that height is
-     brought back by half of what it is over. The greatest height is that of craft_min_y, and for the V-wing
-     and the speeder also max_altitude above the ground.
+     brought back by half of what it is over in 1/30 second. The greatest height is that of craft_min_y, and for
+     the V-wing and the speeder also max_altitude above the ground.
    - The V-wing and the speeder close to the ground take on the ground's slope, the more the lower they are:
      *pitch while player 0's pitch axis is not below -0.2, *roll while the turn axis is within 0.2 of 0.
      *auto_level becomes false with the first, *auto_roll with the second. At near_dist and lower they are lifted.
@@ -1540,6 +1567,7 @@ void __cdecl craft_UpdateAltitude(player_craft *cv, float dt, float *pitch, floa
     float wake_width;
     float wake_height;
     float spray_size;
+    float share;
     float min_height;
     float max_height;
     float ground_height; /* set, and read, for the V-wing and the speeder alone */
@@ -1641,7 +1669,8 @@ void __cdecl craft_UpdateAltitude(player_craft *cv, float dt, float *pitch, floa
             max_height = -craft_min_y;
         }
         cv->height = -cv->common.pos.y;
-        ahead = cv->speed * dt * 10.0f;
+        /* how far it gets in a third of a second; in the original in ten frames, so less with short ones */
+        ahead = cv->speed / 3.0f;
         probe.x = cv->common.dir.x * ahead + cv->common.pos.x;
         probe.y = cv->common.dir.y * ahead + cv->common.pos.y;
         probe.z = cv->common.dir.z * ahead + cv->common.pos.z;
@@ -1663,7 +1692,8 @@ void __cdecl craft_UpdateAltitude(player_craft *cv, float dt, float *pitch, floa
         }
         if (cv->common.dir.y < 0.0f && cv->speed > 0.0f) {
             vec = cv->common.dir;
-            cv->common.dir.y *= blend;
+            /* the original multiplies both this and *pitch by blend in each frame */
+            cv->common.dir.y *= frame_time_Keep(blend, dt);
             hal_vec_Normalize(&cv->common.dir);
             hal_vec_Cross(&axis, &vec, &cv->common.dir);
             angle = hal_Acos(hal_vec_Dot(&vec, &cv->common.dir)) * RAD_TO_DEG;
@@ -1671,13 +1701,13 @@ void __cdecl craft_UpdateAltitude(player_craft *cv, float dt, float *pitch, floa
             hal_quat_RotateVector(&rot, &vec, &cv->common.dir);
             vec = cv->common.down;
             hal_quat_RotateVector(&rot, &vec, &cv->common.down);
-            *pitch *= blend;
+            *pitch *= frame_time_Keep(blend, dt);
             if (cv->pitch_delta < 0.0f) {
                 cv->pitch_delta *= blend;
             }
         }
         if (blend == 0.0f) {
-            cv->common.pos.y += (cv->height - max_height) * 0.5f;
+            cv->common.pos.y += (cv->height - max_height) * frame_time_Share(0.5f, dt); /* the original: half in each frame */
         }
     } else if (cv->type == CRAFT_SPEEDER || cv->type == CRAFT_VWING) {
         ground_dist = -ground_height - cv->common.pos.y;
@@ -1742,7 +1772,9 @@ void __cdecl craft_UpdateAltitude(player_craft *cv, float dt, float *pitch, floa
                     }
                 }
                 *auto_level = false;
-                *pitch = slope_pitch * craft_slope_pitch_blend + (1.0f - craft_slope_pitch_blend) * *pitch;
+                /* the original takes the part craft_slope_pitch_blend of the way in each frame; so for the roll */
+                share = frame_time_Share(craft_slope_pitch_blend, dt);
+                *pitch = slope_pitch * share + (1.0f - share) * *pitch;
             }
             if (fabs(axis_values[0][AXISFN_TURN]) > 0.2f) {
                 craft_slope_roll_blend = 0.0f;
@@ -1761,10 +1793,11 @@ void __cdecl craft_UpdateAltitude(player_craft *cv, float dt, float *pitch, floa
                     }
                 }
                 *auto_roll = false;
-                *roll = slope_roll * craft_slope_roll_blend + (1.0f - craft_slope_roll_blend) * *roll;
+                share = frame_time_Share(craft_slope_roll_blend, dt);
+                *roll = slope_roll * share + (1.0f - share) * *roll;
             }
             if (blend == 1.0f) {
-                cv->common.pos.y -= (near_dist - ground_dist) * 0.5f;
+                cv->common.pos.y -= (near_dist - ground_dist) * frame_time_Share(0.5f, dt); /* the original: half in each frame */
             }
         }
     } else if (min_height - 2.5f > cv->height) {

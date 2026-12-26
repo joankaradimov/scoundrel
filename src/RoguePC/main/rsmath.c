@@ -705,8 +705,8 @@ void __cdecl rsmath_UpdateControls(rsFoovars *foo, float dt)
             }
         }
         if (fabs(foo->Speed) > 0.05f) {
-            /* note: a turn per frame, not times dt */
-            angle = axis_values[0][AXISFN_TURN] * walk;
+            /* the original turns by this angle in each frame, whatever dt is */
+            angle = axis_values[0][AXISFN_TURN] * walk * frame_time_Frames(dt);
             hal_quat_SetAxisAngle(&turn_rot, &foo->common.down, angle);
             hal_quat_RotateVector(&turn_rot, &foo->common.dir, &foo->common.dir);
             hal_quat_RotateVector(&turn_rot, &foo->common.down, &foo->common.down);

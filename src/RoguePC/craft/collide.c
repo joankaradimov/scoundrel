@@ -137,6 +137,7 @@ byte __cdecl collide_UpdateCraft(player_craft *cv, float dt, float *pitch, float
     uint nearest;
     float slope_angle;
     float dir_angle;
+    float lift;
     hal_vec3 side;
     hal_vec3 step;
     hal_vec3 axis;
@@ -348,9 +349,13 @@ byte __cdecl collide_UpdateCraft(player_craft *cv, float dt, float *pitch, float
             vec.x = cv->common.pos.x + step.x - 0.02f * ground_hit.normal.x;
             vec.y = ground - 0.02f * ground_hit.normal.y;
             vec.z = cv->common.pos.z + step.z - 0.02f * ground_hit.normal.z;
-            slide.x = vec.x - cv->common.pos.x;
-            slide.y = vec.y - cv->common.pos.y;
-            slide.z = vec.z - cv->common.pos.z;
+            /* the way on is the way to that point. The original counts the whole 0.02 of the lift also in a short
+               frame, in which the craft gets hardly further than that, so at a high rate it was thrown up steeply. Here
+               the lift counts as in a frame of 1/30 second */
+            lift = 0.02f * (1.0f - frame_time_Frames(dt));
+            slide.x = vec.x - cv->common.pos.x + lift * ground_hit.normal.x;
+            slide.y = vec.y - cv->common.pos.y + lift * ground_hit.normal.y;
+            slide.z = vec.z - cv->common.pos.z + lift * ground_hit.normal.z;
             hal_vec_Normalize(&slide);
             cv->common.pos = vec;
 
@@ -385,6 +390,14 @@ byte __cdecl collide_UpdateCraft(player_craft *cv, float dt, float *pitch, float
                     damage_msg.ShotID = NODE_NIL;
                     damage_msg.ShooterID = NODE_NIL;
                     damage_msg.Weapon = 0;
+                    /* a craft that is only turned away gives this in 1/30 second of contact, in the original in each
+                       frame of it */
+                    if (result != COLLIDE_STOPPED) {
+                        impact *= frame_time_Frames(dt);
+                        if (impact < 1.0f) {
+                            impact = 1.0f;
+                        }
+                    }
                     damage_msg.Damage = result == COLLIDE_STOPPED ? 500 : (ushort)impact;
                     damage_msg.Hit = NULL;
                     message_Send(hits[nearest].id, MSG_DAMAGE, &damage_msg);

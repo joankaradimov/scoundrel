@@ -932,27 +932,27 @@ void __cdecl camera_UpdateOrientation(camera_viewport *mv, camera *cam, float dt
                 angle = -angle;
             }
 
-            /* how much of it to turn in this frame: the part roll_factor. With OPTION_CRAFT_ROLLS, while the
-               roll control rolls the craft: the part blend, which camera_UpdateChase raises from 0 to 1 within a
-               second, or all of it where blend is 0 or the craft is out of bounds. Once the control is released: all
-               of it until blend is back at 0 */
+            /* how much of it to turn in 1/30 second (in the original: in each frame): the part roll_factor. With
+               OPTION_CRAFT_ROLLS, while the roll control rolls the craft: the part blend, which camera_UpdateChase
+               raises from 0 to 1 within a second, or all of it where blend is 0 or the craft is out of bounds. Once
+               the control is released: all of it until blend is back at 0 */
             if (current_game.Options[cam->viewport] & OPTION_CRAFT_ROLLS) {
                 if ((!controller_IsPressed(cam->viewport, KEYFN_ROLL)
                      || (!(current_game.Options[cam->viewport] & OPTION_CTRL_REL) && !game_loop_free_camera))
                     && cam->blend == 0.0f) {
-                    angle *= cam->roll_factor;
+                    angle *= frame_time_Share(cam->roll_factor, dt);
                 }
             } else {
-                angle *= cam->roll_factor;
+                angle *= frame_time_Share(cam->roll_factor, dt);
             }
             if ((current_game.Options[cam->viewport] & OPTION_CRAFT_ROLLS)
                 && controller_IsPressed(cam->viewport, KEYFN_ROLL)
                 && ((current_game.Options[cam->viewport] & OPTION_CTRL_REL) || game_loop_free_camera)
                 && cam->blend != 0.0f
                 && !(players[cam->viewport].craft.flags & PLAYER_CRAFT_OUT_OF_BOUNDS)) {
-                angle = cam->blend / 1.0f * angle;
+                angle = frame_time_Share(cam->blend / 1.0f, dt) * angle;
             }
-            if (fabs(angle) > 0.01f) {
+            if (fabs(angle) > 0.01f * frame_time_Frames(dt)) {
                 axis.x = cam->matrix.rot[2];
                 axis.y = cam->matrix.rot[5];
                 axis.z = cam->matrix.rot[8];

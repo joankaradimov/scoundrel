@@ -169,6 +169,9 @@ Each change has its own commit, and a comment marks every changed place in the s
   seems to have been made for 30 frames per second. `scoundrel.exe` draws as many as the screen shows, so those parts went too
   fast, and a few too slowly. Now they go as they do at 30, however many frames there are:
   - speeding up and braking
+  - loops, the jolt of a hit, the turning of the AT-ST, the sway of the cockpit, the camera's lean into a turn, and the damage
+    from scraping along something. At a high rate, a gentle push of the stick did nothing, and a craft that touched the ground
+    was thrown up steeply.
 - **Window version:** it shows the game in a window, or in one that covers the whole screen, at 60 frames per second. The game
   code is the same.
 

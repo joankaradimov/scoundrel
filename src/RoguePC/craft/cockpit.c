@@ -72,7 +72,7 @@
 #define MAX_SWAY_Y ((double)SWAY_STEP * 3.0)
 #endif
 #ifndef SWAY_RETURN
-#define SWAY_RETURN 0.00125f /* what each update takes off it again */
+#define SWAY_RETURN 0.00125f /* what 1/30 second takes off it again */
 #endif
 
 /* COCKPIT_VARS.lamp_phase, the second index of cockpit_blink_times */
@@ -144,6 +144,7 @@ int __cdecl cockpit_Handler(message_obj *obj, ushort msg, void *data)
     hal_vec3 offset_world;
     float scale;
     float sway_step;
+    float frames; /* how many thirtieths of a second the step is */
 
     switch (msg) {
     case MSG_NEW:
@@ -198,7 +199,9 @@ int __cdecl cockpit_Handler(message_obj *obj, ushort msg, void *data)
             break;
         }
 
-        sway_step = -SWAY_STEP;
+        /* the original moves the cockpit by whole steps in each frame, there and back, however short that is */
+        frames = frame_time_Frames(*dt);
+        sway_step = -SWAY_STEP * frames;
         if (players[cv->player].craft.flags & PLAYER_CRAFT_ALIVE) {
             if (controller_IsPressed(cv->player, KEYFN_ROLL) &&
                 !(current_game.Options[cv->player] & OPTION_CTRL_REL)) {
@@ -215,7 +218,7 @@ int __cdecl cockpit_Handler(message_obj *obj, ushort msg, void *data)
                     }
                 }
                 /* note: the test above is of axis 1 alone, so axis 0 by itself does not sway y */
-                cv->sway[1] = axis_values[cv->player][AXISFN_PITCH] * SWAY_STEP + cv->sway[1];
+                cv->sway[1] = axis_values[cv->player][AXISFN_PITCH] * SWAY_STEP * frames + cv->sway[1];
                 if (fabs(cv->sway[1]) > MAX_SWAY_Y) {
                     cv->sway[1] = cv->sway[1] > 0.0f ? (float)MAX_SWAY_Y : (float)-MAX_SWAY_Y;
                 }
@@ -223,23 +226,23 @@ int __cdecl cockpit_Handler(message_obj *obj, ushort msg, void *data)
             cv->sway[2] = axis_values[cv->player][AXISFN_PITCH] * SWAY_STEP;
 
             if (cv->sway[0] > 0.0f) {
-                cv->sway[0] -= SWAY_RETURN;
+                cv->sway[0] -= SWAY_RETURN * frames;
                 if (cv->sway[0] < 0.0f) {
                     cv->sway[0] = 0.0f;
                 }
             } else {
-                cv->sway[0] += SWAY_RETURN;
+                cv->sway[0] += SWAY_RETURN * frames;
                 if (cv->sway[0] > 0.0f) {
                     cv->sway[0] = 0.0f;
                 }
             }
             if (cv->sway[1] > 0.0f) {
-                cv->sway[1] -= SWAY_RETURN;
+                cv->sway[1] -= SWAY_RETURN * frames;
                 if (cv->sway[1] < 0.0f) {
                     cv->sway[1] = 0.0f;
                 }
             } else {
-                cv->sway[1] += SWAY_RETURN;
+                cv->sway[1] += SWAY_RETURN * frames;
                 if (cv->sway[1] > 0.0f) {
                     cv->sway[1] = 0.0f;
                 }

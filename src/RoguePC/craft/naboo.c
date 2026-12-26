@@ -200,7 +200,7 @@ void __cdecl naboo_InitVars(NABOO_VARS *nv, int player, ushort flags)
 /* Flies the Naboo starfighter on by dt seconds. While it is alive the throttle axis, the brakes, the roll
    control and the thrust control set its target speed and speed, up to NABOO_MAX_SPEED. Unless OPTION_CTRL_REL
    is set, the roll control also lets it bank up to 85 degrees instead of 60. Like the brakes it then takes
-   NABOO_SPEED_STEP off the target speed in each update, but the throttle, which only the brakes and the thrust
+   NABOO_SPEED_STEP off the target speed in 1/30 second, but the throttle, which only the brakes and the thrust
    control leave out, makes up for that in the next one. In any case craft_Update then moves the craft, the
    chase cameras are updated, and the two flaps turn with the steering, in opposite directions. */
 void __cdecl naboo_Update(NABOO_VARS *nv, float dt)
