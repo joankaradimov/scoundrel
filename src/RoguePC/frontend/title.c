@@ -2633,7 +2633,7 @@ void __cdecl title_SetMedalsAlpha(float alpha)
     fonts_SetLayerAlpha(TEXT_FONT, 3, a);
 }
 
-/* Sets up what the menu and the tally screen share: the 640 x 480 view, three layer pools, the
+/* Sets up what the menu and the tally screen share: the view, three layer pools, the
    three fonts with their text layers in two of them, the typewriter of the biographies, the gold reflection
    material, the object directory, the speech package and the shadows' materials. */
 void __cdecl title_InitScreen(void)
@@ -2641,10 +2641,10 @@ void __cdecl title_InitScreen(void)
     View.lights = NULL;
     View.front_layers = NULL;
     View.back_layers = NULL;
-    View.width = SCREEN_WIDTH;
-    View.height = 480;
-    View.center_x = SCREEN_WIDTH / 2;
-    View.center_y = 240;
+    View.width = game_boot_config.display.width; /* always 640 by 480 in the original, and still so for the menu */
+    View.height = game_boot_config.display.height;
+    View.center_x = game_boot_config.display.width / 2;
+    View.center_y = game_boot_config.display.height / 2;
     View.fov = 45.0f;
     View.near_clip = 0.1171875f;
     View.far_clip = 93.75f;
@@ -4689,6 +4689,15 @@ void __cdecl title_PrintNoController(bool small)
     }
 }
 
+/* Not in the original. How much wider than 4 to 3 the view is: 1 on a 4 to 3 screen, 1.33 on one of 16 to 9. Never less
+   than 1. */
+static float title_GetExtraWidth(void)
+{
+    float extra = View.width / (SCREEN_WIDTH * hal_layer_scale_x);
+
+    return extra > 1.001f ? extra : 1.0f;
+}
+
 /* Runs the tally screen after a mission, until the player leaves it. The heading for mode
    (TALLY_MODE_COMPLETE, 1 and 2 for failed, TALLY_MODE_GAME_OVER) fades in over the turning medal, or the
    Rebel logo where the level has none, and gives way to the texts title_SetupTally makes of stats at a
@@ -4713,6 +4722,7 @@ void __cdecl title_RunTally(uchar player, level_stats *stats, uchar level, uchar
     bool song_done;
     uint state;
     hal_node *nodes;
+    float extra_width; /* not in the original */
 
     title_InitScreen();
     title_InitTallySound();
@@ -4722,6 +4732,15 @@ void __cdecl title_RunTally(uchar player, level_stats *stats, uchar level, uchar
     layer_util_AddLayer(BackPool, backdrop_GetLayer(Background), 10);
     layer_util_SetLayerVisible(BackPool, backdrop_GetLayer(Background), true);
     backdrop_SetPos(Background, SCREEN_LEFT, -240);
+    /* not in the original: on a wide screen the picture, which is 4 to 3, is enlarged until it reaches the sides. Its upper
+       and lower parts are then outside the view */
+    extra_width = title_GetExtraWidth();
+    if (extra_width > 1.0f) {
+        backdrop_GetLayer(Background)->scale_x = extra_width;
+        backdrop_GetLayer(Background)->scale_y = extra_width;
+        backdrop_GetLayer(Background)->x = SCREEN_LEFT * extra_width;
+        backdrop_GetLayer(Background)->y = -240.0f * extra_width;
+    }
     title_LoadTallyHeading(mode);
     medals_LoadRequirements();
     medal = title_SetupTally(stats, level, mode);
@@ -4810,8 +4829,8 @@ void __cdecl title_RunTally(uchar player, level_stats *stats, uchar level, uchar
                 leave_fade = 1.0f;
                 done = true;
             }
-            FadeLayer->scale_x = math_utility_EaseInOut(leave_fade) * 5.0f;
-            FadeLayer->scale_y = math_utility_EaseInOut(leave_fade) * 5.0f;
+            FadeLayer->scale_x = math_utility_EaseInOut(leave_fade) * 5.0f * extra_width; /* 5.0f in the original */
+            FadeLayer->scale_y = math_utility_EaseInOut(leave_fade) * 5.0f * extra_width;
             FadeLayer->x = -128.0f * FadeLayer->scale_x;
             FadeLayer->y = -128.0f * FadeLayer->scale_y;
             layer_util_SetLayerVisible(LayerPool, FadeLayer, true);
