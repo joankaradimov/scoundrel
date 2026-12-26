@@ -371,7 +371,7 @@ int __cdecl yachts_Handler(message_obj *obj, ushort msg, void *data)
         if (yacht->l3dParam->OnMapGrid == 0 || l3d_IsObjectInRange(&yacht->common)) {
             yacht->updates_out_of_range = 0;
         } else {
-            yacht->updates_out_of_range++;
+            yacht->updates_out_of_range += (char)frame_time_Count(dt); /* the original counts each update */
             if (yacht->updates_out_of_range > MAX_UPDATES_OUT_OF_RANGE) {
                 message_DeleteObject(obj->id);
                 return 1;

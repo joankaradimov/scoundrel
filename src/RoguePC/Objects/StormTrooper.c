@@ -466,7 +466,7 @@ int __cdecl stormtrooper_Handler(message_obj *obj, ushort msg, void *data)
         if (trooper->l3dParam->OnMapGrid == 0 || l3d_IsObjectInRange(&trooper->common)) {
             trooper->OutOfRangeCount = 0;
         } else {
-            trooper->OutOfRangeCount++;
+            trooper->OutOfRangeCount += (char)frame_time_Count(dt); /* the original counts each update */
             if (trooper->OutOfRangeCount > MAX_UPDATES_OUT_OF_RANGE) {
                 message_DeleteObject(obj->id);
                 return 1;

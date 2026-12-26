@@ -84,7 +84,7 @@ int __cdecl lv0_Restart(void)
     return 0;
 }
 
-/* Level 0's check, called by the game loop with the frame's time, which it does not use. Fails the mission once
+/* Level 0's check, called by the game loop with the frame's time. Fails the mission once
    counter 2 is at 3 or counter 3 at 9, and completes it, with objectives 3 and 4, once counter 10 is at 6; no
    more is done in such a call. Otherwise it damages ROGUE_10 where that is due, sets the flags that stand for
    several others, and takes at most one of the script's six steps. Returns 0. */
@@ -107,11 +107,11 @@ int __cdecl lv0_CheckComplexObjectives(float dt)
         return 0;
     }
 
-    /* from 29 seconds on, ROGUE_10 gets 30 points of damage at each call while it has health left and is 32 or
-       more away from player 0; without an object it counts as that far away */
+    /* from 29 seconds on, ROGUE_10 gets 30 points of damage in each 1/30 second, in the original at each call, while
+       it has health left and is 32 or more away from player 0; without an object it counts as that far away */
     if (mission_GetTimer(2) >= 29.0f && mission_GetDistanceToPlayer("ROGUE_10") >= 32.0f
-        && mission_GetHealth("ROGUE_10") >= 1) {
-        mission_DamageObject("ROGUE_10", 30);
+        && mission_GetHealth("ROGUE_10") >= 1 && frame_time_Count(dt) > 0) {
+        mission_DamageObject("ROGUE_10", (ushort)(30 * frame_time_Count(dt)));
     }
 
     /* 6 seconds after step 6 has asked for its cut scene, flag 61 takes the place of flag 60 */

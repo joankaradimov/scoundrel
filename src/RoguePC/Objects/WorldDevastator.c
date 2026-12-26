@@ -652,7 +652,7 @@ int __cdecl worlddevastator_Handler(message_obj *obj, ushort msg, void *data)
         if (wdev->l3dParam->OnMapGrid == 0 || l3d_IsObjectInRange(&wdev->common)) {
             wdev->OutOfRangeCount = 0;
         } else {
-            wdev->OutOfRangeCount++;
+            wdev->OutOfRangeCount += (char)frame_time_Count(dt); /* the original counts each update */
             if (wdev->OutOfRangeCount > MAX_UPDATES_OUT_OF_RANGE) {
                 message_DeleteObject(obj->id);
                 return 1;
@@ -1387,11 +1387,12 @@ void __cdecl worlddevastator_UpdateCrashed(WDEV_OBJECT_VARS *wdev, float dt)
     }
 }
 
-/* Lets the vacuum suck something up from the ground, every 0.4 seconds where each call counts as a thirtieth of
-   one: up to ten pieces of debris (worlddevastator_DebrisHandler) and forty sprites of dust, from the ground under a
-   place in front of one of the model's intakes. The intakes are the points "vacu0", "vacu1", "vacu2", "vacu4"
-   and "vacu5", chosen at random, the first three times as often as each other one. Two forces act on each
-   emitter: one pulls to the intake, the other, a weaker one three units in front of it, pushes away. */
+/* Lets the vacuum suck something up from the ground, every 0.4 seconds, where the original counts each call as a
+   thirtieth of one: up to ten pieces of debris (worlddevastator_DebrisHandler) and forty sprites of dust, from
+   the ground under a place in front of one of the model's intakes. The intakes are the points "vacu0", "vacu1",
+   "vacu2", "vacu4" and "vacu5", chosen at random, the first three times as often as each other one. Two forces
+   act on each emitter: one pulls to the intake, the other, a weaker one three units in front of it, pushes
+   away. */
 void __cdecl worlddevastator_SpawnVacuumDebris(WDEV_OBJECT_VARS *wdev)
 {
     ushort emitter;
@@ -1403,7 +1404,7 @@ void __cdecl worlddevastator_SpawnVacuumDebris(WDEV_OBJECT_VARS *wdev)
     char point_name[8];
     obj_common point;
 
-    wdev->DebrisTimer -= 1.0f / 30.0f;
+    wdev->DebrisTimer -= frame_time_Frames(frame_time_GetStep()) / 30.0f;
     if (wdev->DebrisTimer <= 0.0f) {
         wdev->DebrisTimer = 0.4f;
         point_name[0] = 'v';
@@ -2558,7 +2559,7 @@ int __cdecl worlddevastator_VortexHandler(message_obj *obj, ushort msg, void *da
             vortex->common.vel.y = 0.0f;
             vortex->common.vel.z = 0.0f;
         }
-        vortex->SpinAngle = (float)fmod(vortex->SpinAngle + 2.0f, 360.0);
+        vortex->SpinAngle = (float)fmod(vortex->SpinAngle + 2.0f * frame_time_Frames(dt), 360.0); /* the original: 2 in each call */
         hal_quat_SetAxisAngle(&spin, &vortex->common.down, vortex->SpinAngle);
         hal_quat_RotateVector(&spin, &vortex->common.dir, &vortex->common.dir);
         if (!vortex->Ending) {

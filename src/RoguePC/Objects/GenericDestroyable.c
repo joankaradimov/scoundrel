@@ -288,7 +288,7 @@ int __cdecl genericdestroyable_Handler(message_obj *obj, ushort msg, void *data)
         if (l3d_IsObjectInRange(&generic->common) != 0) {
             generic->OutOfRangeCount = 0;
         } else {
-            generic->OutOfRangeCount++;
+            generic->OutOfRangeCount += (char)frame_time_Count(*(float *)data); /* the original counts each update */
             if (generic->OutOfRangeCount > MAX_UPDATES_OUT_OF_RANGE) {
                 message_DeleteObject(obj->id);
                 return 1;

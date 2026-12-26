@@ -221,7 +221,7 @@ int __cdecl shield_Handler(message_obj *obj, ushort msg, void *data)
                 if (l3d_IsObjectInRange(&shield->common)) {
                     shield->OutOfRangeCount = 0;
                 } else {
-                    shield->OutOfRangeCount++;
+                    shield->OutOfRangeCount += (char)frame_time_Count(dt); /* the original counts each update */
                     if (shield->OutOfRangeCount > MAX_UPDATES_OUT_OF_RANGE) {
                         message_DeleteObject(obj->id);
                         return 1;

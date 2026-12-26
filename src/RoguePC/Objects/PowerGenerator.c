@@ -381,7 +381,7 @@ int __cdecl powergenerator_Handler(message_obj *obj, ushort msg, void *data)
         if (pgen->l3dParam->OnMapGrid == 0 || l3d_IsObjectInRange(&pgen->common) != 0) {
             pgen->OutOfRangeCount = 0;
         } else {
-            pgen->OutOfRangeCount++;
+            pgen->OutOfRangeCount += (char)frame_time_Count(dt); /* the original counts each update */
             if (pgen->OutOfRangeCount > MAX_UPDATES_OUT_OF_RANGE) {
                 message_DeleteObject(obj->id);
                 return 1;

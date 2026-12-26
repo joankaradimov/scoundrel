@@ -176,6 +176,8 @@ Each change has its own commit, and a comment marks every changed place in the s
   - lasers: your own fired faster the more frames there were, those of enemies a little, and the V-wing's hardly ever overheated
   - missiles, which turned less and fell faster, the end of a laser shot, and the smoke of explosions
   - craft and vehicles that fall, spin or slide after they are shot down
+  - lamps, trails, shadows and other small effects, the time until distant objects disappear, and how fast the view gets shorter
+    when the computer is too slow
 - **Window version:** it shows the game in a window, or in one that covers the whole screen, at 60 frames per second. The game
   code is the same.
 

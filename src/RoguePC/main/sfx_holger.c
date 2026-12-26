@@ -653,7 +653,7 @@ ushort __cdecl sfx_holger_CreateTrail(ushort parent, float width, short life,
    which all have the first one's alpha; the list is not copied, each draw reads it again. NULL is half
    transparent white. MSG_UPDATE takes the time step as a float,
    MSG_DRAW a DRAW_MSG. The trail deletes itself when it has faded out after MSG_TRAIL_FADE_OUT, and, unless it was
-   made with parent_cant_die, a few updates after the parent was deleted. */
+   made with parent_cant_die, a few thirtieths of a second after the parent was deleted. */
 int __cdecl sfx_holger_TrailHandler(message_obj *obj, ushort msg, void *data)
 {
     TRAIL_VARS *vars;
@@ -734,12 +734,14 @@ int __cdecl sfx_holger_TrailHandler(message_obj *obj, ushort msg, void *data)
         /* note: only MSG_NEW writes shrink, a zero */
         if (vars->shrink != 0
             || (vars->watch_group != NODE_NIL && message_GetWatchedObject(vars->watch_group) == NODE_NIL)) {
-            /* the parent is gone (or shrink is set): one segment less with each update */
-            vars->segments--;
-            if (vars->segments == 0) {
+            /* the parent is gone (or shrink is set): one segment less in 1/30 second; in the original with each
+               update */
+            i = vars->segments - frame_time_Count(*(float *)data);
+            if (i <= 0) {
                 message_DeleteObject(obj->id);
                 return 1;
             }
+            vars->segments = (ushort)i;
         } else {
             vars->updated = 1;
             vars->pairs_due = vars->step * *(float *)data + vars->pairs_due;
@@ -1197,7 +1199,8 @@ void __cdecl sfx_holger_UpdateGlows(sfx_glow *gv, object_inst *inst, float dt)
             sfx_holger_UpdateGlows(&gv->vars.more[i], inst, dt);
         }
     } else {
-        gv->phase = (short)(gv->phase + sfx_glow_blink_rates[gv->kind & GLOW_KIND_MASK][gv->fade] * dt);
+        /* the original drops the fraction in each frame, so that slow lamps blinked still slower with many frames */
+        gv->phase = (short)(gv->phase + frame_time_Whole(sfx_glow_blink_rates[gv->kind & GLOW_KIND_MASK][gv->fade], dt));
         if (gv->phase > 256) {
             gv->phase = 0;
             gv->fade = (gv->fade + 1) & 3;

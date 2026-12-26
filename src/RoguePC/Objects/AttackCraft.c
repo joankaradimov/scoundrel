@@ -444,7 +444,7 @@ int __cdecl attackcraft_Handler(message_obj *obj, ushort msg, void *data)
         if (acraft->l3dParam->OnMapGrid == 0 || l3d_IsObjectInRange(&acraft->common) != 0) {
             acraft->OutOfRangeCount = 0;
         } else {
-            acraft->OutOfRangeCount++;
+            acraft->OutOfRangeCount += (char)frame_time_Count(dt); /* the original counts each update */
             if (acraft->OutOfRangeCount > MAX_UPDATES_OUT_OF_RANGE) {
                 message_DeleteObject(obj->id);
                 return 1;

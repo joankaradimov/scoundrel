@@ -718,7 +718,7 @@ int __cdecl atat_Handler(message_obj *obj, ushort msg, void *data)
         if (atat->l3dParam->OnMapGrid == 0 || l3d_IsObjectInRange(&atat->common)) {
             atat->updates_out_of_range = 0;
         } else {
-            atat->updates_out_of_range++;
+            atat->updates_out_of_range += (char)frame_time_Count(dt); /* the original counts each update */
             if (atat->updates_out_of_range > MAX_UPDATES_OUT_OF_RANGE) {
                 message_DeleteObject(obj->id);
                 return 1;

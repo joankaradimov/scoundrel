@@ -552,7 +552,7 @@ int __cdecl atpt_Handler(message_obj *obj, ushort msg, void *data)
         if (atpt->l3dParam->OnMapGrid == 0 || l3d_IsObjectInRange(&atpt->common)) {
             atpt->OutOfRangeCount = 0;
         } else {
-            atpt->OutOfRangeCount++;
+            atpt->OutOfRangeCount += (char)frame_time_Count(dt); /* the original counts each update */
             if (atpt->OutOfRangeCount > MAX_UPDATES_OUT_OF_RANGE) {
                 message_DeleteObject(obj->id);
                 return 1;

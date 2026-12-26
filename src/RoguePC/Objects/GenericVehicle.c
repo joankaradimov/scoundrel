@@ -283,7 +283,7 @@ int __cdecl genericvehicle_Handler(message_obj *obj, ushort msg, void *data)
         if (genv->l3dParam->OnMapGrid == 0 || l3d_IsObjectInRange(&genv->common) != 0) {
             genv->updates_out_of_range = 0;
         } else {
-            genv->updates_out_of_range++;
+            genv->updates_out_of_range += (char)frame_time_Count(dt); /* the original counts each update */
             if (genv->updates_out_of_range > MAX_UPDATES_OUT_OF_RANGE) {
                 message_DeleteObject(obj->id);
                 return 1;

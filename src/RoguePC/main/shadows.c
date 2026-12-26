@@ -64,7 +64,7 @@
 #define SHADOW_ALPHA_MAX 255
 #endif
 #ifndef SHADOW_ALPHA_STEP
-#define SHADOW_ALPHA_STEP 32 /* a drawn frame's change of the alpha */
+#define SHADOW_ALPHA_STEP 32 /* the change of the alpha in 1/30 second */
 #endif
 #ifndef SHADOW_RAYS_PER_FRAME
 #define SHADOW_RAYS_PER_FRAME 3
@@ -226,6 +226,7 @@ void __cdecl shadows_Draw(hal_node **list, hal_view *view, obj_common *common, s
     float shift;
     float fade;
     float opacity;
+    short alpha_step;
 
     if (common != NULL) {
         pos.x = common->pos.x + common->dir.x * sv->dir_offset +
@@ -248,7 +249,9 @@ void __cdecl shadows_Draw(hal_node **list, hal_view *view, obj_common *common, s
         return;
     }
 
-    sv->ray_wait--;
+    /* the original counts the drawn frames here, and changes the alpha by the whole step in each, however short
+       it is */
+    sv->ray_wait = (short)(sv->ray_wait - frame_time_Count(frame_time_GetStep()));
     if (sv->ray_wait <= 0) {
         if (shadows_ray_frame != game_frame_count) {
             shadows_ray_frame = game_frame_count;
@@ -274,13 +277,14 @@ void __cdecl shadows_Draw(hal_node **list, hal_view *view, obj_common *common, s
     if (sv->alpha == 0) {
         return;
     }
+    alpha_step = (short)frame_time_Whole(SHADOW_ALPHA_STEP * 30.0f, frame_time_GetStep());
     if (sv->alpha < 0) {
-        sv->alpha += SHADOW_ALPHA_STEP;
+        sv->alpha += alpha_step;
         if (sv->alpha >= 0) {
             sv->alpha = 0;
         }
     } else {
-        sv->alpha += SHADOW_ALPHA_STEP;
+        sv->alpha += alpha_step;
         if (sv->alpha > SHADOW_ALPHA_MAX) {
             sv->alpha = SHADOW_ALPHA_MAX;
         }

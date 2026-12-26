@@ -95,7 +95,7 @@ void __cdecl tex_anim_Update(float dt)
     for (anim = tanim_tab; n > 0; anim++) {
         if (anim->flags & TANIM_RUNNING) {
             frame = (ushort)(anim->frame_pos >> 8);
-            anim->frame_pos += anim->speed * dt;
+            anim->frame_pos += frame_time_Whole((float)anim->speed, dt); /* the original drops the fraction in each frame */
             if (frame != anim->frame_pos >> 8) {
                 frame = (ushort)((anim->frame_pos >> 8) % anim->num_frames);
                 /* the converted frames follow the record */
@@ -228,7 +228,7 @@ void __cdecl tex_anim_UpdatePaletteCycles(float dt)
     cycle = tanim_palette_cycles;
     for (i = 0; i < TANIM_MAX_PALETTE_CYCLES; i++) {
         if (cycle->flags != 0) {
-            cycle->phase += cycle->speed * dt;
+            cycle->phase = (ushort)(cycle->phase + frame_time_Whole(cycle->speed, dt)); /* as in tex_anim_Update */
             while (cycle->phase & 0xff00) {
                 cycle->phase -= 0x100;
                 hal_CyclePalette(cycle->palette, cycle->first, cycle->count,

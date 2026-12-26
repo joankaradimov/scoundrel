@@ -233,7 +233,7 @@ int __cdecl technologyitem_Handler(message_obj *obj, ushort msg, void *data)
                                                    item->l3dParam->PickupEvent.ModAmount, 0, 0);
             }
         } else {
-            item->scale -= item->shrinkStep;
+            item->scale -= item->shrinkStep * frame_time_Frames(dt); /* the original: a whole step in each update */
             if (item->scale <= 0.0f) {
                 message_DeleteObject(obj->id);
                 return 1;
@@ -251,7 +251,7 @@ int __cdecl technologyitem_Handler(message_obj *obj, ushort msg, void *data)
         if (l3d_IsObjectInRange(&item->common)) {
             item->OutOfRangeCount = 0;
         } else {
-            item->OutOfRangeCount++;
+            item->OutOfRangeCount += (char)frame_time_Count(dt); /* the original counts each update */
             if (item->OutOfRangeCount > MAX_UPDATES_OUT_OF_RANGE) {
                 message_DeleteObject(obj->id);
                 return 1;

@@ -353,7 +353,7 @@ int __cdecl tankdroid_Handler(message_obj *obj, ushort msg, void *data)
         if (l3d_IsObjectInRange(&tdroid->common)) {
             tdroid->updates_out_of_range = 0;
         } else {
-            tdroid->updates_out_of_range++;
+            tdroid->updates_out_of_range += (char)frame_time_Count(dt); /* the original counts each update */
             if (tdroid->updates_out_of_range > MAX_UPDATES_OUT_OF_RANGE) {
                 message_DeleteObject(obj->id);
                 return 1;

@@ -658,7 +658,8 @@ void __cdecl particle_UpdateParticles(particle_emitter *emitter, float dt, hal_v
             p->sprite.pos[2] = (short)(p->pos.z * 256.0f * 4.0f);
 
             old = p->vars.anim.frame_pos & 0xff00;
-            p->vars.anim.frame_pos = (ushort)((float)p->vars.anim.frame_pos + (float)p->vars.anim.frame_rate * dt);
+            /* the original adds the time's part and drops the fraction in each frame; so for the color */
+            p->vars.anim.frame_pos = (ushort)(p->vars.anim.frame_pos + frame_time_Whole(p->vars.anim.frame_rate, dt));
             if ((p->vars.anim.frame_pos & 0xff00) != old) {
                 if (p->vars.anim.frame_pos >= p->vars.anim.frame_end) {
                     if (p->flags & PARTICLE_ANIM_ONCE) {
@@ -672,7 +673,7 @@ void __cdecl particle_UpdateParticles(particle_emitter *emitter, float dt, hal_v
             }
 
             old = p->vars.anim.color_pos & 0xff00;
-            p->vars.anim.color_pos = (ushort)((float)p->vars.anim.color_pos + (float)p->vars.anim.color_rate * dt);
+            p->vars.anim.color_pos = (ushort)(p->vars.anim.color_pos + frame_time_Whole(p->vars.anim.color_rate, dt));
             if ((p->vars.anim.color_pos & 0xff00) != old) {
                 p->sprite.rgba = p->colors[p->vars.anim.color_pos >> 8];
             }

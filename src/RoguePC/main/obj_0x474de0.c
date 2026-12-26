@@ -75,8 +75,10 @@ bool __cdecl AdjustViewDists(float dt)
     float hi_limit;
     bool slow;
     bool fast;
+    float frames; /* how many thirtieths of a second dt is */
 
     fps = 1.0f / dt;
+    frames = frame_time_Frames(dt); /* the original changes the distances by whole steps in each frame */
     /* note: nothing reads the two limits; the steps below have numbers of their own */
     lo_limit = 16.0f;
     hi_limit = 24.0f;
@@ -97,13 +99,13 @@ bool __cdecl AdjustViewDists(float dt)
 
     if (slow) {
         if (view_dist_hi > 16.0) {
-            view_dist_hi -= 0.2;
+            view_dist_hi -= 0.2f * frames;
         } else if (view_dist_hi > view_dist_lo) {
-            view_dist_hi -= 0.1;
+            view_dist_hi -= 0.1f * frames;
         } else {
             view_dist_hi = view_dist_lo;
             if (view_dist_lo > 14.8) {
-                view_dist_lo -= 0.1;
+                view_dist_lo -= 0.1f * frames;
             } else {
                 view_dist_lo = 14.8f;
             }
@@ -113,12 +115,12 @@ bool __cdecl AdjustViewDists(float dt)
         }
     } else if (fast) {
         if (view_dist_lo < 16.0) {
-            view_dist_lo += 0.1;
+            view_dist_lo += 0.1f * frames;
         }
         if (view_dist_hi < view_dist_lo) {
             view_dist_hi = view_dist_lo;
         } else if (view_dist_hi < 24.0) {
-            view_dist_hi += 0.1f;
+            view_dist_hi += 0.1f * frames;
         }
     }
 

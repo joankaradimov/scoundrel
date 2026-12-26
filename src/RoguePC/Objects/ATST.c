@@ -550,7 +550,7 @@ int __cdecl atst_Handler(message_obj *obj, ushort msg, void *data)
         if (atst->l3dParam->OnMapGrid == 0 || l3d_IsObjectInRange(&atst->common) != 0) {
             atst->updates_out_of_range = 0;
         } else {
-            atst->updates_out_of_range++;
+            atst->updates_out_of_range += (char)frame_time_Count(dt); /* the original counts each update */
             if (atst->updates_out_of_range > MAX_UPDATES_OUT_OF_RANGE) {
                 message_DeleteObject(obj->id);
                 return 1;

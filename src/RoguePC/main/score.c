@@ -884,7 +884,7 @@ int __cdecl score_HudHandler(message_obj *obj, ushort msg, void *data)
 
     case MSG_UPDATE:
         dt = data;
-        step = (short)(int)(*dt * 256.0f);
+        step = (short)frame_time_Whole(256.0f, *dt); /* the original: (int)(*dt * 256), so 1 for 1.8 at 143 frames a second */
 
         if ((game_loop_flags & GAME_LOOP_OVERLAYS_OFF) | (game_loop_flags & GAME_LOOP_NO_HUD)) {
             hud_alpha -= *dt / HUD_FADE_TIME;

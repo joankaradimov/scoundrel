@@ -629,7 +629,7 @@ int __cdecl train_Handler(message_obj *obj, ushort msg, void *data)
         if (train->l3dParam->OnMapGrid == 0 || l3d_IsObjectInRange(&train->common) != 0) {
             train->OutOfRangeCount = 0;
         } else {
-            train->OutOfRangeCount++;
+            train->OutOfRangeCount += (char)frame_time_Count(dt); /* the original counts each update */
             if (train->OutOfRangeCount > MAX_UPDATES_OUT_OF_RANGE) {
                 message_DeleteObject(obj->id);
                 return 1;
