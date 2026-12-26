@@ -359,6 +359,42 @@ void __cdecl CopySettings(boot_config *dst, boot_config src)
     dst->display = src.display;
 }
 
+/* Not in the original as a function of its own. Stores the size that belongs to mode, a player's RESOLUTION, in display;
+   640x480 where the display device does not offer it. The original looks in ResModes, and so takes a size that the display
+   may not have. */
+static void SetChosenResolution(boot_display_config *display, int mode)
+{
+    int i;
+
+    display->width = 640;
+    display->height = 480;
+    for (i = 0; i < NumResModes; i++) {
+        if (UsableResModes[i].Mode == mode) {
+            display->width = (ushort)UsableResModes[i].Width;
+            display->height = (ushort)UsableResModes[i].Height;
+        }
+    }
+}
+
+/* Not in the original, which shows everything before the menu with 640x480 pixels. Puts the size that the current player
+   chose for the missions into game_boot_config, so that the logos have it too; the first player's when the registry names
+   none, and the default when there are no players. The player's settings are read for it, since LoadPlayers leaves those of
+   the last file that it read. */
+void __cdecl ApplyStartResolution(void)
+{
+    char path[50];
+    int player = CurrentPlayer >= 0 ? CurrentPlayer : 0;
+    int mode = VideoDefaults[RESOLUTION];
+
+    if (player < NumPlayers) {
+        sprintf(path, PlayerFileFormat, PlayerProfiles[player].SlotId);
+        if (!LoadPlayer(player, path)) {
+            mode = CurrentSettings.Video[RESOLUTION];
+        }
+    }
+    SetChosenResolution(&game_boot_config.display, mode);
+}
+
 /* Puts the current settings into effect: the volumes, the options, the subtitles and the force
    feedback in the running game, the resolution, the vertical sync and the sound's quality in the front
    end's boot configuration, and the control bindings in the controller module. The cheats go the
@@ -366,7 +402,6 @@ void __cdecl CopySettings(boot_config *dst, boot_config src)
 void __cdecl ApplySettingsToGame(void)
 {
     PlayerSettings *settings;
-    int i;
 
     if (CurrentPlayer < 0)
         return;
@@ -387,18 +422,7 @@ void __cdecl ApplySettingsToGame(void)
     else
         FrontendBootConfig.hal.flags &= ~HAL_CONFIG_VSYNC;
 
-    /* the original looks in ResModes, and so takes a size that the display may not have */
-    for (i = 0; i < NumResModes; i++) {
-        if (settings->Video[RESOLUTION] == UsableResModes[i].Mode) {
-            FrontendBootConfig.display.width = (ushort)UsableResModes[i].Width;
-            FrontendBootConfig.display.height = (ushort)UsableResModes[i].Height;
-            break;
-        }
-    }
-    if (i == NumResModes) {
-        FrontendBootConfig.display.width = 640;
-        FrontendBootConfig.display.height = 480;
-    }
+    SetChosenResolution(&FrontendBootConfig.display, settings->Video[RESOLUTION]);
 
     if (settings->General[AUTO_LEVEL_ENABLED] != 0)
         current_game.Options[0] |= OPTION_AUTO_LEVEL;

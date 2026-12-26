@@ -1582,6 +1582,7 @@ int __cdecl add_craft_CheckKoelschHMT(int result);   /* 0x4d9d92 */
 byte __cdecl ReadRegistryValue(void *lpData, char *lpValueName, DWORD cbData);   /* 0x4d9f40 */
 int __cdecl WriteRegistryValue(void *lpData, LPCSTR lpValueName, DWORD cbData);   /* 0x4da085 */
 void __cdecl CopySettings(boot_config *dst, boot_config src);   /* 0x4da1db */
+void __cdecl ApplyStartResolution(void);   /* not in the original */
 void __cdecl ApplySettingsToGame(void);   /* 0x4da20b */
 void __cdecl CopySettingsFromGame(void);   /* 0x4da4d6 */
 void __cdecl ResetSettingsToDefaults(int unused);   /* 0x4da5bb */

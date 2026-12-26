@@ -158,7 +158,11 @@ void __cdecl timer_close(void)
 void __cdecl timer_suspend(void)
 {
     if (timer_suspend_count == 0) {
+        /* not in the original: a tick that has begun ends first. It may hold the screen, which nobody else could get again
+           while its thread stands still */
+        WaitForSingleObject(timer_mutex, INFINITE);
         SuspendThread(timer_thread);
+        ReleaseMutex(timer_mutex);
     }
     timer_suspend_count++;
 }

@@ -327,12 +327,12 @@
 #endif
 
 /* Not in the original, where these screens too have 640x480 pixels. Says whether screen takes the size that the player
-   chose for the missions: the briefing room, the hangar and the text that leads into a mission, unless that size is below
-   640x480, where their letters could not be read. */
+   chose for the missions: the briefing room, the hangar, the text that leads into a mission and the copyright notice at
+   the start, unless that size is below 640x480, where their letters could not be read. */
 static bool main_frontend_TakesChosenSize(uchar screen)
 {
     return (screen == FRONTEND_SCREEN_SELECT_LEVEL || screen == FRONTEND_SCREEN_SELECT_CRAFT
-            || screen == FRONTEND_SCREEN_CRAWL)
+            || screen == FRONTEND_SCREEN_CRAWL || screen == FRONTEND_SCREEN_LEGAL)
            && main_frontend_saved_config.display.width >= 640 && main_frontend_saved_config.display.height >= 480;
 }
 

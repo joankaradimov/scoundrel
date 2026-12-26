@@ -174,6 +174,11 @@ void __cdecl game_start_part2(void)
     uchar level;
     uchar old_max_level;
 
+    /* not in the original, where everything before the menu has 640x480 pixels too. The timer draws the mouse pointer from a
+       thread of its own, which must not happen while the size changes; FettMain_FruteLoop resumes it, as it does whenever
+       the menu comes back */
+    app_timer->suspend();
+    ApplyStartResolution();
     while (true) {
         current_game.Flags &= ~GAME_FLAG_DEMO;
         current_game.Flags &= ~GAME_FLAG_SHOWROOM;

@@ -110,7 +110,7 @@ the display mode. The video settings offer the usual sizes up to the size of you
 
 **Menus, score screen and videos** always have 640x480 pixels, on wide screens too. The full-screen window shows them in the
 middle, with black bars at the sides. With `scoundrel.exe`, the settings of your screen and graphics card decide whether they
-are stretched. The briefing room, the hangar and the text that leads into a mission have the size of the missions.
+are stretched. The intro, the briefing room, the hangar and the text that leads into a mission have the size of the missions.
 
 ## What is different from the original
 
@@ -159,6 +159,7 @@ Each change has its own commit, and a comment marks every changed place in the s
 - **Briefing room, hangar and opening text:** in the original they always have 640x480 pixels. Now they have the size that is
   chosen for the missions, and show more at the sides on a wide screen. Their letters and pictures grow with the screen. If the
   chosen size is smaller than 640x480, they stay at 640x480.
+- **Intro:** the copyright notice and the scene with the logos also have the chosen size, that of the current player.
 - **End of a mission:** the original can crash when a mission ends and the choice of missions comes back. It then puts a picture
   for the whole screen 70 lines too low, past the end of the screen's memory. Now the picture starts at the top.
 - **Window version:** it shows the game in a window, or in one that covers the whole screen, at 60 frames per second. The game

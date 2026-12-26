@@ -6379,17 +6379,17 @@ void __cdecl title_RunLegal(uchar player)
 }
 #pragma warning(pop)
 
-/* Sets up the legal screen's 640x480 view on black, its layer pool and its font, and starts the
+/* Sets up the legal screen's view on black, its layer pool and its font, and starts the
    screen's time and the frame counter at 0. */
 void __cdecl title_InitLegal(void)
 {
     View.lights = NULL;
     View.front_layers = NULL;
     View.back_layers = NULL;
-    View.width = SCREEN_WIDTH;
-    View.height = 480;
-    View.center_x = SCREEN_WIDTH / 2;
-    View.center_y = 240;
+    View.width = game_boot_config.display.width; /* always 640 by 480 in the original */
+    View.height = game_boot_config.display.height;
+    View.center_x = game_boot_config.display.width / 2;
+    View.center_y = game_boot_config.display.height / 2;
     View.fov = 45.0f;
     View.near_clip = 0.1171875f;
     View.far_clip = 93.75f;
