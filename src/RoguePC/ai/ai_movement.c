@@ -345,6 +345,20 @@ void __cdecl ai_movement_Push(AI_VARS *AI, hal_vec3 *push)
     }
 }
 
+/* Not in the original. An object that bobs adds the present height of its bobbing to its position in each frame. Where
+   ai_movement_Update sets the position anew each time, that is right. Where it does not, the heights add up, and the
+   more frames there are, the further the object moves. Returns what to multiply the height by: 1 in the first case,
+   and the number of thirtieths of a second in the second. */
+float __cdecl ai_movement_GetBobScale(AI_VARS *AI, float dt)
+{
+    if (AI->MoveMode == MOVE_MODE_SPLINE
+        || ((AI->MoveMode == MOVE_MODE_WANDER_SPHERE || AI->MoveMode == MOVE_MODE_WANDER_BOX)
+            && (AI->MoveFlags & MOVE_FLAG_ON_GROUND) != 0)) {
+        return 1.0f;
+    }
+    return frame_time_Frames(dt);
+}
+
 /* Moves the AI's object by one time step of dt seconds, in the way its MoveMode says. In any other mode
    nothing happens. */
 void __cdecl ai_movement_Update(AI_VARS *AI, float dt)
@@ -906,6 +920,7 @@ void __cdecl ai_movement_ApplyVariance(AI_VARS *AI, AI_SPLINE *sp, obj_common *c
         hal_vec3 motion;
         hal_vec3 delta;
         float bank;
+        float frames; /* how many thirtieths of a second dt is */
 
         if (sp->VarianceOverride != 0.0f) {
             target = sp->VarianceOverride;
@@ -962,7 +977,8 @@ void __cdecl ai_movement_ApplyVariance(AI_VARS *AI, AI_SPLINE *sp, obj_common *c
             sp->SwayDelta = sp->SwayTo - sp->SwayFrom;
         }
         if (sp->Sway != sp->SwayTo) {
-            sp->SwayBlend = sp->Speed / 4.0f * sp->SwayBlendRate + sp->SwayBlend;
+            /* the original adds the whole rate in each frame, however short that is; so for the angle below */
+            sp->SwayBlend = sp->Speed / 4.0f * sp->SwayBlendRate * frame_time_Frames(dt) + sp->SwayBlend;
             if (sp->SwayBlend >= 1.0f) {
                 sp->Sway = sp->SwayTo;
                 sp->SwayTimer = 0.0f;
@@ -1006,7 +1022,7 @@ void __cdecl ai_movement_ApplyVariance(AI_VARS *AI, AI_SPLINE *sp, obj_common *c
             sp->SwayAngleDelta = step;
         }
         if (sp->SwayAngle != sp->SwayAngleTo) {
-            sp->SwayAngleBlend += sp->SwayAngleBlendRate;
+            sp->SwayAngleBlend += sp->SwayAngleBlendRate * frame_time_Frames(dt);
             if (sp->SwayAngleBlend >= 1.0f) {
                 sp->SwayAngle = sp->SwayAngleTo;
                 sp->SwayAngleTimer = 0.0f;
@@ -1043,9 +1059,19 @@ void __cdecl ai_movement_ApplyVariance(AI_VARS *AI, AI_SPLINE *sp, obj_common *c
         delta.x = motion.x - sp->LastMotion.x;
         delta.y = motion.y - sp->LastMotion.y;
         delta.z = motion.z - sp->LastMotion.z;
-        sp->LastMotion.x = motion.x;
-        sp->LastMotion.y = motion.y;
-        sp->LastMotion.z = motion.z;
+        /* The original sets LastMotion to motion, so that delta is the change in one frame. In a very short frame that
+           is hardly more than the rounding errors of the position, and the object trembles. So LastMotion follows more
+           slowly there, and delta is the change in about 1/30 second. */
+        frames = frame_time_Frames(dt);
+        if (frames >= 1.0f) {
+            sp->LastMotion.x = motion.x;
+            sp->LastMotion.y = motion.y;
+            sp->LastMotion.z = motion.z;
+        } else {
+            sp->LastMotion.x += delta.x * frames;
+            sp->LastMotion.y += delta.y * frames;
+            sp->LastMotion.z += delta.z * frames;
+        }
 
         if (hal_vec_Length(&motion) > 1e-05f && hal_vec_Length(&delta) > 1e-05f) {
             hal_vec3 axis;
@@ -1062,7 +1088,8 @@ void __cdecl ai_movement_ApplyVariance(AI_VARS *AI, AI_SPLINE *sp, obj_common *c
                than angle where the change of the motion is not square to dir */
             hal_quat_SetAxisAngle(&turn, &axis, -angle);
             if (angle > sp->TurnLimit) {
-                hal_quat_Slerp(&sp->Turn, &turn, sp->TurnLimit / angle, &limited);
+                /* the original takes this part of the way in each frame */
+                hal_quat_Slerp(&sp->Turn, &turn, frame_time_Share(sp->TurnLimit / angle, dt), &limited);
                 turn = limited;
             }
             sp->Turn = turn;
@@ -1993,7 +2020,7 @@ void __cdecl ai_movement_Chase(AI_VARS *AI, float dt)
                 chase->OtherCount = 0;
                 chase->LastSector = chase->Sector;
             } else if (sector == chase->LastSector) {
-                chase->OtherCount++;
+                chase->OtherCount += (short)frame_time_Count(dt); /* the original counts each frame, however short */
                 if (chase->OtherCount >= 20 || clearance < 1.0f) {
                     goto start_avoiding;
                 }
@@ -2228,8 +2255,13 @@ void __cdecl ai_movement_Chase(AI_VARS *AI, float dt)
                away, turn by a random angle, at most the turn rate's to either side */
             chase->StraightTime += dt;
             if (steer_dist > chase->LastDist && chase->StraightTime > 0.5f) {
-                hal_quat_SetAxisAngle(&rot, &common->down,
-                                      ((float)(rand() & 0x7f) - 64.0f) / (64.0f / (chase->CurTurnRate * dt)));
+                angle = ((float)(rand() & 0x7f) - 64.0f) / (64.0f / (chase->CurTurnRate * dt));
+                if (dt > 0.0f) {
+                    /* not in the original: many small random turns add up to less than a few large ones, and this
+                       makes up for it. With frames of 1/30 second it changes nothing */
+                    angle /= (float)sqrt(frame_time_Frames(dt));
+                }
+                hal_quat_SetAxisAngle(&rot, &common->down, angle);
                 hal_quat_RotateVector(&rot, &common->dir, &turned);
                 common->dir = turned;
                 hal_quat_RotateVector(&rot, &common->down, &turned);

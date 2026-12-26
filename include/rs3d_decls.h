@@ -64,6 +64,7 @@ bool __cdecl ai_movement_SwitchSpline(AI_VARS *AI, l3d_spline *spline, float spe
 bool __cdecl ai_movement_SetVariance(AI_VARS *AI, float MaxVariance, float BankScale, float TurnLimit);   /* 0x403fbe */
 void __cdecl ai_movement_Push(AI_VARS *AI, hal_vec3 *push);   /* 0x40406b */
 void __cdecl ai_movement_Update(AI_VARS *AI, float dt);   /* 0x404198 */
+float __cdecl ai_movement_GetBobScale(AI_VARS *AI, float dt);   /* not in the original */
 bool __cdecl ai_movement_FollowSpline(AI_VARS *AI, float dt);   /* 0x40421d */
 bool __cdecl ai_movement_ChooseNextSpline(AI_VARS *AI, AI_SPLINE *spline);   /* 0x405339 */
 bool __cdecl ai_movement_TestFlag(AI_VARS *AI, int flag);   /* 0x40572e */

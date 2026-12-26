@@ -506,6 +506,7 @@ void __cdecl genericvehicle_UpdateBob(GENV_OBJECT_VARS *genv, float dt)
     mtx.pos[0] = mtx.pos[1] = mtx.pos[2] = 0.0f;
     bob.x = bob.z = 0.0f;
     bob.y = (float)(sin(genv->BobPhase * PI) * genv->l3dParam->BobHeight * 0.25);
+    bob.y *= ai_movement_GetBobScale(genv->ai, dt); /* not in the original */
     hal_mtx_TransformPoint(&mtx, &bob, &delta);
     genv->common.pos.x += delta.x;
     genv->common.pos.y += delta.y;

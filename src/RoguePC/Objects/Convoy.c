@@ -1151,6 +1151,7 @@ void __cdecl convoy_UpdateBob(CONVOY_OBJECT_VARS *convoy, float dt)
     orient.pos[0] = orient.pos[1] = orient.pos[2] = 0.0f;
     bob.x = bob.z = 0.0f;
     bob.y = (float)(sin(convoy->BobPhase * PI) * convoy->l3dParam->BobHeight * 0.25);
+    bob.y *= ai_movement_GetBobScale(convoy->ai, dt); /* not in the original */
     hal_mtx_TransformPoint(&orient, &bob, &delta);
     convoy->common.pos.x += delta.x;
     convoy->common.pos.y += delta.y;

@@ -1025,6 +1025,7 @@ void __cdecl worlddevastator_UpdateBob(WDEV_OBJECT_VARS *wdev, float dt)
     mtx.pos[0] = mtx.pos[1] = mtx.pos[2] = 0.0f;
     offset.x = offset.z = 0.0f;
     offset.y = (float)(sin(wdev->BobPhase * PI) * wdev->l3dParam->BobHeight * 0.25);
+    offset.y *= ai_movement_GetBobScale(wdev->ai, dt); /* not in the original */
     hal_mtx_TransformPoint(&mtx, &offset, &world_offset);
     wdev->common.pos.x += world_offset.x;
     wdev->common.pos.y += world_offset.y;

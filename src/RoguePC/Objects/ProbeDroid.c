@@ -786,25 +786,26 @@ void __cdecl probedroid_UpdateMovement(DROID_OBJECT_VARS *droid, float dt)
     }
 }
 
-/* Moves droid->Hover, the height of the droid's bobbing, one step on: it sinks to nine tenths a call until
-   it is under 0.05, then grows again from 0.05, by a tenth a call and past 0.5 by less and less, until it
-   no longer grows, at about 0.65, or reaches 1. note: dt is not read, so the speed is that of the frames. */
+/* Moves droid->Hover, the height of the droid's bobbing, on by dt seconds: it sinks to nine tenths in 1/30 second until
+   it is under 0.05, then grows again from 0.05, by a tenth in 1/30 second and past 0.5 by less and less, until it
+   no longer grows, at about 0.65, or reaches 1. The original does not read dt and takes these steps in each call, so
+   its speed is that of the frames. */
 void __cdecl probedroid_UpdateHover(DROID_OBJECT_VARS *droid, float dt)
 {
     if (droid->HoverRise > 0.0f) {
         if (droid->Hover > 0.5f) {
-            droid->HoverRate *= 0.98f;
+            droid->HoverRate *= frame_time_Keep(0.98f, dt);
             if (droid->HoverRate < 1.0f) {
                 droid->HoverRate = 1.0f;
             }
         }
-        droid->HoverRise *= droid->HoverRate;
+        droid->HoverRise *= frame_time_Keep(droid->HoverRate, dt);
         droid->Hover = 1.0f * droid->HoverRise;
         if (droid->HoverRate == 1.0f || droid->Hover >= 1.0f) {
             droid->HoverRise = 0.0f;
         }
     } else {
-        droid->Hover *= 0.9f;
+        droid->Hover *= frame_time_Keep(0.9f, dt);
         if (droid->Hover < 0.05f) {
             droid->HoverRise = 0.05f;
             droid->HoverRate = 1.1f;

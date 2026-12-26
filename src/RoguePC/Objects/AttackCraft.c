@@ -1065,6 +1065,7 @@ void __cdecl attackcraft_UpdateBob(ACRAFT_OBJECT_VARS *acraft, float dt)
     orient.pos[0] = orient.pos[1] = orient.pos[2] = 0.0f;
     bob.x = bob.z = 0.0f;
     bob.y = (float)(sin(acraft->BobPhase * PI) * acraft->l3dParam->BobHeight * 0.25);
+    bob.y *= ai_movement_GetBobScale(acraft->ai, dt); /* not in the original */
     hal_mtx_TransformPoint(&orient, &bob, &delta);
     acraft->common.pos.x += delta.x;
     acraft->common.pos.y += delta.y;

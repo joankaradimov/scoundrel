@@ -1950,8 +1950,9 @@ void __cdecl train_UpdateBob(TRAIN_OBJECT_VARS *train, float dt)
     if (user->BobPhase > 1.0f) {
         user->BobPhase -= 2.0f;
     }
-    train->common.pos.y =
-        (float)(train->common.pos.y + sin(user->BobPhase * PI) * train->l3dParam->BobHeight * 0.25);
+    /* the original does not multiply by the last factor */
+    train->common.pos.y = (float)(train->common.pos.y + sin(user->BobPhase * PI) * train->l3dParam->BobHeight * 0.25
+                                                            * ai_movement_GetBobScale(train->ai, dt));
 }
 
 /* Queues a remark on a hit that player 0's craft made with a shot: clip SPEECH_LU25I16 for an Imperial car,
