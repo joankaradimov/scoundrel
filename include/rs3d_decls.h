@@ -4136,23 +4136,7 @@ void __fastcall RemoveSamples(ushort *ref);   /* 0x5970c5; custom storage [['ECX
 bool __fastcall dataUnusedStub(uint param_1, ushort param_2, uint param_3, uint param_4);   /* 0x5970f6 */
 uint __fastcall seqPlaySong(ushort sgid, ushort sid, void *arrfile, SND_PLAYPARA *para, byte irq_call);   /* 0x59710b */
 uint __fastcall sndSeqPlay(ushort sgid, ushort sid, void *arrfile, SND_PLAYPARA *para);   /* 0x597258 */
-bool __fastcall salGetOutputBuffer(void **buffer, uint *bytes);   /* 0x597280 */
-bool __fastcall salWriteOutputBuffer(uint bytes);   /* 0x5973ef */
-void __cdecl salCopyBuffer(void *dst, void *src, uint bytes);   /* 0x597549 */
-void __cdecl salCallback(void);   /* 0x59756e */
-void __stdcall salTimerCallback(UINT uTimerID, UINT uMsg, DWORD_PTR dwUser, DWORD_PTR dw1, DWORD_PTR dw2);   /* 0x597766 */
-void __cdecl salInitFpu(void);   /* 0x5977cc */
-DWORD __stdcall salCallbackThread(LPVOID lpThreadParameter);   /* 0x5977f9 */
-void __fastcall salStartCallback(uint period, uint bufferFrames, uint rate);   /* 0x59789b */
-void __cdecl salStopCallback(void);   /* 0x597b39 */
-uchar __fastcall salCreateSecondaryBuffer(uint *rate, uchar *stereo, uchar *bits, uint *frames, char *deviceName);   /* 0x597bd2 */
-void __fastcall salReportDirectSoundError(char *message, HRESULT result);   /* 0x597ece */
-uchar __fastcall salInitDirectSound(HWND hwnd, uint *rate, uchar *stereo, uchar *bits, uint *frames, char *deviceName);   /* 0x597ede */
-WINBOOL __stdcall salEnumDeviceCallback(LPGUID guid, LPCSTR description, LPCSTR param_3, LPVOID context);   /* 0x59813e */
-bool __cdecl salReleaseSecondaryBuffer(void);   /* 0x5981ed */
-bool __cdecl salExitDirectSound(void);   /* 0x59824f */
 uint __fastcall hwInit(HWND hwnd, uint *frq, ushort numVoices, uchar numStudios, uint maxdelay, uint flags);   /* 0x598314 */
-uchar __fastcall salInitOutput(uint rate, uchar stereo, uchar bits, uint frames, ushort voices, uchar numStudios, uint maxdelay, uint flags);   /* 0x59838a */
 int __fastcall hwReInit(uint *frq, ushort numVoices, uint maxdelay, uint flags);   /* 0x598499 */
 void __cdecl hwExit(void);   /* 0x59850b */
 void __cdecl hwReExit(void);   /* 0x598521 */
@@ -4491,7 +4475,6 @@ extern GUID GUID_ConstantForce;   /* 0x005e5928 */
 extern GUID GUID_RampForce;   /* 0x005e5938 */
 extern GUID GUID_Square;   /* 0x005e5948 */
 extern GUID GUID_Sine;   /* 0x005e5958 */
-extern GUID IID_IDirectSoundNotify;   /* 0x005e5cf8 */
 extern int PlayerTargetChance[4];   /* 0x005e8030 */
 extern int PlayerFireConeChance[4];   /* 0x005e8040 */
 extern AI_PROBE_GROUP ProbeGroups[8];   /* 0x005e8050 */
@@ -6842,33 +6825,9 @@ extern SAMPLE_HEADER *sampleHeader;   /* 0x006e1938 */
 extern SAMPLE_TAB *sampleResult;   /* 0x006e193c */
 extern uchar sndActive;   /* 0x006e1940 */
 extern uint nextPublicId;   /* 0x006e1944 */
-extern void *lockPtr1;   /* 0x006e1948 */
-extern void *lockPtr2;   /* 0x006e194c */
-extern DWORD lockBytes1;   /* 0x006e1950 */
-extern DWORD lockBytes2;   /* 0x006e1954 */
-extern byte isWindowsNT;   /* 0x006e1958 */
 extern HANDLE irqSemaphore;   /* 0x006e195c */
-extern uint fpuControlWord;   /* 0x006e1960 */
 extern byte outputPaused;   /* 0x006e1964 */
-extern uint outputFrameBytes;   /* 0x006e1968 */
-extern uint writeOffset;   /* 0x006e196c */
-extern void *mixBuffer;   /* 0x006e1970 */
-extern uint totalFramesMixed;   /* 0x006e1974 */
-extern MMRESULT timerId;   /* 0x006e1978 */
-extern uint timerPeriod;   /* 0x006e197c */
-extern byte fpuInitPending;   /* 0x006e1980 */
-extern byte useNotify;   /* 0x006e1981 */
-extern HANDLE serviceSemaphore;   /* 0x006e1984 */
-extern HANDLE callbackThread;   /* 0x006e1988 */
-extern DWORD callbackThreadId;   /* 0x006e198c */
-extern uint notifyCount;   /* 0x006e1990 */
-extern DSBPOSITIONNOTIFY *notifyPositions;   /* 0x006e1994 */
-extern HANDLE *notifyEvents;   /* 0x006e1998 */
-extern uint writeAheadBytes;   /* 0x006e199c */
 extern byte outputActive;   /* 0x006e19a0 */
-extern uint writeErrors;   /* 0x006e19a4 */
-extern uint restoreErrors;   /* 0x006e19a8 */
-extern uint lastServiceTick;   /* 0x006e19ac */
 extern uint hwIrqLevel;   /* 0x006e19b0 */
 extern SAL_REVERB salReverb;   /* 0x006e19c0 */
 extern float mixDpopSum0;   /* 0x006e1b68 */
@@ -7339,23 +7298,7 @@ extern SAL_MIX1_DPOP_SUM dpopSum1;   /* 0x007c1754 */
 extern SAL_MIX1_DPOP_SUM dpopSum2;   /* 0x007c1758 */
 extern SAL_MIX1_DPOP_SUM dpopSum3;   /* 0x007c175c */
 extern STREAM_INFO streamInfo[64];   /* 0x007c1760 */
-extern uint maxFramesToMix;   /* 0x007c1d60 */
-extern uint seqTicks;   /* 0x007c1d64 */
-extern SAL_DEVICE deviceList[8];   /* 0x007c1d80 */
-extern WAVEFORMATEX primaryFormat;   /* 0x007c2620 */
-extern uint synthTicks;   /* 0x007c2634 */
-extern uint framesToMix;   /* 0x007c2638 */
-extern uint streamTicks;   /* 0x007c263c */
 extern SAL_MIX0_VOICE salMix0Voice[64];   /* 0x007c2640 */
-extern LPDIRECTSOUNDNOTIFY secondaryBufferNotify;   /* 0x007c3b40 */
-extern LPDIRECTSOUNDBUFFER primaryBuffer;   /* 0x007c3b44 */
-extern LPDIRECTSOUND directSound;   /* 0x007c3b48 */
-extern ushort deviceCount;   /* 0x007c3b4c */
-extern LPDIRECTSOUNDBUFFER secondaryBuffer;   /* 0x007c3b50 */
-extern DSBCAPS secondaryBufferCaps;   /* 0x007c3b60 */
-extern uint serviceInterval;   /* 0x007c3b74 */
-extern uint emitterTicks;   /* 0x007c3b78 */
-extern ushort deviceIndex;   /* 0x007c3b7c */
 extern GROUP_DATA *groupStack[16];   /* 0x007c3b80 */
 extern short groupStackDepth;   /* 0x007c3bc0 */
 extern SEQ_NOTE *freeNotes;   /* 0x007c3bc4 */

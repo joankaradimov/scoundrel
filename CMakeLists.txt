@@ -99,7 +99,7 @@ set(link_options
 # the icon stands in both lists: here so that it is made first, below so that it is linked
 set(objects $<TARGET_OBJECTS:game> ${icon})
 # legacy_stdio_definitions has sprintf and the like as functions, which today's headers write in place
-set(libraries zlib jpeg legacy_stdio_definitions dsound kernel32 ${icon})
+set(libraries zlib jpeg legacy_stdio_definitions kernel32 ${icon})
 
 add_executable(scoundrel WIN32 ${objects})
 set_target_properties(scoundrel PROPERTIES LINKER_LANGUAGE C)

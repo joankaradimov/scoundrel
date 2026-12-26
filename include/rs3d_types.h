@@ -179,12 +179,6 @@ typedef struct IDirectInputDeviceA IDirectInputDeviceA;
 typedef struct IDirectInputDeviceAVtbl IDirectInputDeviceAVtbl;
 typedef struct IDirectInputEffect IDirectInputEffect;
 typedef struct IDirectInputEffectVtbl IDirectInputEffectVtbl;
-typedef struct IDirectSound IDirectSound;
-typedef struct IDirectSoundBuffer IDirectSoundBuffer;
-typedef struct IDirectSoundBufferVtbl IDirectSoundBufferVtbl;
-typedef struct IDirectSoundNotify IDirectSoundNotify;
-typedef struct IDirectSoundNotifyVtbl IDirectSoundNotifyVtbl;
-typedef struct IDirectSoundVtbl IDirectSoundVtbl;
 typedef struct INTERCEPTOR_VARS INTERCEPTOR_VARS;
 typedef struct ITEM_OBJECT_VARS ITEM_OBJECT_VARS;
 typedef struct IUnknown IUnknown;
@@ -223,7 +217,6 @@ typedef struct PlayerSettings PlayerSettings;
 typedef struct RDISH_OBJECT_VARS RDISH_OBJECT_VARS;
 typedef struct RUN_LIST RUN_LIST;
 typedef struct ResModeInfo ResModeInfo;
-typedef struct SAL_DEVICE SAL_DEVICE;
 typedef struct SAL_MIX0_VOICE SAL_MIX0_VOICE;
 typedef union SAL_MIX1_DPOP SAL_MIX1_DPOP;
 typedef struct SAL_MIX1_DPOP_FLOAT SAL_MIX1_DPOP_FLOAT;
@@ -357,10 +350,6 @@ typedef struct _DDSURFACEDESC _DDSURFACEDESC;
 typedef struct _DDSURFACEDESC2 _DDSURFACEDESC2;
 typedef struct _DIDATAFORMAT _DIDATAFORMAT;
 typedef struct _DIOBJECTDATAFORMAT _DIOBJECTDATAFORMAT;
-typedef struct _DSBCAPS _DSBCAPS;
-typedef struct _DSBPOSITIONNOTIFY _DSBPOSITIONNOTIFY;
-typedef struct _DSBUFFERDESC _DSBUFFERDESC;
-typedef struct _DSCAPS _DSCAPS;
 typedef struct _FILETIME _FILETIME;
 typedef struct _GUID _GUID;
 typedef struct _GrState_s _GrState_s;
@@ -3366,14 +3355,6 @@ RS3D_CHECK_OFFSET(DROID_OBJECT_VARS, snd_on, 0xe0);
 RS3D_CHECK_OFFSET(DROID_OBJECT_VARS, Debris, 0xe1);
 RS3D_CHECK_OFFSET(DROID_OBJECT_VARS, State, 0xe2);
 RS3D_CHECK_OFFSET(DROID_OBJECT_VARS, glow, 0xe4);
-
-typedef _DSBCAPS DSBCAPS;
-
-typedef _DSBPOSITIONNOTIFY DSBPOSITIONNOTIFY;
-
-typedef _DSBUFFERDESC DSBUFFERDESC;
-
-typedef _DSCAPS DSCAPS;
 
 typedef ULONG_PTR DWORD_PTR;
 
@@ -6489,201 +6470,7 @@ RS3D_CHECK_OFFSET(IDirectInputEffectVtbl, Download, 0x28);
 RS3D_CHECK_OFFSET(IDirectInputEffectVtbl, Unload, 0x2c);
 RS3D_CHECK_OFFSET(IDirectInputEffectVtbl, Escape, 0x30);
 
-struct IDirectSound {
-    IDirectSoundVtbl *lpVtbl;   /* 0x0 */
-};
-RS3D_CHECK_SIZE(IDirectSound, 0x4);
-RS3D_CHECK_OFFSET(IDirectSound, lpVtbl, 0x0);
-
-struct IDirectSoundBuffer {
-    IDirectSoundBufferVtbl *lpVtbl;   /* 0x0 */
-};
-RS3D_CHECK_SIZE(IDirectSoundBuffer, 0x4);
-RS3D_CHECK_OFFSET(IDirectSoundBuffer, lpVtbl, 0x0);
-
-typedef HRESULT __stdcall _func_1_conflict58(IDirectSoundBuffer *This, IID *riid, void **ppvObject);   /* the database's `_func_1.conflict58` */
-
-typedef HRESULT __stdcall _func_10_conflict28(IDirectSoundBuffer *This, LPDWORD lpdwStatus);   /* the database's `_func_10.conflict28` */
-
-typedef DSBUFFERDESC *LPCDSBUFFERDESC;
-
-typedef IDirectSound *LPDIRECTSOUND;
-
-typedef HRESULT __stdcall _func_11_conflict25(IDirectSoundBuffer *This, LPDIRECTSOUND lpDirectSound, LPCDSBUFFERDESC lpcDSBufferDesc);   /* the database's `_func_11.conflict25` */
-
-typedef HRESULT __stdcall _func_12_conflict23(IDirectSoundBuffer *This, DWORD dwOffset, DWORD dwBytes, LPVOID *ppvAudioPtr1, LPDWORD pdwAudioBytes1, LPVOID *ppvAudioPtr2, LPDWORD pdwAudioBytes2, DWORD dwFlags);   /* the database's `_func_12.conflict23` */
-
-typedef HRESULT __stdcall _func_13_conflict21(IDirectSoundBuffer *This, DWORD dwReserved1, DWORD dwReserved2, DWORD dwFlags);   /* the database's `_func_13.conflict21` */
-
-typedef HRESULT __stdcall _func_14_conflict20(IDirectSoundBuffer *This, DWORD dwNewPosition);   /* the database's `_func_14.conflict20` */
-
 typedef tWAVEFORMATEX WAVEFORMATEX;
-
-typedef WAVEFORMATEX *LPCWAVEFORMATEX;
-
-typedef HRESULT __stdcall _func_15_conflict20(IDirectSoundBuffer *This, LPCWAVEFORMATEX lpcfxFormat);   /* the database's `_func_15.conflict20` */
-
-typedef HRESULT __stdcall _func_16_conflict20(IDirectSoundBuffer *This, LONG lVolume);   /* the database's `_func_16.conflict20` */
-
-typedef HRESULT __stdcall _func_17_conflict19(IDirectSoundBuffer *This, LONG lPan);   /* the database's `_func_17.conflict19` */
-
-typedef HRESULT __stdcall _func_18_conflict19(IDirectSoundBuffer *This, DWORD dwFrequency);   /* the database's `_func_18.conflict19` */
-
-typedef HRESULT __stdcall _func_19_conflict16(IDirectSoundBuffer *This);   /* the database's `_func_19.conflict16` */
-
-typedef ULONG __stdcall _func_2_conflict67(IDirectSoundBuffer *This);   /* the database's `_func_2.conflict67` */
-
-typedef HRESULT __stdcall _func_20_conflict16(IDirectSoundBuffer *This, LPVOID pvAudioPtr1, DWORD dwAudioBytes1, LPVOID pvAudioPtr2, DWORD dwAudioPtr2);   /* the database's `_func_20.conflict16` */
-
-typedef HRESULT __stdcall _func_21_conflict16(IDirectSoundBuffer *This);   /* the database's `_func_21.conflict16` */
-
-typedef ULONG __stdcall _func_3_conflict53(IDirectSoundBuffer *This);   /* the database's `_func_3.conflict53` */
-
-typedef DSBCAPS *LPDSBCAPS;
-
-typedef HRESULT __stdcall _func_4_conflict52(IDirectSoundBuffer *This, LPDSBCAPS lpDSBufferCaps);   /* the database's `_func_4.conflict52` */
-
-typedef HRESULT __stdcall _func_5_conflict50(IDirectSoundBuffer *This, LPDWORD lpdwCurrentPlayCursor, LPDWORD lpdwCurrentWriteCursor);   /* the database's `_func_5.conflict50` */
-
-typedef WAVEFORMATEX *LPWAVEFORMATEX;
-
-typedef HRESULT __stdcall _func_6_conflict46(IDirectSoundBuffer *This, LPWAVEFORMATEX lpwfxFormat, DWORD dwSizeAllocated, LPDWORD lpdwSizeWritten);   /* the database's `_func_6.conflict46` */
-
-typedef HRESULT __stdcall _func_7_conflict42(IDirectSoundBuffer *This, LPLONG lplVolume);   /* the database's `_func_7.conflict42` */
-
-typedef HRESULT __stdcall _func_8_conflict40(IDirectSoundBuffer *This, LPLONG lplpan);   /* the database's `_func_8.conflict40` */
-
-typedef HRESULT __stdcall _func_9_conflict35(IDirectSoundBuffer *This, LPDWORD lpdwFrequency);   /* the database's `_func_9.conflict35` */
-
-struct IDirectSoundBufferVtbl {
-    _func_1_conflict58 *QueryInterface;   /* 0x0 */
-    _func_2_conflict67 *AddRef;   /* 0x4 */
-    _func_3_conflict53 *Release;   /* 0x8 */
-    _func_4_conflict52 *GetCaps;   /* 0xc */
-    _func_5_conflict50 *GetCurrentPosition;   /* 0x10 */
-    _func_6_conflict46 *GetFormat;   /* 0x14 */
-    _func_7_conflict42 *GetVolume;   /* 0x18 */
-    _func_8_conflict40 *GetPan;   /* 0x1c */
-    _func_9_conflict35 *GetFrequency;   /* 0x20 */
-    _func_10_conflict28 *GetStatus;   /* 0x24 */
-    _func_11_conflict25 *Initialize;   /* 0x28 */
-    _func_12_conflict23 *Lock;   /* 0x2c */
-    _func_13_conflict21 *Play;   /* 0x30 */
-    _func_14_conflict20 *SetCurrentPosition;   /* 0x34 */
-    _func_15_conflict20 *SetFormat;   /* 0x38 */
-    _func_16_conflict20 *SetVolume;   /* 0x3c */
-    _func_17_conflict19 *SetPan;   /* 0x40 */
-    _func_18_conflict19 *SetFrequency;   /* 0x44 */
-    _func_19_conflict16 *Stop;   /* 0x48 */
-    _func_20_conflict16 *Unlock;   /* 0x4c */
-    _func_21_conflict16 *Restore;   /* 0x50 */
-};
-RS3D_CHECK_SIZE(IDirectSoundBufferVtbl, 0x54);
-RS3D_CHECK_OFFSET(IDirectSoundBufferVtbl, QueryInterface, 0x0);
-RS3D_CHECK_OFFSET(IDirectSoundBufferVtbl, AddRef, 0x4);
-RS3D_CHECK_OFFSET(IDirectSoundBufferVtbl, Release, 0x8);
-RS3D_CHECK_OFFSET(IDirectSoundBufferVtbl, GetCaps, 0xc);
-RS3D_CHECK_OFFSET(IDirectSoundBufferVtbl, GetCurrentPosition, 0x10);
-RS3D_CHECK_OFFSET(IDirectSoundBufferVtbl, GetFormat, 0x14);
-RS3D_CHECK_OFFSET(IDirectSoundBufferVtbl, GetVolume, 0x18);
-RS3D_CHECK_OFFSET(IDirectSoundBufferVtbl, GetPan, 0x1c);
-RS3D_CHECK_OFFSET(IDirectSoundBufferVtbl, GetFrequency, 0x20);
-RS3D_CHECK_OFFSET(IDirectSoundBufferVtbl, GetStatus, 0x24);
-RS3D_CHECK_OFFSET(IDirectSoundBufferVtbl, Initialize, 0x28);
-RS3D_CHECK_OFFSET(IDirectSoundBufferVtbl, Lock, 0x2c);
-RS3D_CHECK_OFFSET(IDirectSoundBufferVtbl, Play, 0x30);
-RS3D_CHECK_OFFSET(IDirectSoundBufferVtbl, SetCurrentPosition, 0x34);
-RS3D_CHECK_OFFSET(IDirectSoundBufferVtbl, SetFormat, 0x38);
-RS3D_CHECK_OFFSET(IDirectSoundBufferVtbl, SetVolume, 0x3c);
-RS3D_CHECK_OFFSET(IDirectSoundBufferVtbl, SetPan, 0x40);
-RS3D_CHECK_OFFSET(IDirectSoundBufferVtbl, SetFrequency, 0x44);
-RS3D_CHECK_OFFSET(IDirectSoundBufferVtbl, Stop, 0x48);
-RS3D_CHECK_OFFSET(IDirectSoundBufferVtbl, Unlock, 0x4c);
-RS3D_CHECK_OFFSET(IDirectSoundBufferVtbl, Restore, 0x50);
-
-struct IDirectSoundNotify {
-    IDirectSoundNotifyVtbl *lpVtbl;   /* 0x0 */
-};
-RS3D_CHECK_SIZE(IDirectSoundNotify, 0x4);
-RS3D_CHECK_OFFSET(IDirectSoundNotify, lpVtbl, 0x0);
-
-typedef HRESULT __stdcall _func_1_conflict63(IDirectSoundNotify *This, IID *riid, void **ppvObject);   /* the database's `_func_1.conflict63` */
-
-typedef ULONG __stdcall _func_2_conflict72(IDirectSoundNotify *This);   /* the database's `_func_2.conflict72` */
-
-typedef ULONG __stdcall _func_3_conflict58(IDirectSoundNotify *This);   /* the database's `_func_3.conflict58` */
-
-typedef DSBPOSITIONNOTIFY *LPCDSBPOSITIONNOTIFY;
-
-typedef HRESULT __stdcall _func_4_conflict57(IDirectSoundNotify *This, DWORD cPositionNotifies, LPCDSBPOSITIONNOTIFY lpcPositionNotifies);   /* the database's `_func_4.conflict57` */
-
-struct IDirectSoundNotifyVtbl {
-    _func_1_conflict63 *QueryInterface;   /* 0x0 */
-    _func_2_conflict72 *AddRef;   /* 0x4 */
-    _func_3_conflict58 *Release;   /* 0x8 */
-    _func_4_conflict57 *SetNotificationPositions;   /* 0xc */
-};
-RS3D_CHECK_SIZE(IDirectSoundNotifyVtbl, 0x10);
-RS3D_CHECK_OFFSET(IDirectSoundNotifyVtbl, QueryInterface, 0x0);
-RS3D_CHECK_OFFSET(IDirectSoundNotifyVtbl, AddRef, 0x4);
-RS3D_CHECK_OFFSET(IDirectSoundNotifyVtbl, Release, 0x8);
-RS3D_CHECK_OFFSET(IDirectSoundNotifyVtbl, SetNotificationPositions, 0xc);
-
-typedef HRESULT __stdcall _func_1_conflict56(IDirectSound *This, IID *riid, void **ppvObject);   /* the database's `_func_1.conflict56` */
-
-typedef HRESULT __stdcall _func_10_conflict26(IDirectSound *This, DWORD dwSpeakerConfig);   /* the database's `_func_10.conflict26` */
-
-typedef GUID *LPCGUID;
-
-typedef HRESULT __stdcall _func_11_conflict23(IDirectSound *This, LPCGUID lpcGuid);   /* the database's `_func_11.conflict23` */
-
-typedef ULONG __stdcall _func_2_conflict65(IDirectSound *This);   /* the database's `_func_2.conflict65` */
-
-typedef ULONG __stdcall _func_3_conflict51(IDirectSound *This);   /* the database's `_func_3.conflict51` */
-
-typedef IDirectSoundBuffer **LPLPDIRECTSOUNDBUFFER;
-
-typedef HRESULT __stdcall _func_4_conflict50(IDirectSound *This, LPCDSBUFFERDESC lpcDSBufferDesc, LPLPDIRECTSOUNDBUFFER lplpDirectSoundBuffer, IUnknown *pUnkOuter);   /* the database's `_func_4.conflict50` */
-
-typedef DSCAPS *LPDSCAPS;
-
-typedef HRESULT __stdcall _func_5_conflict48(IDirectSound *This, LPDSCAPS lpDSCaps);   /* the database's `_func_5.conflict48` */
-
-typedef IDirectSoundBuffer *LPDIRECTSOUNDBUFFER;
-
-typedef HRESULT __stdcall _func_6_conflict44(IDirectSound *This, LPDIRECTSOUNDBUFFER lpDsbOriginal, LPLPDIRECTSOUNDBUFFER lplpDsbDuplicate);   /* the database's `_func_6.conflict44` */
-
-typedef HRESULT __stdcall _func_7_conflict40(IDirectSound *This, HWND hwnd, DWORD dwLevel);   /* the database's `_func_7.conflict40` */
-
-typedef HRESULT __stdcall _func_8_conflict38(IDirectSound *This);   /* the database's `_func_8.conflict38` */
-
-typedef HRESULT __stdcall _func_9_conflict33(IDirectSound *This, LPDWORD lpdwSpeakerConfig);   /* the database's `_func_9.conflict33` */
-
-struct IDirectSoundVtbl {
-    _func_1_conflict56 *QueryInterface;   /* 0x0 */
-    _func_2_conflict65 *AddRef;   /* 0x4 */
-    _func_3_conflict51 *Release;   /* 0x8 */
-    _func_4_conflict50 *CreateSoundBuffer;   /* 0xc */
-    _func_5_conflict48 *GetCaps;   /* 0x10 */
-    _func_6_conflict44 *DuplicateSoundBuffer;   /* 0x14 */
-    _func_7_conflict40 *SetCooperativeLevel;   /* 0x18 */
-    _func_8_conflict38 *Compact;   /* 0x1c */
-    _func_9_conflict33 *GetSpeakerConfig;   /* 0x20 */
-    _func_10_conflict26 *SetSpeakerConfig;   /* 0x24 */
-    _func_11_conflict23 *Initialize;   /* 0x28 */
-};
-RS3D_CHECK_SIZE(IDirectSoundVtbl, 0x2c);
-RS3D_CHECK_OFFSET(IDirectSoundVtbl, QueryInterface, 0x0);
-RS3D_CHECK_OFFSET(IDirectSoundVtbl, AddRef, 0x4);
-RS3D_CHECK_OFFSET(IDirectSoundVtbl, Release, 0x8);
-RS3D_CHECK_OFFSET(IDirectSoundVtbl, CreateSoundBuffer, 0xc);
-RS3D_CHECK_OFFSET(IDirectSoundVtbl, GetCaps, 0x10);
-RS3D_CHECK_OFFSET(IDirectSoundVtbl, DuplicateSoundBuffer, 0x14);
-RS3D_CHECK_OFFSET(IDirectSoundVtbl, SetCooperativeLevel, 0x18);
-RS3D_CHECK_OFFSET(IDirectSoundVtbl, Compact, 0x1c);
-RS3D_CHECK_OFFSET(IDirectSoundVtbl, GetSpeakerConfig, 0x20);
-RS3D_CHECK_OFFSET(IDirectSoundVtbl, SetSpeakerConfig, 0x24);
-RS3D_CHECK_OFFSET(IDirectSoundVtbl, Initialize, 0x28);
 
 typedef long INT32;
 
@@ -7071,12 +6858,6 @@ typedef IDirectDraw4 *LPDIRECTDRAW4;
 typedef IDirectInputA *LPDIRECTINPUTA;
 
 typedef IDirectInputDevice2A *LPDIRECTINPUTDEVICE2A;
-
-typedef IDirectSoundNotify *LPDIRECTSOUNDNOTIFY;
-
-typedef WINBOOL __stdcall LPDSENUMCALLBACKA_func(LPGUID, LPCSTR, LPCSTR, LPVOID);   /* the database's `LPDSENUMCALLBACKA` */
-
-typedef LPDSENUMCALLBACKA_func *LPDSENUMCALLBACKA;
 
 typedef _FILETIME *LPFILETIME;
 
@@ -8235,17 +8016,6 @@ RS3D_CHECK_SIZE(ResModeInfo, 0xc);
 RS3D_CHECK_OFFSET(ResModeInfo, Width, 0x0);
 RS3D_CHECK_OFFSET(ResModeInfo, Height, 0x4);
 RS3D_CHECK_OFFSET(ResModeInfo, Mode, 0x8);
-
-struct SAL_DEVICE {
-    GUID guid;   /* 0x0 */
-    byte no_guid;   /* 0x10 */
-    char description[256];   /* 0x11 */
-    unsigned char _gap_0x111[3];
-};
-RS3D_CHECK_SIZE(SAL_DEVICE, 0x114);
-RS3D_CHECK_OFFSET(SAL_DEVICE, guid, 0x0);
-RS3D_CHECK_OFFSET(SAL_DEVICE, no_guid, 0x10);
-RS3D_CHECK_OFFSET(SAL_DEVICE, description, 0x11);
 
 struct SAL_MIX0_VOICE {
     short *start;   /* 0x0 */
@@ -11970,94 +11740,6 @@ RS3D_CHECK_OFFSET(_DIOBJECTDATAFORMAT, pguid, 0x0);
 RS3D_CHECK_OFFSET(_DIOBJECTDATAFORMAT, dwOfs, 0x4);
 RS3D_CHECK_OFFSET(_DIOBJECTDATAFORMAT, dwType, 0x8);
 RS3D_CHECK_OFFSET(_DIOBJECTDATAFORMAT, dwFlags, 0xc);
-
-struct _DSBCAPS {
-    DWORD dwSize;   /* 0x0 */
-    DWORD dwFlags;   /* 0x4 */
-    DWORD dwBufferBytes;   /* 0x8 */
-    DWORD dwUnlockTransferRate;   /* 0xc */
-    DWORD dwPlayCpuOverhead;   /* 0x10 */
-};
-RS3D_CHECK_SIZE(_DSBCAPS, 0x14);
-RS3D_CHECK_OFFSET(_DSBCAPS, dwSize, 0x0);
-RS3D_CHECK_OFFSET(_DSBCAPS, dwFlags, 0x4);
-RS3D_CHECK_OFFSET(_DSBCAPS, dwBufferBytes, 0x8);
-RS3D_CHECK_OFFSET(_DSBCAPS, dwUnlockTransferRate, 0xc);
-RS3D_CHECK_OFFSET(_DSBCAPS, dwPlayCpuOverhead, 0x10);
-
-struct _DSBPOSITIONNOTIFY {
-    DWORD dwOffset;   /* 0x0 */
-    HANDLE hEventNotify;   /* 0x4 */
-};
-RS3D_CHECK_SIZE(_DSBPOSITIONNOTIFY, 0x8);
-RS3D_CHECK_OFFSET(_DSBPOSITIONNOTIFY, dwOffset, 0x0);
-RS3D_CHECK_OFFSET(_DSBPOSITIONNOTIFY, hEventNotify, 0x4);
-
-struct _DSBUFFERDESC {
-    DWORD dwSize;   /* 0x0 */
-    DWORD dwFlags;   /* 0x4 */
-    DWORD dwBufferBytes;   /* 0x8 */
-    DWORD dwReserved;   /* 0xc */
-    LPWAVEFORMATEX lpwfxFormat;   /* 0x10 */
-};
-RS3D_CHECK_SIZE(_DSBUFFERDESC, 0x14);
-RS3D_CHECK_OFFSET(_DSBUFFERDESC, dwSize, 0x0);
-RS3D_CHECK_OFFSET(_DSBUFFERDESC, dwFlags, 0x4);
-RS3D_CHECK_OFFSET(_DSBUFFERDESC, dwBufferBytes, 0x8);
-RS3D_CHECK_OFFSET(_DSBUFFERDESC, dwReserved, 0xc);
-RS3D_CHECK_OFFSET(_DSBUFFERDESC, lpwfxFormat, 0x10);
-
-struct _DSCAPS {
-    DWORD dwSize;   /* 0x0 */
-    DWORD dwFlags;   /* 0x4 */
-    DWORD dwMinSecondarySampleRate;   /* 0x8 */
-    DWORD dwMaxSecondarySampleRate;   /* 0xc */
-    DWORD dwPrimaryBuffers;   /* 0x10 */
-    DWORD dwMaxHwMixingAllBuffers;   /* 0x14 */
-    DWORD dwMaxHwMixingStaticBuffers;   /* 0x18 */
-    DWORD dwMaxHwMixingStreamingBuffers;   /* 0x1c */
-    DWORD dwFreeHwMixingAllBuffers;   /* 0x20 */
-    DWORD dwFreeHwMixingStaticBuffers;   /* 0x24 */
-    DWORD dwFreeHwMixingStreamingBuffers;   /* 0x28 */
-    DWORD dwMaxHw3DAllBuffers;   /* 0x2c */
-    DWORD dwMaxHw3DStaticBuffers;   /* 0x30 */
-    DWORD dwMaxHw3DStreamingBuffers;   /* 0x34 */
-    DWORD dwFreeHw3DAllBuffers;   /* 0x38 */
-    DWORD dwFreeHw3DStaticBuffers;   /* 0x3c */
-    DWORD dwFreeHw3DStreamingBuffers;   /* 0x40 */
-    DWORD dwTotalHwMemBytes;   /* 0x44 */
-    DWORD dwFreeHwMemBytes;   /* 0x48 */
-    DWORD dwMaxContigFreeHwMemBytes;   /* 0x4c */
-    DWORD dwUnlockTransferRateHwBuffers;   /* 0x50 */
-    DWORD dwPlayCpuOverheadSwBuffers;   /* 0x54 */
-    DWORD dwReserved1;   /* 0x58 */
-    DWORD dwReserved2;   /* 0x5c */
-};
-RS3D_CHECK_SIZE(_DSCAPS, 0x60);
-RS3D_CHECK_OFFSET(_DSCAPS, dwSize, 0x0);
-RS3D_CHECK_OFFSET(_DSCAPS, dwFlags, 0x4);
-RS3D_CHECK_OFFSET(_DSCAPS, dwMinSecondarySampleRate, 0x8);
-RS3D_CHECK_OFFSET(_DSCAPS, dwMaxSecondarySampleRate, 0xc);
-RS3D_CHECK_OFFSET(_DSCAPS, dwPrimaryBuffers, 0x10);
-RS3D_CHECK_OFFSET(_DSCAPS, dwMaxHwMixingAllBuffers, 0x14);
-RS3D_CHECK_OFFSET(_DSCAPS, dwMaxHwMixingStaticBuffers, 0x18);
-RS3D_CHECK_OFFSET(_DSCAPS, dwMaxHwMixingStreamingBuffers, 0x1c);
-RS3D_CHECK_OFFSET(_DSCAPS, dwFreeHwMixingAllBuffers, 0x20);
-RS3D_CHECK_OFFSET(_DSCAPS, dwFreeHwMixingStaticBuffers, 0x24);
-RS3D_CHECK_OFFSET(_DSCAPS, dwFreeHwMixingStreamingBuffers, 0x28);
-RS3D_CHECK_OFFSET(_DSCAPS, dwMaxHw3DAllBuffers, 0x2c);
-RS3D_CHECK_OFFSET(_DSCAPS, dwMaxHw3DStaticBuffers, 0x30);
-RS3D_CHECK_OFFSET(_DSCAPS, dwMaxHw3DStreamingBuffers, 0x34);
-RS3D_CHECK_OFFSET(_DSCAPS, dwFreeHw3DAllBuffers, 0x38);
-RS3D_CHECK_OFFSET(_DSCAPS, dwFreeHw3DStaticBuffers, 0x3c);
-RS3D_CHECK_OFFSET(_DSCAPS, dwFreeHw3DStreamingBuffers, 0x40);
-RS3D_CHECK_OFFSET(_DSCAPS, dwTotalHwMemBytes, 0x44);
-RS3D_CHECK_OFFSET(_DSCAPS, dwFreeHwMemBytes, 0x48);
-RS3D_CHECK_OFFSET(_DSCAPS, dwMaxContigFreeHwMemBytes, 0x4c);
-RS3D_CHECK_OFFSET(_DSCAPS, dwUnlockTransferRateHwBuffers, 0x50);
-RS3D_CHECK_OFFSET(_DSCAPS, dwPlayCpuOverheadSwBuffers, 0x54);
-RS3D_CHECK_OFFSET(_DSCAPS, dwReserved1, 0x58);
-RS3D_CHECK_OFFSET(_DSCAPS, dwReserved2, 0x5c);
 
 struct _FILETIME {
     DWORD dwLowDateTime;   /* 0x0 */

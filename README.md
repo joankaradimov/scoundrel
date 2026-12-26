@@ -1,7 +1,7 @@
 # Star Wars: Rogue Squadron 3D, rewritten in C
 
 This is the complete source code of the game, rewritten from the original program `Rogue Squadron.EXE`. It has 352 modules
-with 4309 functions: 189,500 lines of code and 19,900 lines of data. It covers the game itself, its menus, the libraries its
+with 4309 functions: 189,200 lines of code and 19,800 lines of data. It covers the game itself, its menus, the libraries its
 developers brought along (INSANE, HAL and GSYS), the sound system MusyX, and the player for the speech. Only two open-source
 libraries are not here; the build downloads them (see "What `lib/` is").
 
@@ -90,6 +90,7 @@ cmake --install build --prefix <that folder>
 
 Good to know:
 
+- **Windows:** the sound needs Windows 10 or newer. On an older one the game is silent.
 - **CD:** the game needs its CD in the drive, like the original. If you build with `SCOUNDREL_DISC_CHECK=OFF`, it does not, like
   the GOG version.
 - **Patches for the original:** the folder must not contain a `winmm.dll` that patches the original game, for example for wide
@@ -202,6 +203,11 @@ Each change has its own commit, and a comment marks every changed place in the s
 - **Mixing the sound:** the original mixes with MMX instructions, and without them in another way. MMX is out of date, and
   today's compilers write fast code by themselves. Now the mixer is plain C, and the compiler may optimize that one file. It
   gives the same values as the original. Mixing takes about one percent of the time of one processor core.
+- **Late sound:** the original mixes its sound 340 ms ahead, and 680 ms ahead on Windows NT and every Windows since 2000. So a
+  laser was heard more than half a second after the shot. DirectSound, which it uses for the output, is also out of date. Now
+  the game uses XAudio2, and a sound is on its way to the speakers 80 ms after it is mixed. It goes to the standard sound
+  device; while there is none, the game looks for one every two seconds. The four functions that MusyX calls for this are in
+  `salXAudio2.c`, and `xaudio_out.c` holds the device.
 - **Ends of tables in MusyX:** in four places MusyX went past the end of a table. At full volume it read one number too many
   and multiplied it by 0, and two commands of its sound scripts could write behind a table. Now two tables have one entry more,
   and the commands check first. None of this can be heard.
@@ -250,8 +256,9 @@ of 64 bits. Each of them was read against the original by someone who did not wr
 These functions were also run beside the original. A test program loads the original program's code, starts both MusyX
 versions with the game's own sound files, and gives them the same calls, chosen at random: all kinds of music, sound effects,
 moving sounds, streams, volumes and pitches. It then compares every value the two mix. In 400 runs with 32 hours of sound, no
-value and no result was different. The mixer was the one that the optimizer makes. The part that hands the sound to
-DirectSound was not in this test.
+value and no result was different. The mixer was the one that the optimizer makes, and the sound left through
+`salXAudio2.c`. The original's part for DirectSound, 20 functions in `salDirectSound.c`, was not in this test. `proof.tsv` still
+lists them, but XAudio2 has taken their place.
 
 **A second test** for the first 3888 functions works in a different way and has nothing in common with the proof except the
 code it looks at. It runs both versions of each function with the same made-up arguments, memory and call results, and

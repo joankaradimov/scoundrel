@@ -555,8 +555,6 @@ set(SCOUNDREL_SOURCES
   src/musyx/hw_memory.c
   src/musyx/s_data.c
   src/musyx/s_data_data.c
-  src/musyx/salDirectSound.c
-  src/musyx/salDirectSound_data.c
   src/musyx/salMix0.c
   src/musyx/salMix0_data.c
   src/musyx/salMix1.c
@@ -585,4 +583,6 @@ set(SCOUNDREL_SOURCES
   src/musyx/synthvoice.c
   # not in the original:
   src/RoguePC/main/frame_time.c
+  src/musyx/salXAudio2.c
+  src/musyx/xaudio_out.c
 )

@@ -95,9 +95,8 @@ int __fastcall sndInit(uint playfrq, byte voices, byte music, byte sfx, byte stu
     return err;
 }
 
-/* Starts the library again after sndShutdown, on the DirectSound device that is still open. The parameters are those of
-   sndInit, and may differ from the ones given there. No group is loaded then, the volume groups are silent, and a pause is
-   over. The result is 0, or hwReInit's error: then the library is not up.
+/* Starts the library again after sndShutdown. The parameters are those of sndInit, and may differ from the ones
+   given there. No group is loaded then, the volume groups are silent, and a pause is over. The result is 0, or hwReInit's error: then the library is not up.
    note: the sound effects of groups that were still loaded at sndShutdown stay in fxTable, though the macros,
    keymaps and layers they play are gone from the tables. */
 int __fastcall sndReInit(uint playfrq, byte voices, byte music, byte sfx, ushort maxdelay, uint flags)
@@ -120,8 +119,8 @@ int __fastcall sndReInit(uint playfrq, byte voices, byte music, byte sfx, ushort
     return err;
 }
 
-/* Ends the sound library for good and closes the DirectSound device. Nothing happens where the library is not up.
-   note: that is so after sndShutdown, too, and the device then stays open. */
+/* Ends the sound library for good. Nothing happens where the library is not up.
+   note: that is so after sndShutdown, too. */
 void __cdecl sndQuit(void)
 {
     if (sndActive != 0) {
@@ -135,8 +134,7 @@ void __cdecl sndQuit(void)
     }
 }
 
-/* Ends the sound library as sndQuit does, but leaves the DirectSound device open, so that sndReInit can start the library
-   again. Nothing happens where it is not up. */
+/* Ends the sound library as sndQuit does; sndReInit can then start it again. Nothing happens where it is not up. */
 void __cdecl sndShutdown(void)
 {
     if (sndActive != 0) {
