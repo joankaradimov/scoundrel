@@ -147,6 +147,9 @@ Each change has its own commit, and a comment marks every changed place in the s
 - **Wide screens:** the original always draws a picture for a 4:3 screen and stretches it on any other. Now the picture has the
   shape of the screen. A wide screen shows more at the sides and just as much above and below; a 5:4 screen shows a little less
   at the sides. The ground and the sky reach to the edges, and the crosshairs point where the shots go.
+- **Holes in the ground:** in the scenes between the missions, the original has room for only 400 to 700 pieces of ground. A
+  few could be missing when the camera moved fast, and on a wide screen many were. Now there is room for at least 2048, as in
+  the missions, and for more on wide screens.
 - **Displays, subtitles and pause menu:** the radar and the other displays keep their shape on every screen and stay near its
   corners. The subtitles and the pause menu grow with the screen. In the original, their letters have the same number of
   pixels at every size and are tiny on a large screen.

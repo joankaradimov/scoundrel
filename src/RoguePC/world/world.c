@@ -1227,11 +1227,24 @@ void __cdecl world_BlendTileEdges(void)
 
 /* Loads the world of level game_level from the resources "level/lv_<c>/...", c being 0 to 9 and then a, b and so on:
    the height map, the level's data, its reflection map and its water, and sets the clear color, the fog and the view
-   distances to their start values. num_tiles is the size of the tile cache and of the list of visible tiles; level 10
-   gets neither. */
+   distances to their start values. num_tiles is the least size of the tile cache and of the list of visible tiles;
+   level 10 gets neither. */
 void __cdecl world_LoadLevel(int num_tiles)
 {
     char ref_name[40];
+
+    /* not in the original, where a cutscene had room for 400 to 700 tiles and a mission for 2048. A tile that was seen stays
+       taken for three frames, so a camera that moves fast needs several times what one picture shows, and without room the
+       ground had holes. A wider screen shows more tiles at the sides. Beyond 6553 the numbers of the normals would not fit */
+    if (num_tiles < 2048) {
+        num_tiles = 2048;
+    }
+    if (hal_aspect > 4.0f / 3.0f) {
+        num_tiles = (int)(num_tiles * hal_aspect / (4.0f / 3.0f));
+    }
+    if (num_tiles > 6144) {
+        num_tiles = 6144;
+    }
 
     sorted_pool_num = (ushort)num_tiles;
     sprintf(world_level_name, "level/lv_%c", game_level < LEVEL_TALORAAN ? game_level + '0' : game_level + ('a' - 10));
