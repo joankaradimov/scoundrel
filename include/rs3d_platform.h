@@ -8,7 +8,6 @@ LSTATUS __stdcall RegCreateKeyExA(HKEY hKey, LPCSTR lpSubKey, DWORD Reserved, LP
 LSTATUS __stdcall RegOpenKeyExA(HKEY hKey, LPCSTR lpSubKey, DWORD ulOptions, REGSAM samDesired, PHKEY phkResult);   /* ADVAPI32.DLL::RegOpenKeyExA */
 LSTATUS __stdcall RegQueryValueExA(HKEY hKey, LPCSTR lpValueName, LPDWORD lpReserved, LPDWORD lpType, LPBYTE lpData, LPDWORD lpcbData);   /* ADVAPI32.DLL::RegQueryValueExA */
 LSTATUS __stdcall RegSetValueExA(HKEY hKey, LPCSTR lpValueName, DWORD Reserved, DWORD dwType, BYTE *lpData, DWORD cbData);   /* ADVAPI32.DLL::RegSetValueExA */
-HRESULT __stdcall DirectDrawCreate(GUID *lpGUID, LPDIRECTDRAW *lplpDD, IUnknown *pUnkOuter);   /* DDRAW.DLL::DirectDrawCreate */
 HRESULT __stdcall DirectDrawEnumerateExA(LPDDENUMCALLBACKEXA lpCallback, LPVOID lpContext, DWORD dwFlags);   /* DDRAW.DLL::DirectDrawEnumerateExA */
 HRESULT __stdcall DirectInputCreateA(HINSTANCE hInst, DWORD dwVersion, LPDIRECTINPUTA *ppDI, LPUNKNOWN pUnkOuter);   /* DINPUT.DLL::DirectInputCreateA */
 HGDIOBJ __stdcall GetStockObject(int i);   /* GDI32.DLL::GetStockObject */

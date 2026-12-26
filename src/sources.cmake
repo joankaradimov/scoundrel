@@ -582,6 +582,7 @@ set(SCOUNDREL_SOURCES
   src/musyx/synthmacros.c
   src/musyx/synthvoice.c
   # not in the original:
+  src/HAL/hal_window.c
   src/RoguePC/main/frame_time.c
   src/musyx/salXAudio2.c
   src/musyx/xaudio_out.c

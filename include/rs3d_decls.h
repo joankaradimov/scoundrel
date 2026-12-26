@@ -3697,6 +3697,7 @@ void * __fastcall hal_ExpandIndex4ToPacked32(void *dest, ushort dest_width, usho
 void * __fastcall hal_ConvertIndex8ToPacked16(void *dest, ushort dest_width, ushort dest_height, byte *src, ushort src_width, ushort src_height, byte r_shift, byte r_bits, byte g_shift, byte g_bits, byte b_shift, byte b_bits, byte a_shift, byte a_bits, void *palette, hal_rgba *colorkey, byte palette_alpha);   /* 0x580de0 */
 void * __fastcall hal_ConvertIndex8ToPacked32(void *dest, ushort dest_width, ushort dest_height, byte *src, ushort src_width, ushort src_height, byte r_shift, byte r_bits, byte g_shift, byte g_bits, byte b_shift, byte b_bits, byte a_shift, byte a_bits, void *palette, hal_rgba *colorkey, byte palette_alpha);   /* 0x581030 */
 bool __fastcall hal_InitDirectDraw(uchar driver, bool unused, uchar driver_index);   /* 0x5812c0 */
+HRESULT __stdcall hal_window_DirectDrawCreate(GUID *guid, LPDIRECTDRAW *out, IUnknown *outer);   /* not in the original */
 WINBOOL __stdcall hal_d3d_EnumDriverGuidCallback(GUID *guid, LPSTR driver_desc, LPSTR driver_name, LPVOID context, HMONITOR monitor);   /* 0x5813d0 */
 void __cdecl hal_ExitDirectDraw(void);   /* 0x5814e0 */
 void __fastcall hal_LightVertices(float *colors, ushort *positions, uchar *vertex_colors, ushort *normals, uint flags);   /* 0x581510 */

@@ -93,32 +93,15 @@ if(SCOUNDREL_ORIGINAL)
                      COMMENT "Copying the icon out of the original program file" VERBATIM)
 endif()
 
-# ---- the program
-set(link_options
-  /BASE:0x400000 /SAFESEH:NO /INCREMENTAL:NO /OPT:REF /OPT:NOICF /DYNAMICBASE:NO /NXCOMPAT:NO /MANIFEST:NO)
-# the icon stands in both lists: here so that it is made first, below so that it is linked
-set(objects $<TARGET_OBJECTS:game> ${icon})
-# legacy_stdio_definitions has sprintf and the like as functions, which today's headers write in place
-set(libraries zlib jpeg legacy_stdio_definitions kernel32 ${icon})
-
-add_executable(scoundrel WIN32 ${objects})
+# ---- the program. The icon stands in two places: among the sources so that it is made first, and among the libraries so that
+# it is linked. legacy_stdio_definitions has sprintf and the like as functions, which today's headers write in place
+add_executable(scoundrel WIN32 $<TARGET_OBJECTS:game> ${icon})
 set_target_properties(scoundrel PROPERTIES LINKER_LANGUAGE C)
-target_link_libraries(scoundrel PRIVATE advapi32 gdi32 ole32 user32 winmm ddraw ${libraries})
-target_link_options(scoundrel PRIVATE ${link_options} "/MAP:$<TARGET_FILE_DIR:scoundrel>/scoundrel.map")
+target_link_libraries(scoundrel PRIVATE advapi32 gdi32 ole32 user32 winmm ddraw zlib jpeg legacy_stdio_definitions kernel32 ${icon})
+target_link_options(scoundrel PRIVATE
+  /BASE:0x400000 /SAFESEH:NO /INCREMENTAL:NO /OPT:REF /OPT:NOICF /DYNAMICBASE:NO /NXCOMPAT:NO /MANIFEST:NO
+  "/MAP:$<TARGET_FILE_DIR:scoundrel>/scoundrel.map")
 
 # cmake --install build --prefix <the game's ROGUE folder>
 install(TARGETS scoundrel RUNTIME DESTINATION .)
-install(PROGRAMS run/start.cmd DESTINATION .)
-
-# ---- the same program in a window: window/dshim.c takes DirectDraw's place
-add_library(dshim SHARED window/dshim.c window/dshim.def)
-target_compile_definitions(dshim PRIVATE _CRT_SECURE_NO_WARNINGS)
-target_compile_options(dshim PRIVATE /O2)
-target_link_libraries(dshim PRIVATE gdi32 user32 winmm)
-add_executable(scoundrel-window WIN32 ${objects})
-set_target_properties(scoundrel-window PROPERTIES LINKER_LANGUAGE C)
-target_link_libraries(scoundrel-window PRIVATE advapi32 gdi32 ole32 user32 winmm dshim ${libraries})
-target_link_options(scoundrel-window PRIVATE ${link_options} "/MAP:$<TARGET_FILE_DIR:scoundrel-window>/scoundrel-window.map")
-add_dependencies(scoundrel-window scoundrel)       # so that the icon is copied once, not twice at the same time
-install(TARGETS scoundrel-window RUNTIME DESTINATION .)
-install(PROGRAMS $<TARGET_FILE:dshim> run/start-window.cmd run/start-full-screen.cmd DESTINATION .)
+install(PROGRAMS run/start.cmd run/start-window.cmd run/start-full-screen.cmd DESTINATION .)

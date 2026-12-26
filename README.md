@@ -1,7 +1,7 @@
 # Star Wars: Rogue Squadron 3D, rewritten in C
 
 This is the complete source code of the game, rewritten from the original program `Rogue Squadron.EXE`. It has 352 modules
-with 4309 functions: 189,200 lines of code and 19,800 lines of data. It covers the game itself, its menus, the libraries its
+with 4309 functions: 189,700 lines of code and 19,800 lines of data. It covers the game itself, its menus, the libraries its
 developers brought along (INSANE, HAL and GSYS), the sound system MusyX, and the player for the speech. Only two open-source
 libraries are not here; the build downloads them (see "What `lib/` is").
 
@@ -32,7 +32,7 @@ The code and the data come from the original program, so keep this repository pr
 | `src/intrinsics.c` | six small functions that a modern compiler calls; the original compiler put their code directly where it was needed |
 | `include` | the headers for everything: types, functions and variables with their addresses in the original program, and the Windows functions the game uses |
 | `lib` | what the build needs for the two libraries from outside, and for the icon (see "What `lib/` is") |
-| `window` | a replacement for DirectDraw that shows the game in a window |
+| `run` | three small files that start the game: in full screen, in a window, and in a window that covers the screen |
 | `proof.tsv` | one line per function: address and size in the original, name, file, and the result of the proof |
 
 For 139 modules, the original program contains the name of the source file, and the file has the same place here. The other
@@ -47,7 +47,7 @@ You need:
 
 - Visual Studio 2026 or 2022 with the C++ tools
 - CMake: 4.2 or newer for Visual Studio 2026, 3.21 or newer for Visual Studio 2022
-- your own copy of the original `Rogue Squadron.EXE`, from the CD or from GOG, if you want the programs to have its icon
+- your own copy of the original `Rogue Squadron.EXE`, from the CD or from GOG, if you want the program to have its icon
 - an internet connection the first time: CMake downloads the source code of zlib and of the JPEG library (730 KB) and checks
   that the files are the right ones
 
@@ -58,11 +58,10 @@ cmake --preset vs2026 -DSCOUNDREL_ORIGINAL="C:/Games/Rogue Squadron 3D/ROGUE/Rog
 cmake --build --preset vs2026
 ```
 
-You get `scoundrel.exe`, and `scoundrel-window.exe` with its `dshim.dll`, in `build/Release`. The build only reads the original
-file and does not change it.
+You get `scoundrel.exe` in `build/Release`. The build only reads the original file and does not change it.
 
 There are two more presets. `vs2022` is for Visual Studio 2022. `ninja` is the fastest (about ten seconds), but you have to run
-it from the "x86 Native Tools" command prompt, and it puts the programs directly in `build`.
+it from the "x86 Native Tools" command prompt, and it puts the program directly in `build`.
 
 You can add these options to the first command:
 
@@ -81,7 +80,7 @@ also compile with clang (`--target=i686-pc-windows-msvc -fms-extensions -std=c17
 
 The game looks for its files in the folder it is started from. That folder needs `BUNDLE.000` to `BUNDLE.003`, `DATA` and a
 folder called `PlayerProfiles`, like the `ROGUE` folder of the original game, and `IFORCE2.DLL` for a joystick with force
-feedback. This command copies the programs there, together with `start.cmd`, `start-window.cmd` and `start-full-screen.cmd`.
+feedback. This command copies the program there, together with `start.cmd`, `start-window.cmd` and `start-full-screen.cmd`.
 It does not replace any file of the original game:
 
 ```
@@ -102,20 +101,21 @@ Good to know:
 - **One game at a time:** two running copies disturb each other and quit, because they use the same names for their
   semaphores.
 
-`scoundrel-window.exe` is the same game with `dshim.dll` instead of DirectDraw. It shows the game in a window and never changes
-the display mode. The video settings offer the usual sizes up to the size of your screen. Five environment variables control it.
-`start-window.cmd` and `start-full-screen.cmd` are examples:
+**In a window:** if the environment variable `SCOUNDREL_WINDOW` is set, the game runs in a window and never changes the display
+mode. The video settings then offer the usual sizes up to the size of your screen. `start-window.cmd` and
+`start-full-screen.cmd` are examples. The variables are:
 
 | Variable | What it does |
 |---|---|
-| `DSHIM_SCALE` | makes the window this many times larger, or as large as the screen allows |
-| `DSHIM_FULL=1` | makes the window cover the whole screen. The picture is as large as fits, with black bars where its shape is different |
-| `DSHIM_SIZE` | adds a size to the video settings, for example `1720x720`. It can be larger than the screen |
-| `DSHIM_SOFTWARE=1` | draws without the graphics card |
-| `DSHIM_RATE` | frames per second (60 if not set) |
+| `SCOUNDREL_WINDOW=1` | shows the game in a window |
+| `SCOUNDREL_WINDOW=full` | makes the window cover the whole screen. The picture is as large as fits, with black bars where its shape is different |
+| `SCOUNDREL_SCALE` | makes the window this many times larger, or as large as the screen allows |
+| `SCOUNDREL_SIZE` | adds a size to the video settings, for example `1720x720`. It can be larger than the screen |
+| `SCOUNDREL_SOFTWARE=1` | draws without the graphics card |
+| `SCOUNDREL_RATE` | frames per second (60 if not set) |
 
 **The main menu and the videos** always have 640x480 pixels, on wide screens too. The full-screen window shows them in the
-middle, with black bars at the sides. With `scoundrel.exe`, the settings of your screen and graphics card decide whether they
+middle, with black bars at the sides. In real full screen, the settings of your screen and graphics card decide whether they
 are stretched. The intro, the briefing room, the hangar, the text that leads into a mission and the score screen have the size
 of the missions.
 
@@ -148,9 +148,9 @@ Each change has its own commit, and a comment marks every changed place in the s
   that the graphics card has. Direct3D 6 does not draw pictures with more than 2048 pixels in width or height. The game
   removes this limit from Windows' `d3dim.dll` in its own memory; the file does not change. If the place is not found there,
   larger sizes are not offered.
-- **Size at the start:** in the original, a new player starts with 640x480. Now they start with the size the screen has at that
-  moment, if the game offers it. Players who already have a file keep the size saved in it. In the plain window version it
-  is still 640x480.
+- **Size at the start:** in the original, a new player starts with 640x480. Now they start with the size the screen has at
+  that moment, if the game offers it. Players who already have a file keep the size saved in it. In a window that does not
+  cover the screen it is still 640x480.
 - **Display scaling:** where Windows' display settings enlarge everything, for example to 125%, Windows also enlarges the
   original's full-screen picture at many sizes. Its right and lower parts are then not on the screen. Now the game tells
   Windows that it does not need this.
@@ -214,8 +214,8 @@ Each change has its own commit, and a comment marks every changed place in the s
 - **C runtime:** the game now has that of Visual Studio, not the one of 1998. All functions that the game uses were called in
   both with the same values. Where that showed a difference that could matter to the game, `lib/runtime.c` keeps the old way.
 - **`IFORCE2.DLL` and `DINPUT.DLL`:** the original does not start without them. Now the game loads them when it needs them.
-- **Window version:** it shows the game in a window, or in one that covers the whole screen, at 60 frames per second. The game
-  code is the same.
+- **Window:** the original always takes the whole screen. Now the game can also run in a window, or in one that covers the whole
+  screen, at 60 frames per second. `src/HAL/hal_window.c` does this; without `SCOUNDREL_WINDOW` it does nothing.
 
 ## What the proof says
 
@@ -310,4 +310,4 @@ Group.
 - `old_dlls.c`, which calls the functions of two DLLs that the Windows SDK no longer has import libraries for
 - `icon.c`, a small program that copies the icon and the version information out of your own copy of the original program
 
-**Do not pass on the finished programs.** They contain data from the original game, and its icon.
+**Do not pass on the finished program.** It contains data from the original game, and its icon.

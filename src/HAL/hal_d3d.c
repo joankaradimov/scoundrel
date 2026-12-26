@@ -3042,7 +3042,7 @@ WINBOOL __stdcall hal_d3d_EnumDevicesCallback(GUID *guid, LPSTR driver_desc, LPS
     }
     devices->modes[devices->count] = hal_d3d_modes[hal_d3d_device_num];
     hal_d3d_modelist = devices->modes[devices->count];
-    if (DirectDrawCreate(guid, &ddraw1, NULL) != 0) {
+    if (hal_window_DirectDrawCreate(guid, &ddraw1, NULL) != 0) {   /* not in the original, see hal_InitDirectDraw */
         return DDENUMRET_OK;
     }
     if (ddraw1->lpVtbl->QueryInterface(ddraw1, &IID_IDirectDraw4, (void **)&ddraw4) == 0) {

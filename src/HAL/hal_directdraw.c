@@ -64,8 +64,9 @@ bool __fastcall hal_InitDirectDraw(uchar driver, bool unused, uchar driver_index
         hr = DirectDrawEnumerateExA(hal_d3d_EnumDriverGuidCallback, &driver_index, DDENUM_NONDISPLAYDEVICES);
         if (hr != DD_OK)
             break;
-        /* the GUID the callback picked, or none (the primary display driver) */
-        hr = DirectDrawCreate(hal_d3d_ddraw_guid_set ? &hal_d3d_ddraw_guid : NULL, &hal_d3d_ddraw1, NULL);
+        /* the GUID the callback picked, or none (the primary display driver). Not in the original, which calls
+           DirectDrawCreate: hal_window does that too, and where the user wants a window it puts its own methods in */
+        hr = hal_window_DirectDrawCreate(hal_d3d_ddraw_guid_set ? &hal_d3d_ddraw_guid : NULL, &hal_d3d_ddraw1, NULL);
         if (hr != DD_OK)
             break;
         PTR_0072b584 = NULL;
@@ -114,7 +115,7 @@ WINBOOL __stdcall hal_d3d_EnumDriverGuidCallback(GUID *guid, LPSTR driver_desc, 
     /* only a driver with no monitor handle: the primary display driver, or a non-display device */
     if (monitor == NULL) {
         hw_caps.dwCaps = 0;
-        hr = DirectDrawCreate(guid, &ddraw1, NULL);
+        hr = hal_window_DirectDrawCreate(guid, &ddraw1, NULL);   /* not in the original, see hal_InitDirectDraw */
         if (hr == DD_OK) {
             /* the cast: QueryInterface takes the address of any interface pointer as a void ** */
             hr = ddraw1->lpVtbl->QueryInterface(ddraw1, &IID_IDirectDraw4, (void **)&ddraw4);
