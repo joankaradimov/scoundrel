@@ -2281,13 +2281,8 @@ void __cdecl ai_movement_Chase(AI_VARS *AI, float dt)
                away, turn by a random angle, at most the turn rate's to either side */
             chase->StraightTime += dt;
             if (steer_dist > chase->LastDist && chase->StraightTime > 0.5f) {
-                angle = ((float)(rand() & 0x7f) - 64.0f) / (64.0f / (chase->CurTurnRate * dt));
-                if (dt > 0.0f) {
-                    /* not in the original: many small random turns add up to less than a few large ones, and this
-                       makes up for it. With frames of 1/30 second it changes nothing */
-                    angle /= (float)sqrt(frame_time_Frames(dt));
-                }
-                hal_quat_SetAxisAngle(&rot, &common->down, angle);
+                hal_quat_SetAxisAngle(&rot, &common->down,
+                                      ((float)(rand() & 0x7f) - 64.0f) / (64.0f / (chase->CurTurnRate * dt)));
                 hal_quat_RotateVector(&rot, &common->dir, &turned);
                 common->dir = turned;
                 hal_quat_RotateVector(&rot, &common->down, &turned);
