@@ -548,6 +548,41 @@ set(SCOUNDREL_SOURCES
   src/stream/stream_decode.c
   src/stream/stream_decode_data.c
   src/stream/stream_decoder.c
+  src/stream/stream_player.c
+  src/stream/stream_player_data.c
+  src/musyx/hardware.c
+  src/musyx/hardware_data.c
+  src/musyx/hw_memory.c
+  src/musyx/s_data.c
+  src/musyx/s_data_data.c
+  src/musyx/salDirectSound.c
+  src/musyx/salDirectSound_data.c
+  src/musyx/salMix0.c
+  src/musyx/salMix0_data.c
+  src/musyx/salMix1.c
+  src/musyx/salMix1_data.c
+  src/musyx/salMixer.c
+  src/musyx/salMixer_data.c
+  src/musyx/seq.c
+  src/musyx/seq_data.c
+  src/musyx/snd3d.c
+  src/musyx/snd3d_data.c
+  src/musyx/snd_init.c
+  src/musyx/snd_math.c
+  src/musyx/snd_midictrl.c
+  src/musyx/snd_midictrl_data.c
+  src/musyx/snd_service.c
+  src/musyx/snd_service_data.c
+  src/musyx/stream.c
+  src/musyx/stream_data.c
+  src/musyx/synth.c
+  src/musyx/synth_ac.c
+  src/musyx/synth_ac_data.c
+  src/musyx/synth_data.c
+  src/musyx/synthdata.c
+  src/musyx/synthdata_data.c
+  src/musyx/synthmacros.c
+  src/musyx/synthvoice.c
   # not in the original:
   src/RoguePC/main/frame_time.c
 )

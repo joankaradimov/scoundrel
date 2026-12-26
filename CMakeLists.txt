@@ -8,7 +8,7 @@ if(NOT MSVC OR NOT CMAKE_SIZEOF_VOID_P EQUAL 4)
                       "with a new build folder.")
 endif()
 
-set(SCOUNDREL_ORIGINAL "" CACHE FILEPATH "Your own copy of the original program file, Rogue Squadron.EXE, version 1.2")
+set(SCOUNDREL_ORIGINAL "" CACHE FILEPATH "Your own copy of the original program file, Rogue Squadron.EXE, for its icon")
 set(SCOUNDREL_CODE_OPTIONS "/Od;/Oi-;/arch:IA32;/fp:fast;/GS-" CACHE STRING
     "How the code is made. With these options each function's object code is the code that was compared with the original's")
 option(SCOUNDREL_DISC_CHECK "Look for the game's CD-ROM at the start, as the original does" ON)
@@ -73,41 +73,33 @@ endif()
 if(NOT SCOUNDREL_DISC_CHECK)
   set_source_files_properties(src/RoguePC/fett_data.c PROPERTIES COMPILE_DEFINITIONS CD_CHECK_ENABLED=0)
 endif()
+# the sound mixer has the most to do of all, and the original had it in assembly for the MMX instructions of its time. The
+# optimizer makes such code by itself; the last of two options that exclude each other counts
+set_source_files_properties(src/musyx/salMix1.c PROPERTIES COMPILE_OPTIONS "/O2;/Oi;/arch:SSE2;/fp:precise")
 if(CMAKE_GENERATOR MATCHES "Visual Studio")
   target_compile_options(game PRIVATE /MP)
 endif()
 
-if(NOT SCOUNDREL_ORIGINAL)
-  message(WARNING "SCOUNDREL_ORIGINAL is not set, so the sources are compiled and nothing is linked: the parts that are not written "
-                  "again are cut out of your own copy of the program file. Give -DSCOUNDREL_ORIGINAL=<path of Rogue Squadron.EXE>.")
-  return()
+# ---- the icon and the version record: the only things that come out of the original program file, and only if it is there
+set(icon "")
+if(SCOUNDREL_ORIGINAL)
+  if(NOT EXISTS "${SCOUNDREL_ORIGINAL}")
+    message(FATAL_ERROR "SCOUNDREL_ORIGINAL: there is no file ${SCOUNDREL_ORIGINAL}")
+  endif()
+  add_executable(icon lib/icon.c)
+  target_compile_definitions(icon PRIVATE _CRT_SECURE_NO_WARNINGS)
+  set(icon ${CMAKE_CURRENT_BINARY_DIR}/icon.res)
+  add_custom_command(OUTPUT ${icon} COMMAND icon "${SCOUNDREL_ORIGINAL}" ${icon} DEPENDS icon "${SCOUNDREL_ORIGINAL}"
+                     COMMENT "Copying the icon out of the original program file" VERBATIM)
 endif()
-if(NOT EXISTS "${SCOUNDREL_ORIGINAL}")
-  message(FATAL_ERROR "SCOUNDREL_ORIGINAL: there is no file ${SCOUNDREL_ORIGINAL}")
-endif()
-
-# ---- the parts that are not written again, cut out of the original program file (README.md, "What lib/ is")
-add_executable(cut lib/cut.c)
-target_compile_definitions(cut PRIVATE _CRT_SECURE_NO_WARNINGS)
-set(parts "")
-function(cut_part list made)
-  add_custom_command(OUTPUT ${made}
-    COMMAND cut "${SCOUNDREL_ORIGINAL}" ${CMAKE_CURRENT_SOURCE_DIR}/lib/${list}.txt ${CMAKE_CURRENT_BINARY_DIR}/${made}
-    DEPENDS cut "${SCOUNDREL_ORIGINAL}" lib/${list}.txt
-    COMMENT "Cutting ${made} out of the original program file" VERBATIM)
-  set(parts ${parts} ${CMAKE_CURRENT_BINARY_DIR}/${made} PARENT_SCOPE)
-endfunction()
-foreach(part stream musyx)
-  cut_part(${part} ${part}.obj)
-endforeach()
-cut_part(rsrc rsrc.res)
 
 # ---- the program
 set(link_options
   /BASE:0x400000 /SAFESEH:NO /INCREMENTAL:NO /OPT:REF /OPT:NOICF /DYNAMICBASE:NO /NXCOMPAT:NO /MANIFEST:NO)
-set(objects ${parts} $<TARGET_OBJECTS:game>)
+# the icon stands in both lists: here so that it is made first, below so that it is linked
+set(objects $<TARGET_OBJECTS:game> ${icon})
 # legacy_stdio_definitions has sprintf and the like as functions, which today's headers write in place
-set(libraries zlib jpeg legacy_stdio_definitions dsound kernel32 ${CMAKE_CURRENT_BINARY_DIR}/rsrc.res)
+set(libraries zlib jpeg legacy_stdio_definitions dsound kernel32 ${icon})
 
 add_executable(scoundrel WIN32 ${objects})
 set_target_properties(scoundrel PROPERTIES LINKER_LANGUAGE C)
@@ -127,6 +119,6 @@ add_executable(scoundrel-window WIN32 ${objects})
 set_target_properties(scoundrel-window PROPERTIES LINKER_LANGUAGE C)
 target_link_libraries(scoundrel-window PRIVATE advapi32 gdi32 ole32 user32 winmm dshim ${libraries})
 target_link_options(scoundrel-window PRIVATE ${link_options} "/MAP:$<TARGET_FILE_DIR:scoundrel-window>/scoundrel-window.map")
-add_dependencies(scoundrel-window scoundrel)       # so that the parts are cut once, not twice at the same time
+add_dependencies(scoundrel-window scoundrel)       # so that the icon is copied once, not twice at the same time
 install(TARGETS scoundrel-window RUNTIME DESTINATION .)
 install(PROGRAMS $<TARGET_FILE:dshim> run/start-window.cmd run/start-full-screen.cmd DESTINATION .)

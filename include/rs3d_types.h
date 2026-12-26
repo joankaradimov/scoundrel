@@ -8,6 +8,7 @@ typedef struct ACRAFT_GUN_TYPE ACRAFT_GUN_TYPE;
 typedef struct ACRAFT_OBJECT_VARS ACRAFT_OBJECT_VARS;
 typedef struct ACRAFT_SHADOW_TYPE ACRAFT_SHADOW_TYPE;
 typedef struct ACRAFT_SHOT_TYPE ACRAFT_SHOT_TYPE;
+typedef struct ADSR_INFO ADSR_INFO;
 typedef struct AI_CHASE AI_CHASE;
 typedef struct AI_CONE_QUERY AI_CONE_QUERY;
 typedef struct AI_EVENT_DAMAGE AI_EVENT_DAMAGE;
@@ -38,6 +39,7 @@ typedef struct AWING_VARS AWING_VARS;
 typedef struct BLOB_NEW_MSG BLOB_NEW_MSG;
 typedef struct BLOB_VARS BLOB_VARS;
 typedef struct BOMB_VARS BOMB_VARS;
+typedef struct CALLSTACK CALLSTACK;
 typedef struct COCKPIT_LAMP COCKPIT_LAMP;
 typedef struct COCKPIT_LOOK_LIMIT COCKPIT_LOOK_LIMIT;
 typedef struct COCKPIT_VARS COCKPIT_VARS;
@@ -48,9 +50,12 @@ typedef struct CONVOY_OBJECT_VARS CONVOY_OBJECT_VARS;
 typedef struct CONVOY_SHADOW_TYPE CONVOY_SHADOW_TYPE;
 typedef struct CONVOY_SHOT_TYPE CONVOY_SHOT_TYPE;
 typedef struct CRAFT_FX_VARS CRAFT_FX_VARS;
+typedef struct CTRL_DEST CTRL_DEST;
+typedef struct CTRL_SOURCE CTRL_SOURCE;
 typedef struct D3DSTATS D3DSTATS;
 typedef struct DAMAGE_MSG DAMAGE_MSG;
 typedef struct DAMAGE_REQUEST_MSG DAMAGE_REQUEST_MSG;
+typedef struct DATA_TAB DATA_TAB;
 typedef struct DDGAMMARAMP DDGAMMARAMP;
 typedef struct DEBRIS_NEW_MSG DEBRIS_NEW_MSG;
 typedef struct DEBRIS_VARS DEBRIS_VARS;
@@ -83,10 +88,16 @@ typedef struct ExplanationLine ExplanationLine;
 typedef struct FALCON_VARS FALCON_VARS;
 typedef struct FLASH_NEW_MSG FLASH_NEW_MSG;
 typedef struct FLASH_VARS FLASH_VARS;
+typedef struct FX_DATA FX_DATA;
+typedef struct FX_TAB FX_TAB;
 typedef struct GENERIC_OBJECT_VARS GENERIC_OBJECT_VARS;
 typedef struct GENV_OBJECT_VARS GENV_OBJECT_VARS;
 typedef struct GENV_SHADOW_TYPE GENV_SHADOW_TYPE;
 typedef struct GEN_OBJECT_VARS GEN_OBJECT_VARS;
+typedef union GROUP_BODY GROUP_BODY;
+typedef struct GROUP_DATA GROUP_DATA;
+typedef struct GROUP_FX GROUP_FX;
+typedef struct GROUP_SONG GROUP_SONG;
 typedef struct GTURRET_OBJECT_VARS GTURRET_OBJECT_VARS;
 typedef struct GrAT3DConfig_St GrAT3DConfig_St;
 typedef struct GrHwConfiguration GrHwConfiguration;
@@ -168,13 +179,22 @@ typedef struct IDirectInputDeviceA IDirectInputDeviceA;
 typedef struct IDirectInputDeviceAVtbl IDirectInputDeviceAVtbl;
 typedef struct IDirectInputEffect IDirectInputEffect;
 typedef struct IDirectInputEffectVtbl IDirectInputEffectVtbl;
+typedef struct IDirectSound IDirectSound;
+typedef struct IDirectSoundBuffer IDirectSoundBuffer;
+typedef struct IDirectSoundBufferVtbl IDirectSoundBufferVtbl;
+typedef struct IDirectSoundNotify IDirectSoundNotify;
+typedef struct IDirectSoundNotifyVtbl IDirectSoundNotifyVtbl;
+typedef struct IDirectSoundVtbl IDirectSoundVtbl;
 typedef struct INTERCEPTOR_VARS INTERCEPTOR_VARS;
 typedef struct ITEM_OBJECT_VARS ITEM_OBJECT_VARS;
 typedef struct IUnknown IUnknown;
 typedef struct IUnknownVtbl IUnknownVtbl;
 typedef struct JHUFF_TBL JHUFF_TBL;
 typedef struct JQUANT_TBL JQUANT_TBL;
+typedef struct KEYMAP KEYMAP;
 typedef struct LASER_VARS LASER_VARS;
+typedef struct LAYER LAYER;
+typedef struct LAYER_TAB LAYER_TAB;
 typedef struct LecShare_Entry LecShare_Entry;
 typedef struct LecShare_Library LecShare_Library;
 typedef struct LecShare_ModuleEntry LecShare_ModuleEntry;
@@ -182,18 +202,55 @@ typedef struct LecShare_ModuleInterface LecShare_ModuleInterface;
 typedef struct LecShare_Registry LecShare_Registry;
 typedef struct LecShare_ServiceTable LecShare_ServiceTable;
 typedef struct LecShare_Subscription LecShare_Subscription;
+typedef struct MAC_MAINTAB MAC_MAINTAB;
+typedef struct MAC_SUBTAB MAC_SUBTAB;
+typedef union MEM_BODY MEM_BODY;
+typedef struct MEM_DATA MEM_DATA;
+typedef struct MEM_LAYER MEM_LAYER;
+typedef struct MIDISETUP MIDISETUP;
+typedef struct MIDI_CHANNEL_SETUP MIDI_CHANNEL_SETUP;
 typedef struct MISSILE_MSG MISSILE_MSG;
 typedef struct MISSILE_VARS MISSILE_VARS;
+typedef struct MSTEP MSTEP;
 typedef struct NABOO_VARS NABOO_VARS;
 typedef struct OBJECT_TYPE_MSG OBJECT_TYPE_MSG;
 typedef struct OBJGEN_NEW_MSG OBJGEN_NEW_MSG;
 typedef struct OBSTACLE_OBJECT_VARS OBSTACLE_OBJECT_VARS;
 typedef struct PGEN_OBJECT_VARS PGEN_OBJECT_VARS;
+typedef struct POOL_DATA POOL_DATA;
 typedef struct PlayerProfile PlayerProfile;
 typedef struct PlayerSettings PlayerSettings;
 typedef struct RDISH_OBJECT_VARS RDISH_OBJECT_VARS;
 typedef struct RUN_LIST RUN_LIST;
 typedef struct ResModeInfo ResModeInfo;
+typedef struct SAL_DEVICE SAL_DEVICE;
+typedef struct SAL_MIX0_VOICE SAL_MIX0_VOICE;
+typedef union SAL_MIX1_DPOP SAL_MIX1_DPOP;
+typedef struct SAL_MIX1_DPOP_FLOAT SAL_MIX1_DPOP_FLOAT;
+typedef struct SAL_MIX1_DPOP_INT SAL_MIX1_DPOP_INT;
+typedef union SAL_MIX1_DPOP_SUM SAL_MIX1_DPOP_SUM;
+typedef struct SAL_MIX1_PARA SAL_MIX1_PARA;
+typedef union SAL_MIX1_RAMP SAL_MIX1_RAMP;
+typedef struct SAL_MIX1_RAMP_FLOAT SAL_MIX1_RAMP_FLOAT;
+typedef struct SAL_MIX1_RAMP_INT SAL_MIX1_RAMP_INT;
+typedef struct SAL_MIX1_VOICE SAL_MIX1_VOICE;
+typedef struct SAL_REVERB SAL_REVERB;
+typedef struct SAMPLE_HEADER SAMPLE_HEADER;
+typedef struct SAMPLE_INFO SAMPLE_INFO;
+typedef struct SAMPLE_TAB SAMPLE_TAB;
+typedef struct SDIR_DATA SDIR_DATA;
+typedef struct SEQ_ARR SEQ_ARR;
+typedef struct SEQ_ARRTRACK SEQ_ARRTRACK;
+typedef struct SEQ_INSTANCE SEQ_INSTANCE;
+typedef struct SEQ_MTRACK_DATA SEQ_MTRACK_DATA;
+typedef struct SEQ_NOTE SEQ_NOTE;
+typedef struct SEQ_NOTE_DATA SEQ_NOTE_DATA;
+typedef struct SEQ_PAGE SEQ_PAGE;
+typedef struct SEQ_PATTERN SEQ_PATTERN;
+typedef struct SEQ_TENTRY SEQ_TENTRY;
+typedef struct SEQ_TENTRY_ADD SEQ_TENTRY_ADD;
+typedef union SEQ_TENTRY_ARG SEQ_TENTRY_ARG;
+typedef struct SEQ_TRACK SEQ_TRACK;
 typedef struct SFX_DETACH_END_MSG SFX_DETACH_END_MSG;
 typedef struct SFX_DETACH_NEW_MSG SFX_DETACH_NEW_MSG;
 typedef struct SFX_DETACH_VARS SFX_DETACH_VARS;
@@ -209,12 +266,19 @@ typedef struct SMOKE_NEW_MSG SMOKE_NEW_MSG;
 typedef struct SND_CROSSFADE SND_CROSSFADE;
 typedef struct SND_EMITTER SND_EMITTER;
 typedef struct SND_LISTENER SND_LISTENER;
+typedef struct SND_PLAYBACKINFO SND_PLAYBACKINFO;
 typedef struct SND_PLAYPARA SND_PLAYPARA;
 typedef struct SND_REVERB SND_REVERB;
+typedef struct SND_SEQVOLDEF SND_SEQVOLDEF;
 typedef struct SOUNDBOX_OBJECT_VARS SOUNDBOX_OBJECT_VARS;
 typedef struct SPEEDER_VARS SPEEDER_VARS;
 typedef struct START_GROUP START_GROUP;
 typedef struct START_LIST START_LIST;
+typedef struct STREAM_INFO STREAM_INFO;
+typedef struct SYNTHMasterFader SYNTHMasterFader;
+typedef struct SYNTH_LFO SYNTH_LFO;
+typedef struct SYNTH_VOICE SYNTH_VOICE;
+typedef struct SYNTH_VOICE_SETUP SYNTH_VOICE_SETUP;
 typedef union SstBoard_u SstBoard_u;
 typedef struct T16_VARS T16_VARS;
 typedef struct TDROID_OBJECT_VARS TDROID_OBJECT_VARS;
@@ -227,6 +291,7 @@ typedef struct TRAIN_OBJECT_VARS TRAIN_OBJECT_VARS;
 typedef struct TRAIN_SHADOW_TYPE TRAIN_SHADOW_TYPE;
 typedef struct TRAIN_SHOT_TYPE TRAIN_SHOT_TYPE;
 typedef struct TROOPER_OBJECT_VARS TROOPER_OBJECT_VARS;
+typedef struct VID_LIST VID_LIST;
 typedef struct VWING_VARS VWING_VARS;
 typedef struct WAKE_NEW_MSG WAKE_NEW_MSG;
 typedef struct WAKE_VARS WAKE_VARS;
@@ -292,6 +357,10 @@ typedef struct _DDSURFACEDESC _DDSURFACEDESC;
 typedef struct _DDSURFACEDESC2 _DDSURFACEDESC2;
 typedef struct _DIDATAFORMAT _DIDATAFORMAT;
 typedef struct _DIOBJECTDATAFORMAT _DIOBJECTDATAFORMAT;
+typedef struct _DSBCAPS _DSBCAPS;
+typedef struct _DSBPOSITIONNOTIFY _DSBPOSITIONNOTIFY;
+typedef struct _DSBUFFERDESC _DSBUFFERDESC;
+typedef struct _DSCAPS _DSCAPS;
 typedef struct _FILETIME _FILETIME;
 typedef struct _GUID _GUID;
 typedef struct _GrState_s _GrState_s;
@@ -839,6 +908,7 @@ typedef struct swe_radio swe_radio;
 typedef struct swe_scroll swe_scroll;
 typedef struct swe_string swe_string;
 typedef struct swe_text swe_text;
+typedef struct tWAVEFORMATEX tWAVEFORMATEX;
 typedef struct tagDDDEVICEIDENTIFIER tagDDDEVICEIDENTIFIER;
 typedef struct tagMSG tagMSG;
 typedef struct tagPAINTSTRUCT tagPAINTSTRUCT;
@@ -1170,6 +1240,18 @@ struct ACRAFT_SHOT_TYPE {
 RS3D_CHECK_SIZE(ACRAFT_SHOT_TYPE, 0x20);
 RS3D_CHECK_OFFSET(ACRAFT_SHOT_TYPE, ShotScale, 0x0);
 RS3D_CHECK_OFFSET(ACRAFT_SHOT_TYPE, ShotSpeed, 0x18);
+
+struct ADSR_INFO {
+    ushort atime;   /* 0x0 */
+    ushort dtime;   /* 0x2 */
+    ushort slevel;   /* 0x4 */
+    ushort rtime;   /* 0x6 */
+};
+RS3D_CHECK_SIZE(ADSR_INFO, 0x8);
+RS3D_CHECK_OFFSET(ADSR_INFO, atime, 0x0);
+RS3D_CHECK_OFFSET(ADSR_INFO, dtime, 0x2);
+RS3D_CHECK_OFFSET(ADSR_INFO, slevel, 0x4);
+RS3D_CHECK_OFFSET(ADSR_INFO, rtime, 0x6);
 
 struct AI_PROBE {
     float Yaw;   /* 0x0 */
@@ -2138,6 +2220,14 @@ typedef uchar Byte;
 
 typedef Byte Bytef;
 
+struct CALLSTACK {
+    MSTEP *addr;   /* 0x0 */
+    MSTEP *curAddr;   /* 0x4 */
+};
+RS3D_CHECK_SIZE(CALLSTACK, 0x8);
+RS3D_CHECK_OFFSET(CALLSTACK, addr, 0x0);
+RS3D_CHECK_OFFSET(CALLSTACK, curAddr, 0x4);
+
 typedef char CHAR;
 
 struct COCKPIT_LAMP {
@@ -2370,6 +2460,25 @@ RS3D_CHECK_OFFSET(CRAFT_FX_VARS, speed_max, 0x30);
 typedef _RTL_CRITICAL_SECTION RTL_CRITICAL_SECTION;
 
 typedef RTL_CRITICAL_SECTION CRITICAL_SECTION;
+
+struct CTRL_SOURCE {
+    byte midiCtrl;   /* 0x0 */
+    byte combine;   /* 0x1 */
+    short scale;   /* 0x2 */
+};
+RS3D_CHECK_SIZE(CTRL_SOURCE, 0x4);
+RS3D_CHECK_OFFSET(CTRL_SOURCE, midiCtrl, 0x0);
+RS3D_CHECK_OFFSET(CTRL_SOURCE, combine, 0x1);
+RS3D_CHECK_OFFSET(CTRL_SOURCE, scale, 0x2);
+
+struct CTRL_DEST {
+    CTRL_SOURCE source[4];   /* 0x0 */
+    byte numSource;   /* 0x10 */
+    unsigned char _gap_0x11[1];
+};
+RS3D_CHECK_SIZE(CTRL_DEST, 0x12);
+RS3D_CHECK_OFFSET(CTRL_DEST, source, 0x0);
+RS3D_CHECK_OFFSET(CTRL_DEST, numSource, 0x10);
 
 typedef _D3DCLIPSTATUS D3DCLIPSTATUS;
 
@@ -2703,6 +2812,16 @@ RS3D_CHECK_SIZE(DAMAGE_REQUEST_MSG, 0xc);
 RS3D_CHECK_OFFSET(DAMAGE_REQUEST_MSG, TargetID, 0x2);
 RS3D_CHECK_OFFSET(DAMAGE_REQUEST_MSG, Kind, 0x4);
 RS3D_CHECK_OFFSET(DAMAGE_REQUEST_MSG, Param, 0x8);
+
+struct DATA_TAB {
+    void *data;   /* 0x0 */
+    ushort id;   /* 0x4 */
+    ushort reserved;   /* 0x6 */
+};
+RS3D_CHECK_SIZE(DATA_TAB, 0x8);
+RS3D_CHECK_OFFSET(DATA_TAB, data, 0x0);
+RS3D_CHECK_OFFSET(DATA_TAB, id, 0x4);
+RS3D_CHECK_OFFSET(DATA_TAB, reserved, 0x6);
 
 typedef _DDBLTBATCH DDBLTBATCH;
 
@@ -3248,6 +3367,14 @@ RS3D_CHECK_OFFSET(DROID_OBJECT_VARS, Debris, 0xe1);
 RS3D_CHECK_OFFSET(DROID_OBJECT_VARS, State, 0xe2);
 RS3D_CHECK_OFFSET(DROID_OBJECT_VARS, glow, 0xe4);
 
+typedef _DSBCAPS DSBCAPS;
+
+typedef _DSBPOSITIONNOTIFY DSBPOSITIONNOTIFY;
+
+typedef _DSBUFFERDESC DSBUFFERDESC;
+
+typedef _DSCAPS DSCAPS;
+
 typedef ULONG_PTR DWORD_PTR;
 
 struct ENGINE_SOUND_TYPE {
@@ -3442,6 +3569,36 @@ RS3D_CHECK_OFFSET(FLASH_VARS, height, 0x5c);
 RS3D_CHECK_OFFSET(FLASH_VARS, age, 0x60);
 RS3D_CHECK_OFFSET(FLASH_VARS, fade, 0x64);
 
+struct FX_TAB {
+    ushort fid;   /* 0x0 */
+    ushort sfxid;   /* 0x2 */
+    byte maxVoices;   /* 0x4 */
+    byte prio;   /* 0x5 */
+    byte vol;   /* 0x6 */
+    byte pan;   /* 0x7 */
+    byte attr;   /* 0x8 */
+    byte vGroup;   /* 0x9 */
+    unsigned char _gap_0xa[2];
+};
+RS3D_CHECK_SIZE(FX_TAB, 0xc);
+RS3D_CHECK_OFFSET(FX_TAB, fid, 0x0);
+RS3D_CHECK_OFFSET(FX_TAB, sfxid, 0x2);
+RS3D_CHECK_OFFSET(FX_TAB, maxVoices, 0x4);
+RS3D_CHECK_OFFSET(FX_TAB, prio, 0x5);
+RS3D_CHECK_OFFSET(FX_TAB, vol, 0x6);
+RS3D_CHECK_OFFSET(FX_TAB, pan, 0x7);
+RS3D_CHECK_OFFSET(FX_TAB, attr, 0x8);
+RS3D_CHECK_OFFSET(FX_TAB, vGroup, 0x9);
+
+struct FX_DATA {
+    ushort fxNum;   /* 0x0 */
+    unsigned char _gap_0x2[2];
+    FX_TAB fx[1];   /* 0x4 */
+};
+RS3D_CHECK_SIZE(FX_DATA, 0x10);
+RS3D_CHECK_OFFSET(FX_DATA, fxNum, 0x0);
+RS3D_CHECK_OFFSET(FX_DATA, fx, 0x4);
+
 typedef int FxBool;
 
 typedef short FxI16;
@@ -3557,6 +3714,50 @@ RS3D_CHECK_OFFSET(GEN_OBJECT_VARS, l3dParam, 0x0);
 RS3D_CHECK_OFFSET(GEN_OBJECT_VARS, common, 0x4);
 RS3D_CHECK_OFFSET(GEN_OBJECT_VARS, AppearTimer, 0x34);
 RS3D_CHECK_OFFSET(GEN_OBJECT_VARS, OutOfRangeCount, 0x38);
+
+struct GROUP_FX {
+    uint tableOff;   /* 0x0 */
+};
+RS3D_CHECK_SIZE(GROUP_FX, 0x4);
+RS3D_CHECK_OFFSET(GROUP_FX, tableOff, 0x0);
+
+struct GROUP_SONG {
+    uint normpageOff;   /* 0x0 */
+    uint drumpageOff;   /* 0x4 */
+    uint midiSetupOff;   /* 0x8 */
+};
+RS3D_CHECK_SIZE(GROUP_SONG, 0xc);
+RS3D_CHECK_OFFSET(GROUP_SONG, normpageOff, 0x0);
+RS3D_CHECK_OFFSET(GROUP_SONG, drumpageOff, 0x4);
+RS3D_CHECK_OFFSET(GROUP_SONG, midiSetupOff, 0x8);
+
+union GROUP_BODY {
+    GROUP_FX fx;
+    GROUP_SONG song;
+};
+RS3D_CHECK_SIZE(GROUP_BODY, 0xc);
+
+struct GROUP_DATA {
+    uint nextOff;   /* 0x0 */
+    ushort id;   /* 0x4 */
+    ushort type;   /* 0x6 */
+    uint macroOff;   /* 0x8 */
+    uint sampleOff;   /* 0xc */
+    uint curveOff;   /* 0x10 */
+    uint keymapOff;   /* 0x14 */
+    uint layerOff;   /* 0x18 */
+    GROUP_BODY data;   /* 0x1c */
+};
+RS3D_CHECK_SIZE(GROUP_DATA, 0x28);
+RS3D_CHECK_OFFSET(GROUP_DATA, nextOff, 0x0);
+RS3D_CHECK_OFFSET(GROUP_DATA, id, 0x4);
+RS3D_CHECK_OFFSET(GROUP_DATA, type, 0x6);
+RS3D_CHECK_OFFSET(GROUP_DATA, macroOff, 0x8);
+RS3D_CHECK_OFFSET(GROUP_DATA, sampleOff, 0xc);
+RS3D_CHECK_OFFSET(GROUP_DATA, curveOff, 0x10);
+RS3D_CHECK_OFFSET(GROUP_DATA, keymapOff, 0x14);
+RS3D_CHECK_OFFSET(GROUP_DATA, layerOff, 0x18);
+RS3D_CHECK_OFFSET(GROUP_DATA, data, 0x1c);
 
 struct GTURRET_OBJECT_VARS {
     obj_common common;   /* 0x0 */
@@ -6288,6 +6489,202 @@ RS3D_CHECK_OFFSET(IDirectInputEffectVtbl, Download, 0x28);
 RS3D_CHECK_OFFSET(IDirectInputEffectVtbl, Unload, 0x2c);
 RS3D_CHECK_OFFSET(IDirectInputEffectVtbl, Escape, 0x30);
 
+struct IDirectSound {
+    IDirectSoundVtbl *lpVtbl;   /* 0x0 */
+};
+RS3D_CHECK_SIZE(IDirectSound, 0x4);
+RS3D_CHECK_OFFSET(IDirectSound, lpVtbl, 0x0);
+
+struct IDirectSoundBuffer {
+    IDirectSoundBufferVtbl *lpVtbl;   /* 0x0 */
+};
+RS3D_CHECK_SIZE(IDirectSoundBuffer, 0x4);
+RS3D_CHECK_OFFSET(IDirectSoundBuffer, lpVtbl, 0x0);
+
+typedef HRESULT __stdcall _func_1_conflict58(IDirectSoundBuffer *This, IID *riid, void **ppvObject);   /* the database's `_func_1.conflict58` */
+
+typedef HRESULT __stdcall _func_10_conflict28(IDirectSoundBuffer *This, LPDWORD lpdwStatus);   /* the database's `_func_10.conflict28` */
+
+typedef DSBUFFERDESC *LPCDSBUFFERDESC;
+
+typedef IDirectSound *LPDIRECTSOUND;
+
+typedef HRESULT __stdcall _func_11_conflict25(IDirectSoundBuffer *This, LPDIRECTSOUND lpDirectSound, LPCDSBUFFERDESC lpcDSBufferDesc);   /* the database's `_func_11.conflict25` */
+
+typedef HRESULT __stdcall _func_12_conflict23(IDirectSoundBuffer *This, DWORD dwOffset, DWORD dwBytes, LPVOID *ppvAudioPtr1, LPDWORD pdwAudioBytes1, LPVOID *ppvAudioPtr2, LPDWORD pdwAudioBytes2, DWORD dwFlags);   /* the database's `_func_12.conflict23` */
+
+typedef HRESULT __stdcall _func_13_conflict21(IDirectSoundBuffer *This, DWORD dwReserved1, DWORD dwReserved2, DWORD dwFlags);   /* the database's `_func_13.conflict21` */
+
+typedef HRESULT __stdcall _func_14_conflict20(IDirectSoundBuffer *This, DWORD dwNewPosition);   /* the database's `_func_14.conflict20` */
+
+typedef tWAVEFORMATEX WAVEFORMATEX;
+
+typedef WAVEFORMATEX *LPCWAVEFORMATEX;
+
+typedef HRESULT __stdcall _func_15_conflict20(IDirectSoundBuffer *This, LPCWAVEFORMATEX lpcfxFormat);   /* the database's `_func_15.conflict20` */
+
+typedef HRESULT __stdcall _func_16_conflict20(IDirectSoundBuffer *This, LONG lVolume);   /* the database's `_func_16.conflict20` */
+
+typedef HRESULT __stdcall _func_17_conflict19(IDirectSoundBuffer *This, LONG lPan);   /* the database's `_func_17.conflict19` */
+
+typedef HRESULT __stdcall _func_18_conflict19(IDirectSoundBuffer *This, DWORD dwFrequency);   /* the database's `_func_18.conflict19` */
+
+typedef HRESULT __stdcall _func_19_conflict16(IDirectSoundBuffer *This);   /* the database's `_func_19.conflict16` */
+
+typedef ULONG __stdcall _func_2_conflict67(IDirectSoundBuffer *This);   /* the database's `_func_2.conflict67` */
+
+typedef HRESULT __stdcall _func_20_conflict16(IDirectSoundBuffer *This, LPVOID pvAudioPtr1, DWORD dwAudioBytes1, LPVOID pvAudioPtr2, DWORD dwAudioPtr2);   /* the database's `_func_20.conflict16` */
+
+typedef HRESULT __stdcall _func_21_conflict16(IDirectSoundBuffer *This);   /* the database's `_func_21.conflict16` */
+
+typedef ULONG __stdcall _func_3_conflict53(IDirectSoundBuffer *This);   /* the database's `_func_3.conflict53` */
+
+typedef DSBCAPS *LPDSBCAPS;
+
+typedef HRESULT __stdcall _func_4_conflict52(IDirectSoundBuffer *This, LPDSBCAPS lpDSBufferCaps);   /* the database's `_func_4.conflict52` */
+
+typedef HRESULT __stdcall _func_5_conflict50(IDirectSoundBuffer *This, LPDWORD lpdwCurrentPlayCursor, LPDWORD lpdwCurrentWriteCursor);   /* the database's `_func_5.conflict50` */
+
+typedef WAVEFORMATEX *LPWAVEFORMATEX;
+
+typedef HRESULT __stdcall _func_6_conflict46(IDirectSoundBuffer *This, LPWAVEFORMATEX lpwfxFormat, DWORD dwSizeAllocated, LPDWORD lpdwSizeWritten);   /* the database's `_func_6.conflict46` */
+
+typedef HRESULT __stdcall _func_7_conflict42(IDirectSoundBuffer *This, LPLONG lplVolume);   /* the database's `_func_7.conflict42` */
+
+typedef HRESULT __stdcall _func_8_conflict40(IDirectSoundBuffer *This, LPLONG lplpan);   /* the database's `_func_8.conflict40` */
+
+typedef HRESULT __stdcall _func_9_conflict35(IDirectSoundBuffer *This, LPDWORD lpdwFrequency);   /* the database's `_func_9.conflict35` */
+
+struct IDirectSoundBufferVtbl {
+    _func_1_conflict58 *QueryInterface;   /* 0x0 */
+    _func_2_conflict67 *AddRef;   /* 0x4 */
+    _func_3_conflict53 *Release;   /* 0x8 */
+    _func_4_conflict52 *GetCaps;   /* 0xc */
+    _func_5_conflict50 *GetCurrentPosition;   /* 0x10 */
+    _func_6_conflict46 *GetFormat;   /* 0x14 */
+    _func_7_conflict42 *GetVolume;   /* 0x18 */
+    _func_8_conflict40 *GetPan;   /* 0x1c */
+    _func_9_conflict35 *GetFrequency;   /* 0x20 */
+    _func_10_conflict28 *GetStatus;   /* 0x24 */
+    _func_11_conflict25 *Initialize;   /* 0x28 */
+    _func_12_conflict23 *Lock;   /* 0x2c */
+    _func_13_conflict21 *Play;   /* 0x30 */
+    _func_14_conflict20 *SetCurrentPosition;   /* 0x34 */
+    _func_15_conflict20 *SetFormat;   /* 0x38 */
+    _func_16_conflict20 *SetVolume;   /* 0x3c */
+    _func_17_conflict19 *SetPan;   /* 0x40 */
+    _func_18_conflict19 *SetFrequency;   /* 0x44 */
+    _func_19_conflict16 *Stop;   /* 0x48 */
+    _func_20_conflict16 *Unlock;   /* 0x4c */
+    _func_21_conflict16 *Restore;   /* 0x50 */
+};
+RS3D_CHECK_SIZE(IDirectSoundBufferVtbl, 0x54);
+RS3D_CHECK_OFFSET(IDirectSoundBufferVtbl, QueryInterface, 0x0);
+RS3D_CHECK_OFFSET(IDirectSoundBufferVtbl, AddRef, 0x4);
+RS3D_CHECK_OFFSET(IDirectSoundBufferVtbl, Release, 0x8);
+RS3D_CHECK_OFFSET(IDirectSoundBufferVtbl, GetCaps, 0xc);
+RS3D_CHECK_OFFSET(IDirectSoundBufferVtbl, GetCurrentPosition, 0x10);
+RS3D_CHECK_OFFSET(IDirectSoundBufferVtbl, GetFormat, 0x14);
+RS3D_CHECK_OFFSET(IDirectSoundBufferVtbl, GetVolume, 0x18);
+RS3D_CHECK_OFFSET(IDirectSoundBufferVtbl, GetPan, 0x1c);
+RS3D_CHECK_OFFSET(IDirectSoundBufferVtbl, GetFrequency, 0x20);
+RS3D_CHECK_OFFSET(IDirectSoundBufferVtbl, GetStatus, 0x24);
+RS3D_CHECK_OFFSET(IDirectSoundBufferVtbl, Initialize, 0x28);
+RS3D_CHECK_OFFSET(IDirectSoundBufferVtbl, Lock, 0x2c);
+RS3D_CHECK_OFFSET(IDirectSoundBufferVtbl, Play, 0x30);
+RS3D_CHECK_OFFSET(IDirectSoundBufferVtbl, SetCurrentPosition, 0x34);
+RS3D_CHECK_OFFSET(IDirectSoundBufferVtbl, SetFormat, 0x38);
+RS3D_CHECK_OFFSET(IDirectSoundBufferVtbl, SetVolume, 0x3c);
+RS3D_CHECK_OFFSET(IDirectSoundBufferVtbl, SetPan, 0x40);
+RS3D_CHECK_OFFSET(IDirectSoundBufferVtbl, SetFrequency, 0x44);
+RS3D_CHECK_OFFSET(IDirectSoundBufferVtbl, Stop, 0x48);
+RS3D_CHECK_OFFSET(IDirectSoundBufferVtbl, Unlock, 0x4c);
+RS3D_CHECK_OFFSET(IDirectSoundBufferVtbl, Restore, 0x50);
+
+struct IDirectSoundNotify {
+    IDirectSoundNotifyVtbl *lpVtbl;   /* 0x0 */
+};
+RS3D_CHECK_SIZE(IDirectSoundNotify, 0x4);
+RS3D_CHECK_OFFSET(IDirectSoundNotify, lpVtbl, 0x0);
+
+typedef HRESULT __stdcall _func_1_conflict63(IDirectSoundNotify *This, IID *riid, void **ppvObject);   /* the database's `_func_1.conflict63` */
+
+typedef ULONG __stdcall _func_2_conflict72(IDirectSoundNotify *This);   /* the database's `_func_2.conflict72` */
+
+typedef ULONG __stdcall _func_3_conflict58(IDirectSoundNotify *This);   /* the database's `_func_3.conflict58` */
+
+typedef DSBPOSITIONNOTIFY *LPCDSBPOSITIONNOTIFY;
+
+typedef HRESULT __stdcall _func_4_conflict57(IDirectSoundNotify *This, DWORD cPositionNotifies, LPCDSBPOSITIONNOTIFY lpcPositionNotifies);   /* the database's `_func_4.conflict57` */
+
+struct IDirectSoundNotifyVtbl {
+    _func_1_conflict63 *QueryInterface;   /* 0x0 */
+    _func_2_conflict72 *AddRef;   /* 0x4 */
+    _func_3_conflict58 *Release;   /* 0x8 */
+    _func_4_conflict57 *SetNotificationPositions;   /* 0xc */
+};
+RS3D_CHECK_SIZE(IDirectSoundNotifyVtbl, 0x10);
+RS3D_CHECK_OFFSET(IDirectSoundNotifyVtbl, QueryInterface, 0x0);
+RS3D_CHECK_OFFSET(IDirectSoundNotifyVtbl, AddRef, 0x4);
+RS3D_CHECK_OFFSET(IDirectSoundNotifyVtbl, Release, 0x8);
+RS3D_CHECK_OFFSET(IDirectSoundNotifyVtbl, SetNotificationPositions, 0xc);
+
+typedef HRESULT __stdcall _func_1_conflict56(IDirectSound *This, IID *riid, void **ppvObject);   /* the database's `_func_1.conflict56` */
+
+typedef HRESULT __stdcall _func_10_conflict26(IDirectSound *This, DWORD dwSpeakerConfig);   /* the database's `_func_10.conflict26` */
+
+typedef GUID *LPCGUID;
+
+typedef HRESULT __stdcall _func_11_conflict23(IDirectSound *This, LPCGUID lpcGuid);   /* the database's `_func_11.conflict23` */
+
+typedef ULONG __stdcall _func_2_conflict65(IDirectSound *This);   /* the database's `_func_2.conflict65` */
+
+typedef ULONG __stdcall _func_3_conflict51(IDirectSound *This);   /* the database's `_func_3.conflict51` */
+
+typedef IDirectSoundBuffer **LPLPDIRECTSOUNDBUFFER;
+
+typedef HRESULT __stdcall _func_4_conflict50(IDirectSound *This, LPCDSBUFFERDESC lpcDSBufferDesc, LPLPDIRECTSOUNDBUFFER lplpDirectSoundBuffer, IUnknown *pUnkOuter);   /* the database's `_func_4.conflict50` */
+
+typedef DSCAPS *LPDSCAPS;
+
+typedef HRESULT __stdcall _func_5_conflict48(IDirectSound *This, LPDSCAPS lpDSCaps);   /* the database's `_func_5.conflict48` */
+
+typedef IDirectSoundBuffer *LPDIRECTSOUNDBUFFER;
+
+typedef HRESULT __stdcall _func_6_conflict44(IDirectSound *This, LPDIRECTSOUNDBUFFER lpDsbOriginal, LPLPDIRECTSOUNDBUFFER lplpDsbDuplicate);   /* the database's `_func_6.conflict44` */
+
+typedef HRESULT __stdcall _func_7_conflict40(IDirectSound *This, HWND hwnd, DWORD dwLevel);   /* the database's `_func_7.conflict40` */
+
+typedef HRESULT __stdcall _func_8_conflict38(IDirectSound *This);   /* the database's `_func_8.conflict38` */
+
+typedef HRESULT __stdcall _func_9_conflict33(IDirectSound *This, LPDWORD lpdwSpeakerConfig);   /* the database's `_func_9.conflict33` */
+
+struct IDirectSoundVtbl {
+    _func_1_conflict56 *QueryInterface;   /* 0x0 */
+    _func_2_conflict65 *AddRef;   /* 0x4 */
+    _func_3_conflict51 *Release;   /* 0x8 */
+    _func_4_conflict50 *CreateSoundBuffer;   /* 0xc */
+    _func_5_conflict48 *GetCaps;   /* 0x10 */
+    _func_6_conflict44 *DuplicateSoundBuffer;   /* 0x14 */
+    _func_7_conflict40 *SetCooperativeLevel;   /* 0x18 */
+    _func_8_conflict38 *Compact;   /* 0x1c */
+    _func_9_conflict33 *GetSpeakerConfig;   /* 0x20 */
+    _func_10_conflict26 *SetSpeakerConfig;   /* 0x24 */
+    _func_11_conflict23 *Initialize;   /* 0x28 */
+};
+RS3D_CHECK_SIZE(IDirectSoundVtbl, 0x2c);
+RS3D_CHECK_OFFSET(IDirectSoundVtbl, QueryInterface, 0x0);
+RS3D_CHECK_OFFSET(IDirectSoundVtbl, AddRef, 0x4);
+RS3D_CHECK_OFFSET(IDirectSoundVtbl, Release, 0x8);
+RS3D_CHECK_OFFSET(IDirectSoundVtbl, CreateSoundBuffer, 0xc);
+RS3D_CHECK_OFFSET(IDirectSoundVtbl, GetCaps, 0x10);
+RS3D_CHECK_OFFSET(IDirectSoundVtbl, DuplicateSoundBuffer, 0x14);
+RS3D_CHECK_OFFSET(IDirectSoundVtbl, SetCooperativeLevel, 0x18);
+RS3D_CHECK_OFFSET(IDirectSoundVtbl, Compact, 0x1c);
+RS3D_CHECK_OFFSET(IDirectSoundVtbl, GetSpeakerConfig, 0x20);
+RS3D_CHECK_OFFSET(IDirectSoundVtbl, SetSpeakerConfig, 0x24);
+RS3D_CHECK_OFFSET(IDirectSoundVtbl, Initialize, 0x28);
+
 typedef long INT32;
 
 struct INTERCEPTOR_VARS {
@@ -6456,6 +6853,20 @@ enum {
 
 typedef enum_1_conflict5 J_DITHER_MODE;
 
+struct KEYMAP {
+    ushort id;   /* 0x0 */
+    sbyte transpose;   /* 0x2 */
+    byte panning;   /* 0x3 */
+    short prioOffset;   /* 0x4 */
+    byte reserved[2];   /* 0x6 */
+};
+RS3D_CHECK_SIZE(KEYMAP, 0x8);
+RS3D_CHECK_OFFSET(KEYMAP, id, 0x0);
+RS3D_CHECK_OFFSET(KEYMAP, transpose, 0x2);
+RS3D_CHECK_OFFSET(KEYMAP, panning, 0x3);
+RS3D_CHECK_OFFSET(KEYMAP, prioOffset, 0x4);
+RS3D_CHECK_OFFSET(KEYMAP, reserved, 0x6);
+
 typedef _LARGE_INTEGER LARGE_INTEGER;
 
 union hal_mesh_items {
@@ -6587,6 +6998,36 @@ RS3D_CHECK_OFFSET(LASER_VARS, target, 0x102);
 RS3D_CHECK_OFFSET(LASER_VARS, homing, 0x104);
 RS3D_CHECK_OFFSET(LASER_VARS, pad_0x105, 0x105);
 
+struct LAYER {
+    ushort id;   /* 0x0 */
+    byte keyLow;   /* 0x2 */
+    byte keyHigh;   /* 0x3 */
+    sbyte transpose;   /* 0x4 */
+    byte volume;   /* 0x5 */
+    short prioOffset;   /* 0x6 */
+    byte panning;   /* 0x8 */
+    byte reserved[3];   /* 0x9 */
+};
+RS3D_CHECK_SIZE(LAYER, 0xc);
+RS3D_CHECK_OFFSET(LAYER, id, 0x0);
+RS3D_CHECK_OFFSET(LAYER, keyLow, 0x2);
+RS3D_CHECK_OFFSET(LAYER, keyHigh, 0x3);
+RS3D_CHECK_OFFSET(LAYER, transpose, 0x4);
+RS3D_CHECK_OFFSET(LAYER, volume, 0x5);
+RS3D_CHECK_OFFSET(LAYER, prioOffset, 0x6);
+RS3D_CHECK_OFFSET(LAYER, panning, 0x8);
+RS3D_CHECK_OFFSET(LAYER, reserved, 0x9);
+
+struct LAYER_TAB {
+    LAYER *data;   /* 0x0 */
+    ushort id;   /* 0x4 */
+    ushort num;   /* 0x6 */
+};
+RS3D_CHECK_SIZE(LAYER_TAB, 0x8);
+RS3D_CHECK_OFFSET(LAYER_TAB, data, 0x0);
+RS3D_CHECK_OFFSET(LAYER_TAB, id, 0x4);
+RS3D_CHECK_OFFSET(LAYER_TAB, num, 0x6);
+
 typedef DWORD LCID;
 
 typedef _LIST_ENTRY LIST_ENTRY;
@@ -6630,6 +7071,12 @@ typedef IDirectDraw4 *LPDIRECTDRAW4;
 typedef IDirectInputA *LPDIRECTINPUTA;
 
 typedef IDirectInputDevice2A *LPDIRECTINPUTDEVICE2A;
+
+typedef IDirectSoundNotify *LPDIRECTSOUNDNOTIFY;
+
+typedef WINBOOL __stdcall LPDSENUMCALLBACKA_func(LPGUID, LPCSTR, LPCSTR, LPVOID);   /* the database's `LPDSENUMCALLBACKA` */
+
+typedef LPDSENUMCALLBACKA_func *LPDSENUMCALLBACKA;
 
 typedef _FILETIME *LPFILETIME;
 
@@ -6822,6 +7269,83 @@ RS3D_CHECK_SIZE(LecShare_Subscription, 0xc);
 RS3D_CHECK_OFFSET(LecShare_Subscription, Interface, 0x0);
 RS3D_CHECK_OFFSET(LecShare_Subscription, Name, 0x4);
 RS3D_CHECK_OFFSET(LecShare_Subscription, Config, 0x8);
+
+struct MAC_MAINTAB {
+    ushort num;   /* 0x0 */
+    ushort subTabIndex;   /* 0x2 */
+};
+RS3D_CHECK_SIZE(MAC_MAINTAB, 0x4);
+RS3D_CHECK_OFFSET(MAC_MAINTAB, num, 0x0);
+RS3D_CHECK_OFFSET(MAC_MAINTAB, subTabIndex, 0x2);
+
+struct MAC_SUBTAB {
+    MSTEP *data;   /* 0x0 */
+    ushort id;   /* 0x4 */
+    ushort reserved;   /* 0x6 */
+};
+RS3D_CHECK_SIZE(MAC_SUBTAB, 0x8);
+RS3D_CHECK_OFFSET(MAC_SUBTAB, data, 0x0);
+RS3D_CHECK_OFFSET(MAC_SUBTAB, id, 0x4);
+RS3D_CHECK_OFFSET(MAC_SUBTAB, reserved, 0x6);
+
+struct MEM_LAYER {
+    uint num;   /* 0x0 */
+    LAYER entry[1];   /* 0x4 */
+};
+RS3D_CHECK_SIZE(MEM_LAYER, 0x10);
+RS3D_CHECK_OFFSET(MEM_LAYER, num, 0x0);
+RS3D_CHECK_OFFSET(MEM_LAYER, entry, 0x4);
+
+struct MSTEP {
+    uint para[2];   /* 0x0 */
+};
+RS3D_CHECK_SIZE(MSTEP, 0x8);
+RS3D_CHECK_OFFSET(MSTEP, para, 0x0);
+
+union MEM_BODY {
+    MEM_LAYER layer;
+    KEYMAP map[1];
+    uchar tab[1];
+    MSTEP cmd[1];
+};
+RS3D_CHECK_SIZE(MEM_BODY, 0x10);
+
+struct MEM_DATA {
+    uint nextOff;   /* 0x0 */
+    ushort id;   /* 0x4 */
+    ushort reserved;   /* 0x6 */
+    MEM_BODY data;   /* 0x8 */
+};
+RS3D_CHECK_SIZE(MEM_DATA, 0x18);
+RS3D_CHECK_OFFSET(MEM_DATA, nextOff, 0x0);
+RS3D_CHECK_OFFSET(MEM_DATA, id, 0x4);
+RS3D_CHECK_OFFSET(MEM_DATA, reserved, 0x6);
+RS3D_CHECK_OFFSET(MEM_DATA, data, 0x8);
+
+struct MIDI_CHANNEL_SETUP {
+    byte program;   /* 0x0 */
+    byte volume;   /* 0x1 */
+    byte panning;   /* 0x2 */
+    byte reverb;   /* 0x3 */
+    byte chorus;   /* 0x4 */
+    unsigned char _gap_0x5[3];
+};
+RS3D_CHECK_SIZE(MIDI_CHANNEL_SETUP, 0x8);
+RS3D_CHECK_OFFSET(MIDI_CHANNEL_SETUP, program, 0x0);
+RS3D_CHECK_OFFSET(MIDI_CHANNEL_SETUP, volume, 0x1);
+RS3D_CHECK_OFFSET(MIDI_CHANNEL_SETUP, panning, 0x2);
+RS3D_CHECK_OFFSET(MIDI_CHANNEL_SETUP, reverb, 0x3);
+RS3D_CHECK_OFFSET(MIDI_CHANNEL_SETUP, chorus, 0x4);
+
+struct MIDISETUP {
+    ushort songId;   /* 0x0 */
+    ushort reserved;   /* 0x2 */
+    MIDI_CHANNEL_SETUP channel[16];   /* 0x4 */
+};
+RS3D_CHECK_SIZE(MIDISETUP, 0x84);
+RS3D_CHECK_OFFSET(MIDISETUP, songId, 0x0);
+RS3D_CHECK_OFFSET(MIDISETUP, reserved, 0x2);
+RS3D_CHECK_OFFSET(MIDISETUP, channel, 0x4);
 
 struct MISSILE_MSG {
     short Type;   /* 0x0 */
@@ -7563,6 +8087,18 @@ typedef LONG *PLONG;
 
 typedef tagPOINT POINT;
 
+struct POOL_DATA {
+    uint macroOff;   /* 0x0 */
+    uint curveOff;   /* 0x4 */
+    uint keymapOff;   /* 0x8 */
+    uint layerOff;   /* 0xc */
+};
+RS3D_CHECK_SIZE(POOL_DATA, 0x10);
+RS3D_CHECK_OFFSET(POOL_DATA, macroOff, 0x0);
+RS3D_CHECK_OFFSET(POOL_DATA, curveOff, 0x4);
+RS3D_CHECK_OFFSET(POOL_DATA, keymapOff, 0x8);
+RS3D_CHECK_OFFSET(POOL_DATA, layerOff, 0xc);
+
 typedef void *PVOID;
 
 struct saved_game {
@@ -7699,6 +8235,537 @@ RS3D_CHECK_SIZE(ResModeInfo, 0xc);
 RS3D_CHECK_OFFSET(ResModeInfo, Width, 0x0);
 RS3D_CHECK_OFFSET(ResModeInfo, Height, 0x4);
 RS3D_CHECK_OFFSET(ResModeInfo, Mode, 0x8);
+
+struct SAL_DEVICE {
+    GUID guid;   /* 0x0 */
+    byte no_guid;   /* 0x10 */
+    char description[256];   /* 0x11 */
+    unsigned char _gap_0x111[3];
+};
+RS3D_CHECK_SIZE(SAL_DEVICE, 0x114);
+RS3D_CHECK_OFFSET(SAL_DEVICE, guid, 0x0);
+RS3D_CHECK_OFFSET(SAL_DEVICE, no_guid, 0x10);
+RS3D_CHECK_OFFSET(SAL_DEVICE, description, 0x11);
+
+struct SAL_MIX0_VOICE {
+    short *start;   /* 0x0 */
+    int len;   /* 0x4 */
+    short *loop;   /* 0x8 */
+    uint looplen;   /* 0xc */
+    int tail;   /* 0x10 */
+    ushort pitch;   /* 0x14 */
+    byte active;   /* 0x16 */
+    byte flags;   /* 0x17 */
+    short *pos;   /* 0x18 */
+    int remain;   /* 0x1c */
+    uint frac;   /* 0x20 */
+    float interp;   /* 0x24 */
+    float vol[2];   /* 0x28 */
+    float startlevel;   /* 0x30 */
+    float step;   /* 0x34 */
+    float level;   /* 0x38 */
+    ushort attack;   /* 0x3c */
+    ushort decay;   /* 0x3e */
+    float sustain;   /* 0x40 */
+    ushort release;   /* 0x44 */
+    byte phase;   /* 0x46 */
+    byte keyon;   /* 0x47 */
+    float time;   /* 0x48 */
+    float dpop[2];   /* 0x4c */
+};
+RS3D_CHECK_SIZE(SAL_MIX0_VOICE, 0x54);
+RS3D_CHECK_OFFSET(SAL_MIX0_VOICE, start, 0x0);
+RS3D_CHECK_OFFSET(SAL_MIX0_VOICE, len, 0x4);
+RS3D_CHECK_OFFSET(SAL_MIX0_VOICE, loop, 0x8);
+RS3D_CHECK_OFFSET(SAL_MIX0_VOICE, looplen, 0xc);
+RS3D_CHECK_OFFSET(SAL_MIX0_VOICE, tail, 0x10);
+RS3D_CHECK_OFFSET(SAL_MIX0_VOICE, pitch, 0x14);
+RS3D_CHECK_OFFSET(SAL_MIX0_VOICE, active, 0x16);
+RS3D_CHECK_OFFSET(SAL_MIX0_VOICE, flags, 0x17);
+RS3D_CHECK_OFFSET(SAL_MIX0_VOICE, pos, 0x18);
+RS3D_CHECK_OFFSET(SAL_MIX0_VOICE, remain, 0x1c);
+RS3D_CHECK_OFFSET(SAL_MIX0_VOICE, frac, 0x20);
+RS3D_CHECK_OFFSET(SAL_MIX0_VOICE, interp, 0x24);
+RS3D_CHECK_OFFSET(SAL_MIX0_VOICE, vol, 0x28);
+RS3D_CHECK_OFFSET(SAL_MIX0_VOICE, startlevel, 0x30);
+RS3D_CHECK_OFFSET(SAL_MIX0_VOICE, step, 0x34);
+RS3D_CHECK_OFFSET(SAL_MIX0_VOICE, level, 0x38);
+RS3D_CHECK_OFFSET(SAL_MIX0_VOICE, attack, 0x3c);
+RS3D_CHECK_OFFSET(SAL_MIX0_VOICE, decay, 0x3e);
+RS3D_CHECK_OFFSET(SAL_MIX0_VOICE, sustain, 0x40);
+RS3D_CHECK_OFFSET(SAL_MIX0_VOICE, release, 0x44);
+RS3D_CHECK_OFFSET(SAL_MIX0_VOICE, phase, 0x46);
+RS3D_CHECK_OFFSET(SAL_MIX0_VOICE, keyon, 0x47);
+RS3D_CHECK_OFFSET(SAL_MIX0_VOICE, time, 0x48);
+RS3D_CHECK_OFFSET(SAL_MIX0_VOICE, dpop, 0x4c);
+
+struct SAL_MIX1_DPOP_FLOAT {
+    float out[4];   /* 0x0 */
+};
+RS3D_CHECK_SIZE(SAL_MIX1_DPOP_FLOAT, 0x10);
+RS3D_CHECK_OFFSET(SAL_MIX1_DPOP_FLOAT, out, 0x0);
+
+struct SAL_MIX1_DPOP_INT {
+    short out0[4];   /* 0x0 */
+    short out1[4];   /* 0x8 */
+    short out2[4];   /* 0x10 */
+    short out3[4];   /* 0x18 */
+};
+RS3D_CHECK_SIZE(SAL_MIX1_DPOP_INT, 0x20);
+RS3D_CHECK_OFFSET(SAL_MIX1_DPOP_INT, out0, 0x0);
+RS3D_CHECK_OFFSET(SAL_MIX1_DPOP_INT, out1, 0x8);
+RS3D_CHECK_OFFSET(SAL_MIX1_DPOP_INT, out2, 0x10);
+RS3D_CHECK_OFFSET(SAL_MIX1_DPOP_INT, out3, 0x18);
+
+union SAL_MIX1_DPOP {
+    SAL_MIX1_DPOP_INT i;
+    SAL_MIX1_DPOP_FLOAT f;
+};
+RS3D_CHECK_SIZE(SAL_MIX1_DPOP, 0x20);
+
+union SAL_MIX1_DPOP_SUM {
+    int i;
+    float f;
+};
+RS3D_CHECK_SIZE(SAL_MIX1_DPOP_SUM, 0x4);
+
+struct SAL_MIX1_RAMP_FLOAT {
+    float vol[4];   /* 0x0 */
+    float delta[4];   /* 0x10 */
+};
+RS3D_CHECK_SIZE(SAL_MIX1_RAMP_FLOAT, 0x20);
+RS3D_CHECK_OFFSET(SAL_MIX1_RAMP_FLOAT, vol, 0x0);
+RS3D_CHECK_OFFSET(SAL_MIX1_RAMP_FLOAT, delta, 0x10);
+
+struct SAL_MIX1_RAMP_INT {
+    int vol0[4];   /* 0x0 */
+    int vol1[4];   /* 0x10 */
+};
+RS3D_CHECK_SIZE(SAL_MIX1_RAMP_INT, 0x20);
+RS3D_CHECK_OFFSET(SAL_MIX1_RAMP_INT, vol0, 0x0);
+RS3D_CHECK_OFFSET(SAL_MIX1_RAMP_INT, vol1, 0x10);
+
+union SAL_MIX1_RAMP {
+    SAL_MIX1_RAMP_INT i;
+    SAL_MIX1_RAMP_FLOAT f;
+};
+RS3D_CHECK_SIZE(SAL_MIX1_RAMP, 0x20);
+
+struct SAL_MIX1_PARA {
+    SAL_MIX1_RAMP ramp;   /* 0x0 */
+    int vol2[4];   /* 0x20 */
+    int vol3[4];   /* 0x30 */
+    int delta0[4];   /* 0x40 */
+    int delta1[4];   /* 0x50 */
+    int delta2[4];   /* 0x60 */
+    int delta3[4];   /* 0x70 */
+    short *base;   /* 0x80 */
+    void *dest0;   /* 0x84 */
+    void *dest1;   /* 0x88 */
+    void *dest2;   /* 0x8c */
+    void *dest3;   /* 0x90 */
+    int wraplimit;   /* 0x94 */
+    int wrapbase;   /* 0x98 */
+    uint stepint;   /* 0x9c */
+    uint stepfrac;   /* 0xa0 */
+    uint pos;   /* 0xa4 */
+    uint frac;   /* 0xa8 */
+    uint len;   /* 0xac */
+    SAL_MIX1_DPOP dpop;   /* 0xb0 */
+};
+RS3D_CHECK_SIZE(SAL_MIX1_PARA, 0xd0);
+RS3D_CHECK_OFFSET(SAL_MIX1_PARA, ramp, 0x0);
+RS3D_CHECK_OFFSET(SAL_MIX1_PARA, vol2, 0x20);
+RS3D_CHECK_OFFSET(SAL_MIX1_PARA, vol3, 0x30);
+RS3D_CHECK_OFFSET(SAL_MIX1_PARA, delta0, 0x40);
+RS3D_CHECK_OFFSET(SAL_MIX1_PARA, delta1, 0x50);
+RS3D_CHECK_OFFSET(SAL_MIX1_PARA, delta2, 0x60);
+RS3D_CHECK_OFFSET(SAL_MIX1_PARA, delta3, 0x70);
+RS3D_CHECK_OFFSET(SAL_MIX1_PARA, base, 0x80);
+RS3D_CHECK_OFFSET(SAL_MIX1_PARA, dest0, 0x84);
+RS3D_CHECK_OFFSET(SAL_MIX1_PARA, dest1, 0x88);
+RS3D_CHECK_OFFSET(SAL_MIX1_PARA, dest2, 0x8c);
+RS3D_CHECK_OFFSET(SAL_MIX1_PARA, dest3, 0x90);
+RS3D_CHECK_OFFSET(SAL_MIX1_PARA, wraplimit, 0x94);
+RS3D_CHECK_OFFSET(SAL_MIX1_PARA, wrapbase, 0x98);
+RS3D_CHECK_OFFSET(SAL_MIX1_PARA, stepint, 0x9c);
+RS3D_CHECK_OFFSET(SAL_MIX1_PARA, stepfrac, 0xa0);
+RS3D_CHECK_OFFSET(SAL_MIX1_PARA, pos, 0xa4);
+RS3D_CHECK_OFFSET(SAL_MIX1_PARA, frac, 0xa8);
+RS3D_CHECK_OFFSET(SAL_MIX1_PARA, len, 0xac);
+RS3D_CHECK_OFFSET(SAL_MIX1_PARA, dpop, 0xb0);
+
+struct SAL_MIX1_VOICE {
+    byte active;   /* 0x0 */
+    byte phase;   /* 0x1 */
+    byte keyon;   /* 0x2 */
+    byte volreset;   /* 0x3 */
+    short *base;   /* 0x4 */
+    uint pos;   /* 0x8 */
+    uint frac;   /* 0xc */
+    uint loop;   /* 0x10 */
+    uint end;   /* 0x14 */
+    uint looplen;   /* 0x18 */
+    uint pitch;   /* 0x1c */
+    short vol[4];   /* 0x20 */
+    int lastvol[4];   /* 0x28 */
+    ushort attack;   /* 0x38 */
+    ushort decay;   /* 0x3a */
+    uint sustain;   /* 0x3c */
+    ushort release;   /* 0x40 */
+    unsigned char _gap_0x42[2];
+    int level;   /* 0x44 */
+    int startlevel;   /* 0x48 */
+    uint time;   /* 0x4c */
+    SAL_MIX1_DPOP dpop;   /* 0x50 */
+};
+RS3D_CHECK_SIZE(SAL_MIX1_VOICE, 0x70);
+RS3D_CHECK_OFFSET(SAL_MIX1_VOICE, active, 0x0);
+RS3D_CHECK_OFFSET(SAL_MIX1_VOICE, phase, 0x1);
+RS3D_CHECK_OFFSET(SAL_MIX1_VOICE, keyon, 0x2);
+RS3D_CHECK_OFFSET(SAL_MIX1_VOICE, volreset, 0x3);
+RS3D_CHECK_OFFSET(SAL_MIX1_VOICE, base, 0x4);
+RS3D_CHECK_OFFSET(SAL_MIX1_VOICE, pos, 0x8);
+RS3D_CHECK_OFFSET(SAL_MIX1_VOICE, frac, 0xc);
+RS3D_CHECK_OFFSET(SAL_MIX1_VOICE, loop, 0x10);
+RS3D_CHECK_OFFSET(SAL_MIX1_VOICE, end, 0x14);
+RS3D_CHECK_OFFSET(SAL_MIX1_VOICE, looplen, 0x18);
+RS3D_CHECK_OFFSET(SAL_MIX1_VOICE, pitch, 0x1c);
+RS3D_CHECK_OFFSET(SAL_MIX1_VOICE, vol, 0x20);
+RS3D_CHECK_OFFSET(SAL_MIX1_VOICE, lastvol, 0x28);
+RS3D_CHECK_OFFSET(SAL_MIX1_VOICE, attack, 0x38);
+RS3D_CHECK_OFFSET(SAL_MIX1_VOICE, decay, 0x3a);
+RS3D_CHECK_OFFSET(SAL_MIX1_VOICE, sustain, 0x3c);
+RS3D_CHECK_OFFSET(SAL_MIX1_VOICE, release, 0x40);
+RS3D_CHECK_OFFSET(SAL_MIX1_VOICE, level, 0x44);
+RS3D_CHECK_OFFSET(SAL_MIX1_VOICE, startlevel, 0x48);
+RS3D_CHECK_OFFSET(SAL_MIX1_VOICE, time, 0x4c);
+RS3D_CHECK_OFFSET(SAL_MIX1_VOICE, dpop, 0x50);
+
+struct SAL_REVERB {
+    uint tapCount;   /* 0x0 */
+    float *delayLine;   /* 0x4 */
+    uint index;   /* 0x8 */
+    uint indexMask;   /* 0xc */
+    float feedbackGain[2];   /* 0x10 */
+    float dryGain[2];   /* 0x18 */
+    float wetGain[2];   /* 0x20 */
+    float tapGain[16][2];   /* 0x28 */
+    uint tapLag[16][2];   /* 0xa8 */
+};
+RS3D_CHECK_SIZE(SAL_REVERB, 0x128);
+RS3D_CHECK_OFFSET(SAL_REVERB, tapCount, 0x0);
+RS3D_CHECK_OFFSET(SAL_REVERB, delayLine, 0x4);
+RS3D_CHECK_OFFSET(SAL_REVERB, index, 0x8);
+RS3D_CHECK_OFFSET(SAL_REVERB, indexMask, 0xc);
+RS3D_CHECK_OFFSET(SAL_REVERB, feedbackGain, 0x10);
+RS3D_CHECK_OFFSET(SAL_REVERB, dryGain, 0x18);
+RS3D_CHECK_OFFSET(SAL_REVERB, wetGain, 0x20);
+RS3D_CHECK_OFFSET(SAL_REVERB, tapGain, 0x28);
+RS3D_CHECK_OFFSET(SAL_REVERB, tapLag, 0xa8);
+
+struct SAMPLE_HEADER {
+    uint info;   /* 0x0 */
+    uint length;   /* 0x4 */
+    uint loopOffset;   /* 0x8 */
+    uint loopLength;   /* 0xc */
+};
+RS3D_CHECK_SIZE(SAMPLE_HEADER, 0x10);
+RS3D_CHECK_OFFSET(SAMPLE_HEADER, info, 0x0);
+RS3D_CHECK_OFFSET(SAMPLE_HEADER, length, 0x4);
+RS3D_CHECK_OFFSET(SAMPLE_HEADER, loopOffset, 0x8);
+RS3D_CHECK_OFFSET(SAMPLE_HEADER, loopLength, 0xc);
+
+struct SAMPLE_INFO {
+    uint info;   /* 0x0 */
+    void *addr;   /* 0x4 */
+    uint offset;   /* 0x8 */
+    uint length;   /* 0xc */
+    uint loop;   /* 0x10 */
+    uint loopLength;   /* 0x14 */
+    byte compType;   /* 0x18 */
+    unsigned char _gap_0x19[3];
+};
+RS3D_CHECK_SIZE(SAMPLE_INFO, 0x1c);
+RS3D_CHECK_OFFSET(SAMPLE_INFO, info, 0x0);
+RS3D_CHECK_OFFSET(SAMPLE_INFO, addr, 0x4);
+RS3D_CHECK_OFFSET(SAMPLE_INFO, offset, 0x8);
+RS3D_CHECK_OFFSET(SAMPLE_INFO, length, 0xc);
+RS3D_CHECK_OFFSET(SAMPLE_INFO, loop, 0x10);
+RS3D_CHECK_OFFSET(SAMPLE_INFO, loopLength, 0x14);
+RS3D_CHECK_OFFSET(SAMPLE_INFO, compType, 0x18);
+
+struct SAMPLE_TAB {
+    SAMPLE_HEADER *header;   /* 0x0 */
+    void *data;   /* 0x4 */
+    ushort id;   /* 0x8 */
+    ushort reserved;   /* 0xa */
+};
+RS3D_CHECK_SIZE(SAMPLE_TAB, 0xc);
+RS3D_CHECK_OFFSET(SAMPLE_TAB, header, 0x0);
+RS3D_CHECK_OFFSET(SAMPLE_TAB, data, 0x4);
+RS3D_CHECK_OFFSET(SAMPLE_TAB, id, 0x8);
+RS3D_CHECK_OFFSET(SAMPLE_TAB, reserved, 0xa);
+
+struct SDIR_DATA {
+    ushort id;   /* 0x0 */
+    ushort ref_cnt;   /* 0x2 */
+    uint offset;   /* 0x4 */
+    SAMPLE_HEADER header;   /* 0x8 */
+};
+RS3D_CHECK_SIZE(SDIR_DATA, 0x18);
+RS3D_CHECK_OFFSET(SDIR_DATA, id, 0x0);
+RS3D_CHECK_OFFSET(SDIR_DATA, ref_cnt, 0x2);
+RS3D_CHECK_OFFSET(SDIR_DATA, offset, 0x4);
+RS3D_CHECK_OFFSET(SDIR_DATA, header, 0x8);
+
+struct SEQ_ARR {
+    uint tTab;   /* 0x0 */
+    uint pTab;   /* 0x4 */
+    uint tmTab;   /* 0x8 */
+    uint mTrack;   /* 0xc */
+    uint bpm;   /* 0x10 */
+    uint loopPoint;   /* 0x14 */
+};
+RS3D_CHECK_SIZE(SEQ_ARR, 0x18);
+RS3D_CHECK_OFFSET(SEQ_ARR, tTab, 0x0);
+RS3D_CHECK_OFFSET(SEQ_ARR, pTab, 0x4);
+RS3D_CHECK_OFFSET(SEQ_ARR, tmTab, 0x8);
+RS3D_CHECK_OFFSET(SEQ_ARR, mTrack, 0xc);
+RS3D_CHECK_OFFSET(SEQ_ARR, bpm, 0x10);
+RS3D_CHECK_OFFSET(SEQ_ARR, loopPoint, 0x14);
+
+struct SEQ_ARRTRACK {
+    SEQ_TENTRY *base;   /* 0x0 */
+    SEQ_TENTRY *cur;   /* 0x4 */
+    uint timeFrac;   /* 0x8 */
+    uint time;   /* 0xc */
+};
+RS3D_CHECK_SIZE(SEQ_ARRTRACK, 0x10);
+RS3D_CHECK_OFFSET(SEQ_ARRTRACK, base, 0x0);
+RS3D_CHECK_OFFSET(SEQ_ARRTRACK, cur, 0x4);
+RS3D_CHECK_OFFSET(SEQ_ARRTRACK, timeFrac, 0x8);
+RS3D_CHECK_OFFSET(SEQ_ARRTRACK, time, 0xc);
+
+struct SEQ_TRACK {
+    uint timeFrac;   /* 0x0 */
+    uint time;   /* 0x4 */
+    SEQ_NOTE_DATA *event;   /* 0x8 */
+    byte *pitchStream;   /* 0xc */
+    byte *modStream;   /* 0x10 */
+    ushort pitch;   /* 0x14 */
+    ushort mod;   /* 0x16 */
+    uint pitchTime;   /* 0x18 */
+    uint modTime;   /* 0x1c */
+    byte midi;   /* 0x20 */
+    sbyte velOffset;   /* 0x21 */
+    sbyte keyOffset;   /* 0x22 */
+    byte trackId;   /* 0x23 */
+};
+RS3D_CHECK_SIZE(SEQ_TRACK, 0x24);
+RS3D_CHECK_OFFSET(SEQ_TRACK, timeFrac, 0x0);
+RS3D_CHECK_OFFSET(SEQ_TRACK, time, 0x4);
+RS3D_CHECK_OFFSET(SEQ_TRACK, event, 0x8);
+RS3D_CHECK_OFFSET(SEQ_TRACK, pitchStream, 0xc);
+RS3D_CHECK_OFFSET(SEQ_TRACK, modStream, 0x10);
+RS3D_CHECK_OFFSET(SEQ_TRACK, pitch, 0x14);
+RS3D_CHECK_OFFSET(SEQ_TRACK, mod, 0x16);
+RS3D_CHECK_OFFSET(SEQ_TRACK, pitchTime, 0x18);
+RS3D_CHECK_OFFSET(SEQ_TRACK, modTime, 0x1c);
+RS3D_CHECK_OFFSET(SEQ_TRACK, midi, 0x20);
+RS3D_CHECK_OFFSET(SEQ_TRACK, velOffset, 0x21);
+RS3D_CHECK_OFFSET(SEQ_TRACK, keyOffset, 0x22);
+RS3D_CHECK_OFFSET(SEQ_TRACK, trackId, 0x23);
+
+struct SND_CROSSFADE {
+    uint seqId;   /* 0x0 */
+    ushort fadeOutTime;   /* 0x4 */
+    unsigned char _gap_0x6[2];
+    uint newSeqId;   /* 0x8 */
+    ushort fadeInTime;   /* 0xc */
+    unsigned char _gap_0xe[2];
+    void *arrfile;   /* 0x10 */
+    ushort sgid;   /* 0x14 */
+    ushort sid;   /* 0x16 */
+    uchar volume;   /* 0x18 */
+    unsigned char _gap_0x19[3];
+    uint mask1;   /* 0x1c */
+    uint mask2;   /* 0x20 */
+    ushort speed;   /* 0x24 */
+    byte flags;   /* 0x26 */
+    unsigned char _gap_0x27[1];
+};
+RS3D_CHECK_SIZE(SND_CROSSFADE, 0x28);
+RS3D_CHECK_OFFSET(SND_CROSSFADE, seqId, 0x0);
+RS3D_CHECK_OFFSET(SND_CROSSFADE, fadeOutTime, 0x4);
+RS3D_CHECK_OFFSET(SND_CROSSFADE, newSeqId, 0x8);
+RS3D_CHECK_OFFSET(SND_CROSSFADE, fadeInTime, 0xc);
+RS3D_CHECK_OFFSET(SND_CROSSFADE, arrfile, 0x10);
+RS3D_CHECK_OFFSET(SND_CROSSFADE, sgid, 0x14);
+RS3D_CHECK_OFFSET(SND_CROSSFADE, sid, 0x16);
+RS3D_CHECK_OFFSET(SND_CROSSFADE, volume, 0x18);
+RS3D_CHECK_OFFSET(SND_CROSSFADE, mask1, 0x1c);
+RS3D_CHECK_OFFSET(SND_CROSSFADE, mask2, 0x20);
+RS3D_CHECK_OFFSET(SND_CROSSFADE, speed, 0x24);
+RS3D_CHECK_OFFSET(SND_CROSSFADE, flags, 0x26);
+
+struct SEQ_INSTANCE {
+    uint id;   /* 0x0 */
+    SEQ_PAGE *normPages;   /* 0x4 */
+    BYTE normTrans[128];   /* 0x8 */
+    SEQ_PAGE *drumPages;   /* 0x88 */
+    BYTE drumTrans[128];   /* 0x8c */
+    SEQ_ARR *song;   /* 0x10c */
+    uint mask[2];   /* 0x110 */
+    uint tickDeltaFrac;   /* 0x118 */
+    int tickDelta;   /* 0x11c */
+    int tickDeltaHalf;   /* 0x120 */
+    uint bpm;   /* 0x124 */
+    SEQ_ARRTRACK arr[64];   /* 0x128 */
+    byte trackVolGroup[64];   /* 0x528 */
+    SEQ_TRACK track[64];   /* 0x568 */
+    SEQ_MTRACK_DATA *mtrackBase;   /* 0xe68 */
+    SEQ_MTRACK_DATA *mtrackCur;   /* 0xe6c */
+    uint mtrackTimeFrac;   /* 0xe70 */
+    uint mtrackTime;   /* 0xe74 */
+    SEQ_NOTE *notes;   /* 0xe78 */
+    SEQ_NOTE *keyOffNotes;   /* 0xe7c */
+    uint prg[16];   /* 0xe80 */
+    byte running;   /* 0xec0 */
+    byte free;   /* 0xec1 */
+    ushort speed;   /* 0xec2 */
+    byte vGroup;   /* 0xec4 */
+    byte noLoop;   /* 0xec5 */
+    ushort loopCnt;   /* 0xec6 */
+    SND_CROSSFADE xfade;   /* 0xec8 */
+    uint *xfadeNewSeqId;   /* 0xef0 */
+    byte xfadePending;   /* 0xef4 */
+    unsigned char _gap_0xef5[3];
+};
+RS3D_CHECK_SIZE(SEQ_INSTANCE, 0xef8);
+RS3D_CHECK_OFFSET(SEQ_INSTANCE, id, 0x0);
+RS3D_CHECK_OFFSET(SEQ_INSTANCE, normPages, 0x4);
+RS3D_CHECK_OFFSET(SEQ_INSTANCE, normTrans, 0x8);
+RS3D_CHECK_OFFSET(SEQ_INSTANCE, drumPages, 0x88);
+RS3D_CHECK_OFFSET(SEQ_INSTANCE, drumTrans, 0x8c);
+RS3D_CHECK_OFFSET(SEQ_INSTANCE, song, 0x10c);
+RS3D_CHECK_OFFSET(SEQ_INSTANCE, mask, 0x110);
+RS3D_CHECK_OFFSET(SEQ_INSTANCE, tickDeltaFrac, 0x118);
+RS3D_CHECK_OFFSET(SEQ_INSTANCE, tickDelta, 0x11c);
+RS3D_CHECK_OFFSET(SEQ_INSTANCE, tickDeltaHalf, 0x120);
+RS3D_CHECK_OFFSET(SEQ_INSTANCE, bpm, 0x124);
+RS3D_CHECK_OFFSET(SEQ_INSTANCE, arr, 0x128);
+RS3D_CHECK_OFFSET(SEQ_INSTANCE, trackVolGroup, 0x528);
+RS3D_CHECK_OFFSET(SEQ_INSTANCE, track, 0x568);
+RS3D_CHECK_OFFSET(SEQ_INSTANCE, mtrackBase, 0xe68);
+RS3D_CHECK_OFFSET(SEQ_INSTANCE, mtrackCur, 0xe6c);
+RS3D_CHECK_OFFSET(SEQ_INSTANCE, mtrackTimeFrac, 0xe70);
+RS3D_CHECK_OFFSET(SEQ_INSTANCE, mtrackTime, 0xe74);
+RS3D_CHECK_OFFSET(SEQ_INSTANCE, notes, 0xe78);
+RS3D_CHECK_OFFSET(SEQ_INSTANCE, keyOffNotes, 0xe7c);
+RS3D_CHECK_OFFSET(SEQ_INSTANCE, prg, 0xe80);
+RS3D_CHECK_OFFSET(SEQ_INSTANCE, running, 0xec0);
+RS3D_CHECK_OFFSET(SEQ_INSTANCE, free, 0xec1);
+RS3D_CHECK_OFFSET(SEQ_INSTANCE, speed, 0xec2);
+RS3D_CHECK_OFFSET(SEQ_INSTANCE, vGroup, 0xec4);
+RS3D_CHECK_OFFSET(SEQ_INSTANCE, noLoop, 0xec5);
+RS3D_CHECK_OFFSET(SEQ_INSTANCE, loopCnt, 0xec6);
+RS3D_CHECK_OFFSET(SEQ_INSTANCE, xfade, 0xec8);
+RS3D_CHECK_OFFSET(SEQ_INSTANCE, xfadeNewSeqId, 0xef0);
+RS3D_CHECK_OFFSET(SEQ_INSTANCE, xfadePending, 0xef4);
+
+struct SEQ_MTRACK_DATA {
+    uint time;   /* 0x0 */
+    uint bpm;   /* 0x4 */
+};
+RS3D_CHECK_SIZE(SEQ_MTRACK_DATA, 0x8);
+RS3D_CHECK_OFFSET(SEQ_MTRACK_DATA, time, 0x0);
+RS3D_CHECK_OFFSET(SEQ_MTRACK_DATA, bpm, 0x4);
+
+struct SEQ_NOTE {
+    SEQ_NOTE *next;   /* 0x0 */
+    SEQ_NOTE *prev;   /* 0x4 */
+    uint vid;   /* 0x8 */
+    int endTime;   /* 0xc */
+    uint timeFrac;   /* 0x10 */
+    int time;   /* 0x14 */
+};
+RS3D_CHECK_SIZE(SEQ_NOTE, 0x18);
+RS3D_CHECK_OFFSET(SEQ_NOTE, next, 0x0);
+RS3D_CHECK_OFFSET(SEQ_NOTE, prev, 0x4);
+RS3D_CHECK_OFFSET(SEQ_NOTE, vid, 0x8);
+RS3D_CHECK_OFFSET(SEQ_NOTE, endTime, 0xc);
+RS3D_CHECK_OFFSET(SEQ_NOTE, timeFrac, 0x10);
+RS3D_CHECK_OFFSET(SEQ_NOTE, time, 0x14);
+
+struct SEQ_NOTE_DATA {
+    uint time;   /* 0x0 */
+    ushort length;   /* 0x4 */
+    uchar key;   /* 0x6 */
+    uchar velocity;   /* 0x7 */
+};
+RS3D_CHECK_SIZE(SEQ_NOTE_DATA, 0x8);
+RS3D_CHECK_OFFSET(SEQ_NOTE_DATA, time, 0x0);
+RS3D_CHECK_OFFSET(SEQ_NOTE_DATA, length, 0x4);
+RS3D_CHECK_OFFSET(SEQ_NOTE_DATA, key, 0x6);
+RS3D_CHECK_OFFSET(SEQ_NOTE_DATA, velocity, 0x7);
+
+struct SEQ_PAGE {
+    ushort macro;   /* 0x0 */
+    byte prio;   /* 0x2 */
+    byte maxVoices;   /* 0x3 */
+    byte midi;   /* 0x4 */
+    byte index;   /* 0x5 */
+    unsigned char _gap_0x6[2];
+};
+RS3D_CHECK_SIZE(SEQ_PAGE, 0x8);
+RS3D_CHECK_OFFSET(SEQ_PAGE, macro, 0x0);
+RS3D_CHECK_OFFSET(SEQ_PAGE, prio, 0x2);
+RS3D_CHECK_OFFSET(SEQ_PAGE, maxVoices, 0x3);
+RS3D_CHECK_OFFSET(SEQ_PAGE, midi, 0x4);
+RS3D_CHECK_OFFSET(SEQ_PAGE, index, 0x5);
+
+struct SEQ_PATTERN {
+    uint headerLen;   /* 0x0 */
+    uint pitchBend;   /* 0x4 */
+    uint modulation;   /* 0x8 */
+    SEQ_NOTE_DATA noteData[1];   /* 0xc */
+};
+RS3D_CHECK_SIZE(SEQ_PATTERN, 0x14);
+RS3D_CHECK_OFFSET(SEQ_PATTERN, headerLen, 0x0);
+RS3D_CHECK_OFFSET(SEQ_PATTERN, pitchBend, 0x4);
+RS3D_CHECK_OFFSET(SEQ_PATTERN, modulation, 0x8);
+RS3D_CHECK_OFFSET(SEQ_PATTERN, noteData, 0xc);
+
+struct SEQ_TENTRY_ADD {
+    sbyte transpose;   /* 0x0 */
+    sbyte velocityAdd;   /* 0x1 */
+};
+RS3D_CHECK_SIZE(SEQ_TENTRY_ADD, 0x2);
+RS3D_CHECK_OFFSET(SEQ_TENTRY_ADD, transpose, 0x0);
+RS3D_CHECK_OFFSET(SEQ_TENTRY_ADD, velocityAdd, 0x1);
+
+union SEQ_TENTRY_ARG {
+    ushort loopEntry;
+    SEQ_TENTRY_ADD add;
+};
+RS3D_CHECK_SIZE(SEQ_TENTRY_ARG, 0x2);
+
+struct SEQ_TENTRY {
+    uint time;   /* 0x0 */
+    uchar prgChange;   /* 0x4 */
+    uchar volume;   /* 0x5 */
+    uchar res[2];   /* 0x6 */
+    ushort pattern;   /* 0x8 */
+    SEQ_TENTRY_ARG arg;   /* 0xa */
+};
+RS3D_CHECK_SIZE(SEQ_TENTRY, 0xc);
+RS3D_CHECK_OFFSET(SEQ_TENTRY, time, 0x0);
+RS3D_CHECK_OFFSET(SEQ_TENTRY, prgChange, 0x4);
+RS3D_CHECK_OFFSET(SEQ_TENTRY, volume, 0x5);
+RS3D_CHECK_OFFSET(SEQ_TENTRY, res, 0x6);
+RS3D_CHECK_OFFSET(SEQ_TENTRY, pattern, 0x8);
+RS3D_CHECK_OFFSET(SEQ_TENTRY, arg, 0xa);
 
 struct SFX_DETACH_END_MSG {
     ushort id;   /* 0x0 */
@@ -8006,38 +9073,6 @@ RS3D_CHECK_OFFSET(SMOKE_NEW_MSG, pos, 0x0);
 RS3D_CHECK_OFFSET(SMOKE_NEW_MSG, size, 0x4);
 RS3D_CHECK_OFFSET(SMOKE_NEW_MSG, color, 0x8);
 
-struct SND_CROSSFADE {
-    uint seqId;   /* 0x0 */
-    ushort fadeOutTime;   /* 0x4 */
-    unsigned char _gap_0x6[2];
-    uint newSeqId;   /* 0x8 */
-    ushort fadeInTime;   /* 0xc */
-    unsigned char _gap_0xe[2];
-    void *arrfile;   /* 0x10 */
-    ushort sgid;   /* 0x14 */
-    ushort sid;   /* 0x16 */
-    uchar volume;   /* 0x18 */
-    unsigned char _gap_0x19[3];
-    uint mask1;   /* 0x1c */
-    uint mask2;   /* 0x20 */
-    ushort speed;   /* 0x24 */
-    byte flags;   /* 0x26 */
-    unsigned char _gap_0x27[1];
-};
-RS3D_CHECK_SIZE(SND_CROSSFADE, 0x28);
-RS3D_CHECK_OFFSET(SND_CROSSFADE, seqId, 0x0);
-RS3D_CHECK_OFFSET(SND_CROSSFADE, fadeOutTime, 0x4);
-RS3D_CHECK_OFFSET(SND_CROSSFADE, newSeqId, 0x8);
-RS3D_CHECK_OFFSET(SND_CROSSFADE, fadeInTime, 0xc);
-RS3D_CHECK_OFFSET(SND_CROSSFADE, arrfile, 0x10);
-RS3D_CHECK_OFFSET(SND_CROSSFADE, sgid, 0x14);
-RS3D_CHECK_OFFSET(SND_CROSSFADE, sid, 0x16);
-RS3D_CHECK_OFFSET(SND_CROSSFADE, volume, 0x18);
-RS3D_CHECK_OFFSET(SND_CROSSFADE, mask1, 0x1c);
-RS3D_CHECK_OFFSET(SND_CROSSFADE, mask2, 0x20);
-RS3D_CHECK_OFFSET(SND_CROSSFADE, speed, 0x24);
-RS3D_CHECK_OFFSET(SND_CROSSFADE, flags, 0x26);
-
 struct SND_LISTENER {
     SND_LISTENER *next;   /* 0x0 */
     SND_LISTENER *prev;   /* 0x4 */
@@ -8068,6 +9103,21 @@ RS3D_CHECK_OFFSET(SND_LISTENER, surround_dis_back, 0x7c);
 RS3D_CHECK_OFFSET(SND_LISTENER, soundspeed, 0x80);
 RS3D_CHECK_OFFSET(SND_LISTENER, vol, 0x84);
 
+struct SND_PLAYBACKINFO {
+    uint frq;   /* 0x0 */
+    byte stereo;   /* 0x4 */
+    byte bits;   /* 0x5 */
+    char devname[256];   /* 0x6 */
+    char version_text[256];   /* 0x106 */
+    unsigned char _gap_0x206[2];
+};
+RS3D_CHECK_SIZE(SND_PLAYBACKINFO, 0x208);
+RS3D_CHECK_OFFSET(SND_PLAYBACKINFO, frq, 0x0);
+RS3D_CHECK_OFFSET(SND_PLAYBACKINFO, stereo, 0x4);
+RS3D_CHECK_OFFSET(SND_PLAYBACKINFO, bits, 0x5);
+RS3D_CHECK_OFFSET(SND_PLAYBACKINFO, devname, 0x6);
+RS3D_CHECK_OFFSET(SND_PLAYBACKINFO, version_text, 0x106);
+
 struct SND_PLAYPARA {
     uint flags;   /* 0x0 */
     uint mask1;   /* 0x4 */
@@ -8078,7 +9128,7 @@ struct SND_PLAYPARA {
     unsigned char _gap_0x11[1];
     byte trackVolGroupCount;   /* 0x12 */
     unsigned char _gap_0x13[1];
-    byte *trackVolGroups;   /* 0x14 */
+    SND_SEQVOLDEF *trackVolGroups;   /* 0x14 */
     byte volGroupCount;   /* 0x18 */
     unsigned char _gap_0x19[3];
     byte *volGroups;   /* 0x1c */
@@ -8113,6 +9163,18 @@ RS3D_CHECK_OFFSET(SND_REVERB, ref_num, 0x1a);
 RS3D_CHECK_OFFSET(SND_REVERB, fb_vol, 0x1b);
 RS3D_CHECK_OFFSET(SND_REVERB, filter, 0x1c);
 RS3D_CHECK_OFFSET(SND_REVERB, filter_coef, 0x1e);
+
+struct SND_SEQVOLDEF {
+    byte track;   /* 0x0 */
+    byte volGroup;   /* 0x1 */
+};
+RS3D_CHECK_SIZE(SND_SEQVOLDEF, 0x2);
+RS3D_CHECK_OFFSET(SND_SEQVOLDEF, track, 0x0);
+RS3D_CHECK_OFFSET(SND_SEQVOLDEF, volGroup, 0x1);
+
+typedef bool __fastcall SND_STREAM_UPDATE_CALLBACK_fn(short *buffer1, uint len1, short *buffer2, uint len2, uint user);
+
+typedef SND_STREAM_UPDATE_CALLBACK_fn *SND_STREAM_UPDATE_CALLBACK;
 
 struct SOUNDBOX_OBJECT_VARS {
     undefined4 field_0x0;   /* 0x0 */
@@ -8230,6 +9292,223 @@ RS3D_CHECK_OFFSET(START_LIST, yPan, 0xc);
 RS3D_CHECK_OFFSET(START_LIST, zPan, 0x10);
 RS3D_CHECK_OFFSET(START_LIST, pitch, 0x14);
 RS3D_CHECK_OFFSET(START_LIST, em, 0x18);
+
+struct STREAM_INFO {
+    byte state;   /* 0x0 */
+    unsigned char _gap_0x1[3];
+    SND_STREAM_UPDATE_CALLBACK updateFunction;   /* 0x4 */
+    short *buffer;   /* 0x8 */
+    uint size;   /* 0xc */
+    uint last;   /* 0x10 */
+    uint user;   /* 0x14 */
+};
+RS3D_CHECK_SIZE(STREAM_INFO, 0x18);
+RS3D_CHECK_OFFSET(STREAM_INFO, state, 0x0);
+RS3D_CHECK_OFFSET(STREAM_INFO, updateFunction, 0x4);
+RS3D_CHECK_OFFSET(STREAM_INFO, buffer, 0x8);
+RS3D_CHECK_OFFSET(STREAM_INFO, size, 0xc);
+RS3D_CHECK_OFFSET(STREAM_INFO, last, 0x10);
+RS3D_CHECK_OFFSET(STREAM_INFO, user, 0x14);
+
+struct SYNTHMasterFader {
+    int volume;   /* 0x0 */
+    int target;   /* 0x4 */
+    int delta;   /* 0x8 */
+    int time;   /* 0xc */
+    uint seqId;   /* 0x10 */
+    byte type;   /* 0x14 */
+    byte seqMode;   /* 0x15 */
+    unsigned char _gap_0x16[2];
+    int pauseVolume;   /* 0x18 */
+    int pauseTarget;   /* 0x1c */
+    int pauseDelta;   /* 0x20 */
+    int pauseTime;   /* 0x24 */
+};
+RS3D_CHECK_SIZE(SYNTHMasterFader, 0x28);
+RS3D_CHECK_OFFSET(SYNTHMasterFader, volume, 0x0);
+RS3D_CHECK_OFFSET(SYNTHMasterFader, target, 0x4);
+RS3D_CHECK_OFFSET(SYNTHMasterFader, delta, 0x8);
+RS3D_CHECK_OFFSET(SYNTHMasterFader, time, 0xc);
+RS3D_CHECK_OFFSET(SYNTHMasterFader, seqId, 0x10);
+RS3D_CHECK_OFFSET(SYNTHMasterFader, type, 0x14);
+RS3D_CHECK_OFFSET(SYNTHMasterFader, seqMode, 0x15);
+RS3D_CHECK_OFFSET(SYNTHMasterFader, pauseVolume, 0x18);
+RS3D_CHECK_OFFSET(SYNTHMasterFader, pauseTarget, 0x1c);
+RS3D_CHECK_OFFSET(SYNTHMasterFader, pauseDelta, 0x20);
+RS3D_CHECK_OFFSET(SYNTHMasterFader, pauseTime, 0x24);
+
+struct SYNTH_LFO {
+    uint time;   /* 0x0 */
+    uint period;   /* 0x4 */
+    short value;   /* 0x8 */
+    unsigned char _gap_0xa[2];
+};
+RS3D_CHECK_SIZE(SYNTH_LFO, 0xc);
+RS3D_CHECK_OFFSET(SYNTH_LFO, time, 0x0);
+RS3D_CHECK_OFFSET(SYNTH_LFO, period, 0x4);
+RS3D_CHECK_OFFSET(SYNTH_LFO, value, 0x8);
+
+struct SYNTH_VOICE_SETUP {
+    byte vol;   /* 0x0 */
+    byte pan;   /* 0x1 */
+    byte midi;   /* 0x2 */
+    byte midiSet;   /* 0x3 */
+    byte track;   /* 0x4 */
+};
+RS3D_CHECK_SIZE(SYNTH_VOICE_SETUP, 0x5);
+RS3D_CHECK_OFFSET(SYNTH_VOICE_SETUP, vol, 0x0);
+RS3D_CHECK_OFFSET(SYNTH_VOICE_SETUP, pan, 0x1);
+RS3D_CHECK_OFFSET(SYNTH_VOICE_SETUP, midi, 0x2);
+RS3D_CHECK_OFFSET(SYNTH_VOICE_SETUP, midiSet, 0x3);
+RS3D_CHECK_OFFSET(SYNTH_VOICE_SETUP, track, 0x4);
+
+struct SYNTH_VOICE {
+    MSTEP *addr;   /* 0x0 */
+    MSTEP *curAddr;   /* 0x4 */
+    CALLSTACK callStack;   /* 0x8 */
+    uint child;   /* 0x10 */
+    uint parent;   /* 0x14 */
+    VID_LIST *vidList;   /* 0x18 */
+    MSTEP *trapEventAddr;   /* 0x1c */
+    MSTEP *trapEventCurAddr;   /* 0x20 */
+    uint cFlags;   /* 0x24 */
+    uint age;   /* 0x28 */
+    ushort ageSpeed;   /* 0x2c */
+    byte prio;   /* 0x2e */
+    byte track;   /* 0x2f */
+    uint volume;   /* 0x30 */
+    uint orgVolume;   /* 0x34 */
+    uint panning;   /* 0x38 */
+    int panDelta;   /* 0x3c */
+    int wait;   /* 0x40 */
+    int sweepOff[2];   /* 0x44 */
+    byte sweepNum[2];   /* 0x4c */
+    byte midi;   /* 0x4e */
+    byte midiSet;   /* 0x4f */
+    byte fxFlag;   /* 0x50 */
+    unsigned char _gap_0x51[1];
+    ushort orgNote;   /* 0x52 */
+    ushort curNote;   /* 0x54 */
+    SYNTH_VOICE_SETUP setup;   /* 0x56 */
+    unsigned char _gap_0x5b[1];
+    void *sAddr;   /* 0x5c */
+    uint sInfo;   /* 0x60 */
+    uint id;   /* 0x64 */
+    ushort macroId;   /* 0x68 */
+    unsigned char _gap_0x6a[2];
+    ushort loop;   /* 0x6c */
+    byte pbLowerKeyRange;   /* 0x6e */
+    byte pbUpperKeyRange;   /* 0x6f */
+    uint curPitch;   /* 0x70 */
+    uint vibCurTime;   /* 0x74 */
+    uint vibPeriod;   /* 0x78 */
+    int vibCurOffset;   /* 0x7c */
+    byte vibKeyRange;   /* 0x80 */
+    byte vibCentRange;   /* 0x81 */
+    unsigned char _gap_0x82[2];
+    int sweepAdd[2];   /* 0x84 */
+    int envDelta;   /* 0x8c */
+    uint envTarget;   /* 0x90 */
+    uint portTime;   /* 0x94 */
+    uint portDuration;   /* 0x98 */
+    uint portCurPitch;   /* 0x9c */
+    byte portType;   /* 0xa0 */
+    unsigned char _gap_0xa1[3];
+    uint panTime;   /* 0xa4 */
+    uint panTarget;   /* 0xa8 */
+    byte sweepCnt[2];   /* 0xac */
+    unsigned char _gap_0xae[2];
+    uint envTime;   /* 0xb0 */
+    ushort pbLast;   /* 0xb4 */
+    ushort allocId;   /* 0xb6 */
+    unsigned char _gap_0xb8[1];
+    byte block;   /* 0xb9 */
+    byte vGroup;   /* 0xba */
+    byte setupVGroup;   /* 0xbb */
+    sbyte curDetune;   /* 0xbc */
+    byte lastNote;   /* 0xbd */
+    ushort curOutputVolume;   /* 0xbe */
+    CTRL_DEST inpVolume;   /* 0xc0 */
+    CTRL_DEST inpPanning;   /* 0xd2 */
+    CTRL_DEST inpSurroundPanning;   /* 0xe4 */
+    CTRL_DEST inpPitchBend;   /* 0xf6 */
+    CTRL_DEST inpDoppler;   /* 0x108 */
+    CTRL_DEST inpModulation;   /* 0x11a */
+    CTRL_DEST inpPedal;   /* 0x12c */
+    CTRL_DEST inpPortamento;   /* 0x13e */
+    CTRL_DEST inpReverb;   /* 0x150 */
+    unsigned char _gap_0x162[2];
+    SYNTH_LFO lfo[2];   /* 0x164 */
+};
+RS3D_CHECK_SIZE(SYNTH_VOICE, 0x17c);
+RS3D_CHECK_OFFSET(SYNTH_VOICE, addr, 0x0);
+RS3D_CHECK_OFFSET(SYNTH_VOICE, curAddr, 0x4);
+RS3D_CHECK_OFFSET(SYNTH_VOICE, callStack, 0x8);
+RS3D_CHECK_OFFSET(SYNTH_VOICE, child, 0x10);
+RS3D_CHECK_OFFSET(SYNTH_VOICE, parent, 0x14);
+RS3D_CHECK_OFFSET(SYNTH_VOICE, vidList, 0x18);
+RS3D_CHECK_OFFSET(SYNTH_VOICE, trapEventAddr, 0x1c);
+RS3D_CHECK_OFFSET(SYNTH_VOICE, trapEventCurAddr, 0x20);
+RS3D_CHECK_OFFSET(SYNTH_VOICE, cFlags, 0x24);
+RS3D_CHECK_OFFSET(SYNTH_VOICE, age, 0x28);
+RS3D_CHECK_OFFSET(SYNTH_VOICE, ageSpeed, 0x2c);
+RS3D_CHECK_OFFSET(SYNTH_VOICE, prio, 0x2e);
+RS3D_CHECK_OFFSET(SYNTH_VOICE, track, 0x2f);
+RS3D_CHECK_OFFSET(SYNTH_VOICE, volume, 0x30);
+RS3D_CHECK_OFFSET(SYNTH_VOICE, orgVolume, 0x34);
+RS3D_CHECK_OFFSET(SYNTH_VOICE, panning, 0x38);
+RS3D_CHECK_OFFSET(SYNTH_VOICE, panDelta, 0x3c);
+RS3D_CHECK_OFFSET(SYNTH_VOICE, wait, 0x40);
+RS3D_CHECK_OFFSET(SYNTH_VOICE, sweepOff, 0x44);
+RS3D_CHECK_OFFSET(SYNTH_VOICE, sweepNum, 0x4c);
+RS3D_CHECK_OFFSET(SYNTH_VOICE, midi, 0x4e);
+RS3D_CHECK_OFFSET(SYNTH_VOICE, midiSet, 0x4f);
+RS3D_CHECK_OFFSET(SYNTH_VOICE, fxFlag, 0x50);
+RS3D_CHECK_OFFSET(SYNTH_VOICE, orgNote, 0x52);
+RS3D_CHECK_OFFSET(SYNTH_VOICE, curNote, 0x54);
+RS3D_CHECK_OFFSET(SYNTH_VOICE, setup, 0x56);
+RS3D_CHECK_OFFSET(SYNTH_VOICE, sAddr, 0x5c);
+RS3D_CHECK_OFFSET(SYNTH_VOICE, sInfo, 0x60);
+RS3D_CHECK_OFFSET(SYNTH_VOICE, id, 0x64);
+RS3D_CHECK_OFFSET(SYNTH_VOICE, macroId, 0x68);
+RS3D_CHECK_OFFSET(SYNTH_VOICE, loop, 0x6c);
+RS3D_CHECK_OFFSET(SYNTH_VOICE, pbLowerKeyRange, 0x6e);
+RS3D_CHECK_OFFSET(SYNTH_VOICE, pbUpperKeyRange, 0x6f);
+RS3D_CHECK_OFFSET(SYNTH_VOICE, curPitch, 0x70);
+RS3D_CHECK_OFFSET(SYNTH_VOICE, vibCurTime, 0x74);
+RS3D_CHECK_OFFSET(SYNTH_VOICE, vibPeriod, 0x78);
+RS3D_CHECK_OFFSET(SYNTH_VOICE, vibCurOffset, 0x7c);
+RS3D_CHECK_OFFSET(SYNTH_VOICE, vibKeyRange, 0x80);
+RS3D_CHECK_OFFSET(SYNTH_VOICE, vibCentRange, 0x81);
+RS3D_CHECK_OFFSET(SYNTH_VOICE, sweepAdd, 0x84);
+RS3D_CHECK_OFFSET(SYNTH_VOICE, envDelta, 0x8c);
+RS3D_CHECK_OFFSET(SYNTH_VOICE, envTarget, 0x90);
+RS3D_CHECK_OFFSET(SYNTH_VOICE, portTime, 0x94);
+RS3D_CHECK_OFFSET(SYNTH_VOICE, portDuration, 0x98);
+RS3D_CHECK_OFFSET(SYNTH_VOICE, portCurPitch, 0x9c);
+RS3D_CHECK_OFFSET(SYNTH_VOICE, portType, 0xa0);
+RS3D_CHECK_OFFSET(SYNTH_VOICE, panTime, 0xa4);
+RS3D_CHECK_OFFSET(SYNTH_VOICE, panTarget, 0xa8);
+RS3D_CHECK_OFFSET(SYNTH_VOICE, sweepCnt, 0xac);
+RS3D_CHECK_OFFSET(SYNTH_VOICE, envTime, 0xb0);
+RS3D_CHECK_OFFSET(SYNTH_VOICE, pbLast, 0xb4);
+RS3D_CHECK_OFFSET(SYNTH_VOICE, allocId, 0xb6);
+RS3D_CHECK_OFFSET(SYNTH_VOICE, block, 0xb9);
+RS3D_CHECK_OFFSET(SYNTH_VOICE, vGroup, 0xba);
+RS3D_CHECK_OFFSET(SYNTH_VOICE, setupVGroup, 0xbb);
+RS3D_CHECK_OFFSET(SYNTH_VOICE, curDetune, 0xbc);
+RS3D_CHECK_OFFSET(SYNTH_VOICE, lastNote, 0xbd);
+RS3D_CHECK_OFFSET(SYNTH_VOICE, curOutputVolume, 0xbe);
+RS3D_CHECK_OFFSET(SYNTH_VOICE, inpVolume, 0xc0);
+RS3D_CHECK_OFFSET(SYNTH_VOICE, inpPanning, 0xd2);
+RS3D_CHECK_OFFSET(SYNTH_VOICE, inpSurroundPanning, 0xe4);
+RS3D_CHECK_OFFSET(SYNTH_VOICE, inpPitchBend, 0xf6);
+RS3D_CHECK_OFFSET(SYNTH_VOICE, inpDoppler, 0x108);
+RS3D_CHECK_OFFSET(SYNTH_VOICE, inpModulation, 0x11a);
+RS3D_CHECK_OFFSET(SYNTH_VOICE, inpPedal, 0x12c);
+RS3D_CHECK_OFFSET(SYNTH_VOICE, inpPortamento, 0x13e);
+RS3D_CHECK_OFFSET(SYNTH_VOICE, inpReverb, 0x150);
+RS3D_CHECK_OFFSET(SYNTH_VOICE, lfo, 0x164);
 
 typedef _SYSTEMTIME SYSTEMTIME;
 
@@ -8683,6 +9962,18 @@ RS3D_CHECK_OFFSET(TROOPER_OBJECT_VARS, OutOfRangeCount, 0x67);
 RS3D_CHECK_OFFSET(TROOPER_OBJECT_VARS, TargetTimer, 0x68);
 
 typedef uint UINT_PTR;
+
+struct VID_LIST {
+    VID_LIST *next;   /* 0x0 */
+    VID_LIST *prev;   /* 0x4 */
+    uint vid;   /* 0x8 */
+    uint voice;   /* 0xc */
+};
+RS3D_CHECK_SIZE(VID_LIST, 0x10);
+RS3D_CHECK_OFFSET(VID_LIST, next, 0x0);
+RS3D_CHECK_OFFSET(VID_LIST, prev, 0x4);
+RS3D_CHECK_OFFSET(VID_LIST, vid, 0x8);
+RS3D_CHECK_OFFSET(VID_LIST, voice, 0xc);
 
 struct VWING_VARS {
     int player;   /* 0x0 */
@@ -10679,6 +11970,94 @@ RS3D_CHECK_OFFSET(_DIOBJECTDATAFORMAT, pguid, 0x0);
 RS3D_CHECK_OFFSET(_DIOBJECTDATAFORMAT, dwOfs, 0x4);
 RS3D_CHECK_OFFSET(_DIOBJECTDATAFORMAT, dwType, 0x8);
 RS3D_CHECK_OFFSET(_DIOBJECTDATAFORMAT, dwFlags, 0xc);
+
+struct _DSBCAPS {
+    DWORD dwSize;   /* 0x0 */
+    DWORD dwFlags;   /* 0x4 */
+    DWORD dwBufferBytes;   /* 0x8 */
+    DWORD dwUnlockTransferRate;   /* 0xc */
+    DWORD dwPlayCpuOverhead;   /* 0x10 */
+};
+RS3D_CHECK_SIZE(_DSBCAPS, 0x14);
+RS3D_CHECK_OFFSET(_DSBCAPS, dwSize, 0x0);
+RS3D_CHECK_OFFSET(_DSBCAPS, dwFlags, 0x4);
+RS3D_CHECK_OFFSET(_DSBCAPS, dwBufferBytes, 0x8);
+RS3D_CHECK_OFFSET(_DSBCAPS, dwUnlockTransferRate, 0xc);
+RS3D_CHECK_OFFSET(_DSBCAPS, dwPlayCpuOverhead, 0x10);
+
+struct _DSBPOSITIONNOTIFY {
+    DWORD dwOffset;   /* 0x0 */
+    HANDLE hEventNotify;   /* 0x4 */
+};
+RS3D_CHECK_SIZE(_DSBPOSITIONNOTIFY, 0x8);
+RS3D_CHECK_OFFSET(_DSBPOSITIONNOTIFY, dwOffset, 0x0);
+RS3D_CHECK_OFFSET(_DSBPOSITIONNOTIFY, hEventNotify, 0x4);
+
+struct _DSBUFFERDESC {
+    DWORD dwSize;   /* 0x0 */
+    DWORD dwFlags;   /* 0x4 */
+    DWORD dwBufferBytes;   /* 0x8 */
+    DWORD dwReserved;   /* 0xc */
+    LPWAVEFORMATEX lpwfxFormat;   /* 0x10 */
+};
+RS3D_CHECK_SIZE(_DSBUFFERDESC, 0x14);
+RS3D_CHECK_OFFSET(_DSBUFFERDESC, dwSize, 0x0);
+RS3D_CHECK_OFFSET(_DSBUFFERDESC, dwFlags, 0x4);
+RS3D_CHECK_OFFSET(_DSBUFFERDESC, dwBufferBytes, 0x8);
+RS3D_CHECK_OFFSET(_DSBUFFERDESC, dwReserved, 0xc);
+RS3D_CHECK_OFFSET(_DSBUFFERDESC, lpwfxFormat, 0x10);
+
+struct _DSCAPS {
+    DWORD dwSize;   /* 0x0 */
+    DWORD dwFlags;   /* 0x4 */
+    DWORD dwMinSecondarySampleRate;   /* 0x8 */
+    DWORD dwMaxSecondarySampleRate;   /* 0xc */
+    DWORD dwPrimaryBuffers;   /* 0x10 */
+    DWORD dwMaxHwMixingAllBuffers;   /* 0x14 */
+    DWORD dwMaxHwMixingStaticBuffers;   /* 0x18 */
+    DWORD dwMaxHwMixingStreamingBuffers;   /* 0x1c */
+    DWORD dwFreeHwMixingAllBuffers;   /* 0x20 */
+    DWORD dwFreeHwMixingStaticBuffers;   /* 0x24 */
+    DWORD dwFreeHwMixingStreamingBuffers;   /* 0x28 */
+    DWORD dwMaxHw3DAllBuffers;   /* 0x2c */
+    DWORD dwMaxHw3DStaticBuffers;   /* 0x30 */
+    DWORD dwMaxHw3DStreamingBuffers;   /* 0x34 */
+    DWORD dwFreeHw3DAllBuffers;   /* 0x38 */
+    DWORD dwFreeHw3DStaticBuffers;   /* 0x3c */
+    DWORD dwFreeHw3DStreamingBuffers;   /* 0x40 */
+    DWORD dwTotalHwMemBytes;   /* 0x44 */
+    DWORD dwFreeHwMemBytes;   /* 0x48 */
+    DWORD dwMaxContigFreeHwMemBytes;   /* 0x4c */
+    DWORD dwUnlockTransferRateHwBuffers;   /* 0x50 */
+    DWORD dwPlayCpuOverheadSwBuffers;   /* 0x54 */
+    DWORD dwReserved1;   /* 0x58 */
+    DWORD dwReserved2;   /* 0x5c */
+};
+RS3D_CHECK_SIZE(_DSCAPS, 0x60);
+RS3D_CHECK_OFFSET(_DSCAPS, dwSize, 0x0);
+RS3D_CHECK_OFFSET(_DSCAPS, dwFlags, 0x4);
+RS3D_CHECK_OFFSET(_DSCAPS, dwMinSecondarySampleRate, 0x8);
+RS3D_CHECK_OFFSET(_DSCAPS, dwMaxSecondarySampleRate, 0xc);
+RS3D_CHECK_OFFSET(_DSCAPS, dwPrimaryBuffers, 0x10);
+RS3D_CHECK_OFFSET(_DSCAPS, dwMaxHwMixingAllBuffers, 0x14);
+RS3D_CHECK_OFFSET(_DSCAPS, dwMaxHwMixingStaticBuffers, 0x18);
+RS3D_CHECK_OFFSET(_DSCAPS, dwMaxHwMixingStreamingBuffers, 0x1c);
+RS3D_CHECK_OFFSET(_DSCAPS, dwFreeHwMixingAllBuffers, 0x20);
+RS3D_CHECK_OFFSET(_DSCAPS, dwFreeHwMixingStaticBuffers, 0x24);
+RS3D_CHECK_OFFSET(_DSCAPS, dwFreeHwMixingStreamingBuffers, 0x28);
+RS3D_CHECK_OFFSET(_DSCAPS, dwMaxHw3DAllBuffers, 0x2c);
+RS3D_CHECK_OFFSET(_DSCAPS, dwMaxHw3DStaticBuffers, 0x30);
+RS3D_CHECK_OFFSET(_DSCAPS, dwMaxHw3DStreamingBuffers, 0x34);
+RS3D_CHECK_OFFSET(_DSCAPS, dwFreeHw3DAllBuffers, 0x38);
+RS3D_CHECK_OFFSET(_DSCAPS, dwFreeHw3DStaticBuffers, 0x3c);
+RS3D_CHECK_OFFSET(_DSCAPS, dwFreeHw3DStreamingBuffers, 0x40);
+RS3D_CHECK_OFFSET(_DSCAPS, dwTotalHwMemBytes, 0x44);
+RS3D_CHECK_OFFSET(_DSCAPS, dwFreeHwMemBytes, 0x48);
+RS3D_CHECK_OFFSET(_DSCAPS, dwMaxContigFreeHwMemBytes, 0x4c);
+RS3D_CHECK_OFFSET(_DSCAPS, dwUnlockTransferRateHwBuffers, 0x50);
+RS3D_CHECK_OFFSET(_DSCAPS, dwPlayCpuOverheadSwBuffers, 0x54);
+RS3D_CHECK_OFFSET(_DSCAPS, dwReserved1, 0x58);
+RS3D_CHECK_OFFSET(_DSCAPS, dwReserved2, 0x5c);
 
 struct _FILETIME {
     DWORD dwLowDateTime;   /* 0x0 */
@@ -12985,6 +14364,10 @@ RS3D_CHECK_OFFSET(cutscene_wing_rot, StartTime, 0x8);
 RS3D_CHECK_OFFSET(cutscene_wing_rot, EndTime, 0xc);
 RS3D_CHECK_OFFSET(cutscene_wing_rot, Obj, 0x10);
 RS3D_CHECK_OFFSET(cutscene_wing_rot, Active, 0x12);
+
+typedef int __cdecl datacmp_fn(void *p1, void *p2);
+
+typedef datacmp_fn *datacmp;
 
 struct dbs_database {
     char path[268];   /* 0x0 */
@@ -22318,7 +23701,7 @@ struct stream_slot {
     byte prio;   /* 0x41c4 */
     unsigned char _gap_0x41c5[3];
     uint frq;   /* 0x41c8 */
-    int stid;   /* 0x41cc */
+    uint stid;   /* 0x41cc */
     short *buffer;   /* 0x41d0 */
     uint samples;   /* 0x41d4 */
     uint played_samples;   /* 0x41d8 */
@@ -22326,7 +23709,7 @@ struct stream_slot {
     byte stop_countdown;   /* 0x41e0 */
     byte fxvol;   /* 0x41e1 */
     unsigned char _gap_0x41e2[2];
-    int handle;   /* 0x41e4 */
+    uint handle;   /* 0x41e4 */
 };
 RS3D_CHECK_SIZE(stream_slot, 0x41e8);
 RS3D_CHECK_OFFSET(stream_slot, decoder, 0x0);
@@ -22954,6 +24337,26 @@ RS3D_CHECK_OFFSET(swe_text, cur_opacity, 0x374);
 RS3D_CHECK_OFFSET(swe_text, cur_hidden, 0x378);
 RS3D_CHECK_OFFSET(swe_text, cur_state, 0x37c);
 RS3D_CHECK_OFFSET(swe_text, text_bottom, 0x380);
+
+#pragma pack(push, 1)
+struct tWAVEFORMATEX {
+    WORD wFormatTag;   /* 0x0 */
+    WORD nChannels;   /* 0x2 */
+    DWORD nSamplesPerSec;   /* 0x4 */
+    DWORD nAvgBytesPerSec;   /* 0x8 */
+    WORD nBlockAlign;   /* 0xc */
+    WORD wBitsPerSample;   /* 0xe */
+    WORD cbSize;   /* 0x10 */
+};
+#pragma pack(pop)
+RS3D_CHECK_SIZE(tWAVEFORMATEX, 0x12);
+RS3D_CHECK_OFFSET(tWAVEFORMATEX, wFormatTag, 0x0);
+RS3D_CHECK_OFFSET(tWAVEFORMATEX, nChannels, 0x2);
+RS3D_CHECK_OFFSET(tWAVEFORMATEX, nSamplesPerSec, 0x4);
+RS3D_CHECK_OFFSET(tWAVEFORMATEX, nAvgBytesPerSec, 0x8);
+RS3D_CHECK_OFFSET(tWAVEFORMATEX, nBlockAlign, 0xc);
+RS3D_CHECK_OFFSET(tWAVEFORMATEX, wBitsPerSample, 0xe);
+RS3D_CHECK_OFFSET(tWAVEFORMATEX, cbSize, 0x10);
 
 struct tagDDDEVICEIDENTIFIER {
     char szDriver[512];   /* 0x0 */

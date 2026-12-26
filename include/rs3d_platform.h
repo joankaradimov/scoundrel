@@ -11,6 +11,8 @@ LSTATUS __stdcall RegSetValueExA(HKEY hKey, LPCSTR lpValueName, DWORD Reserved, 
 HRESULT __stdcall DirectDrawCreate(GUID *lpGUID, LPDIRECTDRAW *lplpDD, IUnknown *pUnkOuter);   /* DDRAW.DLL::DirectDrawCreate */
 HRESULT __stdcall DirectDrawEnumerateExA(LPDDENUMCALLBACKEXA lpCallback, LPVOID lpContext, DWORD dwFlags);   /* DDRAW.DLL::DirectDrawEnumerateExA */
 HRESULT __stdcall DirectInputCreateA(HINSTANCE hInst, DWORD dwVersion, LPDIRECTINPUTA *ppDI, LPUNKNOWN pUnkOuter);   /* DINPUT.DLL::DirectInputCreateA */
+HRESULT __stdcall DirectSoundCreate(LPCGUID lpGUID, LPDIRECTSOUND *ppDS, LPUNKNOWN pUnkOuter);   /* DSOUND.DLL::DirectSoundCreate */
+HRESULT __stdcall DirectSoundEnumerateA(LPDSENUMCALLBACKA lpCallback, LPVOID lpContext);   /* DSOUND.DLL::DirectSoundEnumerateA */
 HGDIOBJ __stdcall GetStockObject(int i);   /* GDI32.DLL::GetStockObject */
 BOOL __stdcall GetTextMetricsA(HDC hdc, LPTEXTMETRICA lptm);   /* GDI32.DLL::GetTextMetricsA */
 HGDIOBJ __stdcall SelectObject(HDC hdc, HGDIOBJ h);   /* GDI32.DLL::SelectObject */
@@ -51,6 +53,7 @@ BOOL __stdcall GlobalUnlock(HGLOBAL hMem);   /* KERNEL32.DLL::GlobalUnlock */
 void __stdcall InitializeCriticalSection(LPCRITICAL_SECTION lpCriticalSection);   /* KERNEL32.DLL::InitializeCriticalSection */
 void __stdcall LeaveCriticalSection(LPCRITICAL_SECTION lpCriticalSection);   /* KERNEL32.DLL::LeaveCriticalSection */
 HMODULE __stdcall LoadLibraryA(LPCSTR lpLibFileName);   /* KERNEL32.DLL::LoadLibraryA */
+BOOL __stdcall QueryPerformanceCounter(LARGE_INTEGER *lpPerformanceCount);   /* KERNEL32.DLL::QueryPerformanceCounter */
 BOOL __stdcall ReadFile(HANDLE hFile, LPVOID lpBuffer, DWORD nNumberOfBytesToRead, LPDWORD lpNumberOfBytesRead, LPOVERLAPPED lpOverlapped);   /* KERNEL32.DLL::ReadFile */
 BOOL __stdcall ReleaseMutex(HANDLE hMutex);   /* KERNEL32.DLL::ReleaseMutex */
 BOOL __stdcall ReleaseSemaphore(HANDLE hSemaphore, LONG lReleaseCount, LPLONG lpPreviousCount);   /* KERNEL32.DLL::ReleaseSemaphore */

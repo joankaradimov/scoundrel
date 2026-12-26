@@ -1,9 +1,9 @@
 # Star Wars: Rogue Squadron 3D, rewritten in C
 
-This is the complete source code of the game, rewritten from the original program `Rogue Squadron.EXE`. It has 332 modules
-with 3888 functions: 177,400 lines in 332 source files and 16,800 lines in 215 data files. It covers all of the game's own
-code: the game itself, its menus, the libraries its developers brought along (INSANE, HAL and GSYS), and the decoder for
-the speech.
+This is the complete source code of the game, rewritten from the original program `Rogue Squadron.EXE`. It has 352 modules
+with 4309 functions: 189,500 lines of code and 19,900 lines of data. It covers the game itself, its menus, the libraries its
+developers brought along (INSANE, HAL and GSYS), the sound system MusyX, and the player for the speech. Only two open-source
+libraries are not here; the build downloads them (see "What `lib/` is").
 
 The original source code was not available. Everything comes from the program file: its machine code, its texts and its
 data. Other versions of the game, the public headers of Windows, DirectX and Glide, and the public source code of the
@@ -27,10 +27,11 @@ The code and the data come from the original program, so keep this repository pr
 | `src/crazyBastard` | the game's side of the video player |
 | `src/INSANE` | the library for animation, bitmaps, files and windows |
 | `src/HAL` | the layer between the game and Windows: Direct3D and Glide, sound, input, files, memory |
-| `src/stream` | the decoder for the speech |
+| `src/musyx` | the sound system MusyX: music, sound effects, sounds with a place in the world, and the mixer |
+| `src/stream` | the player and the decoder for the speech |
 | `src/intrinsics.c` | six small functions that a modern compiler calls; the original compiler put their code directly where it was needed |
 | `include` | the headers for everything: types, functions and variables with their addresses in the original program, and the Windows functions the game uses |
-| `lib` | what the build needs for the libraries: two are copied out of your own copy of the game (see "What `lib/` is") |
+| `lib` | what the build needs for the two libraries from outside, and for the icon (see "What `lib/` is") |
 | `window` | a replacement for DirectDraw that shows the game in a window |
 | `proof.tsv` | one line per function: address and size in the original, name, file, and the result of the proof |
 
@@ -46,11 +47,11 @@ You need:
 
 - Visual Studio 2026 or 2022 with the C++ tools
 - CMake: 4.2 or newer for Visual Studio 2026, 3.21 or newer for Visual Studio 2022
-- your own copy of the original `Rogue Squadron.EXE`, version 1.2, from the CD or from GOG
+- your own copy of the original `Rogue Squadron.EXE`, from the CD or from GOG, if you want the programs to have its icon
 - an internet connection the first time: CMake downloads the source code of zlib and of the JPEG library (730 KB) and checks
   that the files are the right ones
 
-Run these two commands in this folder, with the path to your copy:
+Run these two commands in this folder, with the path to your copy. Without a copy, leave out `-DSCOUNDREL_ORIGINAL=...`:
 
 ```
 cmake --preset vs2026 -DSCOUNDREL_ORIGINAL="C:/Games/Rogue Squadron 3D/ROGUE/Rogue Squadron.EXE"
@@ -58,7 +59,7 @@ cmake --build --preset vs2026
 ```
 
 You get `scoundrel.exe`, and `scoundrel-window.exe` with its `dshim.dll`, in `build/Release`. The build only reads the original
-file and does not change it. If you leave out `SCOUNDREL_ORIGINAL`, the source files are compiled but no program is made.
+file and does not change it.
 
 There are two more presets. `vs2022` is for Visual Studio 2022. `ninja` is the fastest (about ten seconds), but you have to run
 it from the "x86 Native Tools" command prompt, and it puts the programs directly in `build`.
@@ -198,6 +199,9 @@ Each change has its own commit, and a comment marks every changed place in the s
 - **Jerking fighters:** enemy and allied fighters weave from side to side while they follow their path, and turn their nose the
   way they swerve. In the original, the nose jumps to the other side within one frame, at 30 frames per second about once a
   second and at higher rates many times a second. Now it swings over in about a third of a second.
+- **Mixing the sound:** the original mixes with MMX instructions, and without them in another way. MMX is out of date, and
+  today's compilers write fast code by themselves. Now the mixer is plain C, and the compiler may optimize that one file. It
+  gives the same values as the original. Mixing takes about one percent of the time of one processor core.
 - **C runtime:** the game now has that of Visual Studio, not the one of 1998. All functions that the game uses were called in
   both with the same values. Where that showed a difference that could matter to the game, `lib/runtime.c` keeps the old way.
 - **`IFORCE2.DLL` and `DINPUT.DLL`:** the original does not start without them. Now the game loads them when it needs them.
@@ -206,8 +210,8 @@ Each change has its own commit, and a comment marks every changed place in the s
 
 ## What the proof says
 
-The proof was made for the first commit in this repository. It does not cover the later commits; their messages say how each
-change was tested.
+The proof was made for the first commit in this repository, and for MusyX and the speech player when they were added. It does
+not cover the other commits; their messages say how each change was tested.
 
 **How it works:** each function was compiled with the options in `CMakeLists.txt` and the compiler of Visual Studio 2026 (19.52).
 A program then followed the compiled code and the original code step by step, for all possible values at once. A function counts
@@ -217,7 +221,7 @@ the same values to memory, and return the same result.
 The compiler of Visual Studio 2022 (19.44) produces the same code for every function except `score_HudHandler`. Its version of
 that function was not compared with the original.
 
-**The result:** 3883 of the 3888 functions are the same (1,485,331 of 1,489,142 bytes of code).
+**The result:** 3883 of the first 3888 functions are the same (1,485,331 of 1,489,142 bytes of code).
 
 The other 5 are not proven. Each has one small difference that the proof cannot handle, but that does not change what the function
 does. For each one, a copy of the source without that difference is proven to be the same:
@@ -235,10 +239,21 @@ does. For each one, a copy of the source without that difference is proven to be
   arrays, `part` and `path`, to calculate an address. The proof mistakes the result for an address inside one of them. In the
   copy that is proven, both arrays are in one struct.
 
-**A second test** works in a different way and has nothing in common with the proof except the code it looks at. It runs both
-versions of each function with the same made-up arguments, memory and call results, and compares what they do. It made 1.08
-million runs, which reached 99.0% of the original's instructions and 97.2% of its branch directions. 3835 functions never
-differed. The other 53 differed in a few runs, and only for these reasons:
+**MusyX and the speech player** have 421 functions, and 389 of them are the same (68,829 of 78,872 bytes). One, which asks
+the processor for MMX, was left out. The other 31 are not proven, because the proof does not know the instructions or the
+runtime functions that one side uses: MMX, some of the old floating-point instructions, and multiplying and shifting numbers
+of 64 bits. Each of them was read against the original by someone who did not write it.
+
+These functions were also run beside the original. A test program loads the original program's code, starts both MusyX
+versions with the game's own sound files, and gives them the same calls, chosen at random: all kinds of music, sound effects,
+moving sounds, streams, volumes and pitches. It then compares every value the two mix. In 400 runs with 32 hours of sound, no
+value and no result was different. The mixer was the one that the optimizer makes. The part that hands the sound to
+DirectSound was not in this test.
+
+**A second test** for the first 3888 functions works in a different way and has nothing in common with the proof except the
+code it looks at. It runs both versions of each function with the same made-up arguments, memory and call results, and
+compares what they do. It made 1.08 million runs, which reached 99.0% of the original's instructions and 97.2% of its branch
+directions. 3835 functions never differed. The other 53 differed in a few runs, and only for these reasons:
 
 - the function reads a variable that nothing has set
 - one version keeps a number in a register, and the other has rounded it
@@ -263,31 +278,26 @@ the variable that came next in the original.
 
 ## Names
 
-180 functions have a name that appears in a text of the original program, for example in an error message or a script command.
-15 have a name from another version of the game. 26 have no real name, because their code gives no hint (`FUN_00573d40`). All
-other function names are guesses based on what the code does, and so are most names of types, members and variables. A member
+180 functions have a name that appears in a text of the original program, for example in an error message or a script
+command. 15 have a name from another version of the game. 280 of the 400 functions of MusyX have the name they have in other
+games or in MusyX's published headers. 26 have no real name, because their code gives no hint (`FUN_00573d40`). All other
+function names are guesses based on what the code does, and so are most names of types, members and variables. A member
 called `field_0x5c` is one whose purpose is unknown.
 
 ## What `lib/` is
 
-The game also contains libraries that are not its own.
-
-Two of them are open source: zlib 1.0.9, and version 6b of the JPEG library. CMake downloads their published source code and
-compiles it. In the original they were changed to read through the game's own file functions, and `services.c` does the same
-from outside. The game comes with no file that needs either of them: its background pictures are JPEGs too, but the game has
-a decoder of its own for those. This software is based in part on the work of the Independent JPEG Group.
-
-The other two are the MusyX sound system and a speech library. The build copies their machine code, with the data that belongs
-to it, out of your own copy of the original program and links it in. It does the same with the icon and version information.
+The game also contains two open-source libraries: zlib 1.0.9, and version 6b of the JPEG library. CMake downloads their
+published source code and compiles it. In the original they were changed to read through the game's own file functions, and
+`services.c` does the same from outside. The game comes with no file that needs either of them: its background pictures are
+JPEGs too, but the game has a decoder of its own for those. This software is based in part on the work of the Independent JPEG
+Group.
 
 `lib/` contains:
 
-- one list for each of these parts, with addresses, names and checksums, but no bytes from the original
-- `cut.c`, a small program that copies the parts out; it stops if your program file is not the version the lists were made for
 - `services.c`, through which zlib and the JPEG library read the game's files
 - `runtime.c`, for what the game got from the C runtime of 1998 and would not get from today's: how a number that is too large
   for 32 bits is converted, and what new memory contains
 - `old_dlls.c`, which calls the functions of two DLLs that the Windows SDK no longer has import libraries for
+- `icon.c`, a small program that copies the icon and the version information out of your own copy of the original program
 
-**Do not pass on the finished programs or the files the build copies out of the original.** Both contain parts of the original
-game.
+**Do not pass on the finished programs.** They contain data from the original game, and its icon.

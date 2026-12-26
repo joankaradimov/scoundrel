@@ -3869,6 +3869,425 @@ LRESULT __stdcall shell_WindowProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lP
 ushort __fastcall shell_CreateWindow(char *title, short x, short y, short width, short height, ushort columns, ushort rows, bool autoscroll);   /* 0x58a3e0 */
 bool __cdecl shell_RegisterClass(void);   /* 0x58a540 */
 void __cdecl shell_DestroyWindows(void);   /* 0x58a5f0 */
+bool __fastcall sndUpdateEmitter(SND_EMITTER *em, float *pos, float *dir, uchar maxvol);   /* 0x58a620 */
+bool __fastcall sndCheckEmitter(SND_EMITTER *em);   /* 0x58a6b8 */
+uint __fastcall sndAddEmitter(SND_EMITTER *em, float *pos, float *dir, float max_dis, float, uint flags, ushort fxid, uchar maxvol, uchar minvol);   /* 0x58a6e3 */
+uint __fastcall AddEmitter(SND_EMITTER *em, float *pos, float *dir, float max_dis, float, uint flags, ushort fxid, uint groupid, uchar maxvol, uchar minvol);   /* 0x58a73b */
+void __fastcall CalcEmitter(SND_EMITTER *em, float *vol, float *doppler, float *xPan, float *yPan, float *zPan);   /* 0x58a8f8 */
+void __fastcall SetFXParameters(SND_EMITTER *em, float vol, float xPan, float yPan, float zPan, float doppler);   /* 0x58ac42; custom storage [['ECX'], ['stack:0x4'], ['stack:0x8'], ['stack:0xc'], ['stack:0x10'], ['stack:0x14']]: __fastcall here */
+byte __fastcall clip127(byte v);   /* 0x58ad18 */
+ushort __fastcall clip3FFF(uint v);   /* 0x58ad37 */
+uint __fastcall sndAddEmitterEx(SND_EMITTER *em, float *pos, float *dir, float max_dis, float, uint flags, ushort fxid, ushort groupid, uchar maxvol, uchar minvol);   /* 0x58ad55 */
+bool __fastcall sndRemoveEmitter(SND_EMITTER *em);   /* 0x58ada8 */
+void __fastcall EmitterShutdown(SND_EMITTER *em);   /* 0x58add6 */
+uint __fastcall sndEmitterVoiceID(SND_EMITTER *em);   /* 0x58ae40 */
+void __cdecl s3dKillAllEmitter(void);   /* 0x58ae85 */
+bool __fastcall sndUpdateListener(SND_LISTENER *li, float *pos, float *dir, float *heading, float *up, uchar vol);   /* 0x58aeb7 */
+void __fastcall MakeListenerMatrix(SND_LISTENER *li);   /* 0x58af82 */
+bool __fastcall sndAddListener(SND_LISTENER *li, float *pos, float *dir, float *heading, float *up, float front_sur, float back_sur, float soundspeed, uint flags, uchar vol);   /* 0x58b021 */
+bool __fastcall sndRemoveListener(SND_LISTENER *li);   /* 0x58b143 */
+void __cdecl s3dHandle(void);   /* 0x58b1a1 */
+void __cdecl ClearStartList(void);   /* 0x58b466 */
+void __fastcall AddRunningEmitter(SND_EMITTER *em, float vol);   /* 0x58b480; custom storage [['ECX'], ['stack:0x4']]: __fastcall here */
+bool __fastcall AddStartingEmitter(SND_EMITTER *em, float vol, float xPan, float yPan, float zPan, float pitch);   /* 0x58b5d7; custom storage [['ECX'], ['stack:0x4'], ['stack:0x8'], ['stack:0xc'], ['stack:0x10'], ['stack:0x14']]: __fastcall here */
+void __cdecl StartContinousEmitters(void);   /* 0x58b7b6 */
+void __cdecl s3dInit(void);   /* 0x58b971 */
+void __cdecl s3dExit(void);   /* 0x58b98a */
+void * __fastcall salMalloc(uint size);   /* 0x58b990 */
+void __fastcall salFree(void *ptr);   /* 0x58b9a7 */
+ushort __cdecl sndRand(void);   /* 0x58b9be */
+short __fastcall sndSin(ushort angle);   /* 0x58b9db */
+void __fastcall synthSetBpm(uint bpm, byte set);   /* 0x58ba8f */
+uint __fastcall synthGetTicksPerSecond(SYNTH_VOICE *svoice);   /* 0x58bad4 */
+void __fastcall inpSetMidiCtrl(byte ctrl, byte channel, byte set, byte value);   /* 0x58bb0f */
+void __fastcall inpSetMidiLastNote(byte midi, byte midiSet, byte key);   /* 0x58bb97 */
+byte __fastcall inpGetMidiLastNote(byte midi, byte midiSet);   /* 0x58bbeb */
+void __fastcall inpSetMidiPortState(byte midi, byte midiSet, byte state);   /* 0x58bc36 */
+byte __fastcall inpGetMidiPortState(byte midi, byte midiSet);   /* 0x58bc8a */
+void __fastcall inpResetMidiCtrl(byte midi, byte midiSet);   /* 0x58bcd5 */
+ushort __fastcall inpGetMidiCtrl(byte ctrl, byte channel, byte set);   /* 0x58be30 */
+void __fastcall inpInit(SYNTH_VOICE *svoice);   /* 0x58c191 */
+ushort __fastcall inpGetVolume(SYNTH_VOICE *svoice);   /* 0x58c316 */
+ushort __fastcall GetInputValue(SYNTH_VOICE *svoice, CTRL_DEST *inp);   /* 0x58c332 */
+ushort __fastcall inpGetPanning(SYNTH_VOICE *svoice);   /* 0x58c625 */
+ushort __fastcall inpGetSurPanning(SYNTH_VOICE *svoice);   /* 0x58c641 */
+ushort __fastcall inpGetPitchBend(SYNTH_VOICE *svoice);   /* 0x58c65d */
+ushort __fastcall inpGetDoppler(SYNTH_VOICE *svoice);   /* 0x58c679 */
+ushort __fastcall inpGetModulation(SYNTH_VOICE *svoice);   /* 0x58c695 */
+ushort __fastcall inpGetPedal(SYNTH_VOICE *svoice);   /* 0x58c6b1 */
+ushort __fastcall inpGetPortamento(SYNTH_VOICE *svoice);   /* 0x58c6cd */
+ushort __fastcall inpGetReverb(SYNTH_VOICE *svoice);   /* 0x58c6e9 */
+bool __fastcall dataInsertKeymap(ushort cid, KEYMAP *keymapdata);   /* 0x58c705 */
+bool __fastcall dataRemoveKeymap(ushort sid);   /* 0x58c83a */
+bool __fastcall dataInsertLayer(ushort cid, LAYER *layerdata, ushort size);   /* 0x58c8f2 */
+bool __fastcall dataRemoveLayer(ushort sid);   /* 0x58ca38 */
+bool __fastcall dataInsertCurve(ushort cid, void *curvedata);   /* 0x58caf0 */
+bool __fastcall dataRemoveCurve(ushort sid);   /* 0x58cc25 */
+bool __fastcall dataInsertSample(ushort sid, SAMPLE_HEADER *sdir, void *smp_data);   /* 0x58ccdd */
+bool __fastcall dataRemoveSample(ushort sid);   /* 0x58ce33 */
+bool __fastcall dataInsertFX(ushort fid, ushort sfxid, byte pan, byte vol, byte prio, byte maxVoices, byte attr);   /* 0x58cef5 */
+bool __fastcall dataRemoveFX(ushort fid);   /* 0x58d092 */
+bool __fastcall dataInsertMacro(ushort mid, MSTEP *macroaddr);   /* 0x58d154 */
+bool __fastcall dataRemoveMacro(ushort mid);   /* 0x58d33f */
+void * __fastcall sndBSearch(void *key, void *base, int num, int len, datacmp cmp);   /* 0x58d49d */
+int __cdecl maccmp(void *p1, void *p2);   /* 0x58d521 */
+MSTEP * __fastcall dataGetMacro(ushort mid);   /* 0x58d53c */
+int __cdecl smpcmp(void *p1, void *p2);   /* 0x58d5d2 */
+int __fastcall dataGetSample(ushort sid, SAMPLE_INFO *newsmp);   /* 0x58d5ed */
+int __cdecl curvecmp(void *p1, void *p2);   /* 0x58d6af */
+void * __fastcall dataGetCurve(ushort cid);   /* 0x58d6ca */
+KEYMAP * __fastcall dataGetKeymap(ushort cid);   /* 0x58d717 */
+int __cdecl layercmp(void *p1, void *p2);   /* 0x58d764 */
+LAYER * __fastcall dataGetLayer(ushort cid, ushort *n);   /* 0x58d77f */
+int __cdecl fxcmp(void *p1, void *p2);   /* 0x58d7e0 */
+FX_TAB * __fastcall dataGetFX(ushort fid);   /* 0x58d7f9 */
+void __fastcall vidRemoveVoiceReferences(SYNTH_VOICE *svoice);   /* 0x58d82c */
+uint __fastcall vidMakeNew(SYNTH_VOICE *svoice);   /* 0x58d978 */
+uint __cdecl get_newvid(void);   /* 0x58da64 */
+uint __fastcall vidGetInternalId(uint vid);   /* 0x58da8c */
+VID_LIST * __fastcall get_vidlist(uint vid);   /* 0x58dabb */
+uint __fastcall voiceAllocate(byte priority, byte maxVoices, ushort allocId, byte fxFlag);   /* 0x58db01 */
+uint __fastcall voiceBlock(byte prio);   /* 0x58df10 */
+void __fastcall voiceUnblock(uint voice);   /* 0x58dfae */
+uint __fastcall apply_portamento(SYNTH_VOICE *svoice);   /* 0x58dfe8 */
+ushort __fastcall synthGetVolume(uint vid);   /* 0x58e098 */
+uint __fastcall check_portamento(byte key, byte midi, byte midiSet);   /* 0x58e100 */
+uint __fastcall do_voice_portamento(byte key, byte midi, byte midiSet);   /* 0x58e15e */
+uint __fastcall macStart(uint id, ushort allocId, byte key, byte vol, byte pan, byte midi, byte midiSet, ushort step, ushort trackid, byte makeVid, byte vGroup);   /* 0x58e3c4 */
+uint __fastcall StartLayer(uint id, ushort allocId, byte baseKey, byte vol, byte pan, byte midi, byte midiSet, ushort step, ushort trackid, byte vGroup);   /* 0x58e6f4 */
+uint __fastcall StartKeymap(uint id, byte baseKey, byte vol, byte pan, byte midi, byte midiSet, ushort step, ushort trackid, byte vGroup, short prioOffset);   /* 0x58ea44 */
+uint __fastcall synthFXStart(ushort fid, byte vol, byte pan);   /* 0x58ed9e */
+uint __fastcall sndFXStart(ushort fid, byte vol, byte pan);   /* 0x58ee59 */
+uint __fastcall sndFXCheck(uint vid);   /* 0x58ee9c; custom storage [['ECX']]: __fastcall here */
+void __fastcall sndFXAssignVolGroup2FXId(ushort fid, byte vGroup);   /* 0x58eebc */
+int __fastcall sndFXPedal(uint vid, byte pedal);   /* 0x58ef1f */
+int __fastcall synthFXPanning(uint vid, byte pan);   /* 0x58f005 */
+int __fastcall sndFXPanning(uint vid, byte pan);   /* 0x58f0cc */
+int __fastcall synthFXSurroundPanning(uint vid, byte span);   /* 0x58f109 */
+int __fastcall sndFXSurroundPanning(uint vid, byte span);   /* 0x58f1d0 */
+int __fastcall synthFXDoppler(uint vid, ushort doppler);   /* 0x58f20d */
+int __fastcall sndFXDoppler(uint vid, ushort doppler);   /* 0x58f338 */
+int __fastcall synthFXPitchBend(uint vid, ushort pb);   /* 0x58f375 */
+int __fastcall sndFXPitchBend(uint vid, ushort pb);   /* 0x58f4a0 */
+int __fastcall sndFXModulation(uint vid, byte modu);   /* 0x58f4dd */
+int __fastcall synthFXVolume(uint vid, byte vol);   /* 0x58f5ff */
+int __fastcall sndFXVolume(uint vid, byte vol);   /* 0x58f6c6 */
+int __fastcall sndFXReverb(uint vid, byte reverb);   /* 0x58f703 */
+int __fastcall synthSendKeyOff(uint vid);   /* 0x58f7e9 */
+int __fastcall sndFXKeyOff(uint vid);   /* 0x58f878 */
+void __fastcall sndConvertMs(uint *time);   /* 0x58f8af; custom storage [['ECX']]: __fastcall here */
+void __fastcall sndConvertTicks(uint *out, SYNTH_VOICE *svoice);   /* 0x58f8c7 */
+bool __fastcall mcmdWait(SYNTH_VOICE *svoice, MSTEP *cstep);   /* 0x58f8fc */
+bool __fastcall mcmdWaitMs(SYNTH_VOICE *svoice, MSTEP *cstep);   /* 0x58fa54 */
+bool __fastcall mcmdEndOfMacro(SYNTH_VOICE *svoice, MSTEP *cstep);   /* 0x58fa76 */
+bool __fastcall mcmdStop(SYNTH_VOICE *svoice, MSTEP *cstep);   /* 0x58faaa */
+bool __fastcall mcmdIfKey(SYNTH_VOICE *svoice, MSTEP *cstep);   /* 0x58fafb */
+bool __fastcall mcmdIfVelocity(SYNTH_VOICE *svoice, MSTEP *cstep);   /* 0x58fb5a */
+bool __fastcall mcmdIfModulation(SYNTH_VOICE *svoice, MSTEP *cstep);   /* 0x58fbb9 */
+bool __fastcall mcmdIfRandom(SYNTH_VOICE *svoice, MSTEP *cstep);   /* 0x58fc3c */
+bool __fastcall mcmdGoto(SYNTH_VOICE *svoice, MSTEP *cstep);   /* 0x58fcb2 */
+bool __fastcall mcmdTrapEvent(SYNTH_VOICE *svoice, MSTEP *cstep);   /* 0x58fd1b */
+bool __fastcall mcmdUntrapEvent(SYNTH_VOICE *svoice, MSTEP *cstep);   /* 0x58fd61 */
+bool __fastcall mcmdLoop(SYNTH_VOICE *svoice, MSTEP *cstep);   /* 0x58fd87 */
+bool __fastcall mcmdPlayMacro(SYNTH_VOICE *svoice, MSTEP *cstep);   /* 0x58fe88 */
+bool __fastcall mcmdSendKeyOff(SYNTH_VOICE *svoice, MSTEP *cstep);   /* 0x58ffa7 */
+int __fastcall SendSingleKeyOff(uint vid);   /* 0x590033; custom storage [['ECX']]: __fastcall here */
+bool __fastcall mcmdAddAgeCounter(SYNTH_VOICE *svoice, MSTEP *cstep);   /* 0x590099 */
+bool __fastcall mcmdSetAgeCounter(SYNTH_VOICE *svoice, MSTEP *cstep);   /* 0x5900fc */
+bool __fastcall mcmdSetAgeCounterSpeed(SYNTH_VOICE *svoice, MSTEP *cstep);   /* 0x590125 */
+bool __fastcall mcmdAddPriority(SYNTH_VOICE *svoice, MSTEP *cstep);   /* 0x590166 */
+bool __fastcall mcmdSetPriority(SYNTH_VOICE *svoice, MSTEP *cstep);   /* 0x5901c5 */
+bool __fastcall mcmdSendFlag(SYNTH_VOICE *svoice, MSTEP *cstep);   /* 0x5901e5 */
+bool __fastcall mcmdSetPitchWheelRange(SYNTH_VOICE *svoice, MSTEP *cstep);   /* 0x590212 */
+bool __fastcall DoKeyWait(SYNTH_VOICE *svoice, MSTEP *cstep, int oldPitch);   /* 0x590240 */
+int __fastcall CalcKeyBend(SYNTH_VOICE *svoice);   /* 0x590275; custom storage [['ECX']]: __fastcall here */
+bool __fastcall mcmdSetKey(SYNTH_VOICE *svoice, MSTEP *cstep);   /* 0x590316 */
+bool __fastcall mcmdAddKey(SYNTH_VOICE *svoice, MSTEP *cstep);   /* 0x59039a */
+bool __fastcall mcmdLastKey(SYNTH_VOICE *svoice, MSTEP *cstep);   /* 0x59045b */
+bool __fastcall mcmdStartSample(SYNTH_VOICE *svoice, MSTEP *cstep);   /* 0x5904ed */
+void __fastcall SetPortamentoPitch(SYNTH_VOICE *svoice, uint rate);   /* 0x59064f */
+bool __fastcall mcmdStopSample(SYNTH_VOICE *svoice, MSTEP *cstep);   /* 0x590686 */
+bool __fastcall mcmdKeyOff(SYNTH_VOICE *svoice, MSTEP *cstep);   /* 0x5906ab */
+bool __fastcall mcmdVibrato(SYNTH_VOICE *svoice, MSTEP *cstep);   /* 0x5906cc */
+bool __fastcall mcmdSetupLFO(SYNTH_VOICE *svoice, MSTEP *cstep);   /* 0x5907d7 */
+bool __fastcall mcmdSetPitch(SYNTH_VOICE *svoice, MSTEP *cstep);   /* 0x590857 */
+bool __fastcall mcmdSetADSR(SYNTH_VOICE *svoice, MSTEP *cstep);   /* 0x59089d */
+bool __fastcall mcmdPitchSweep(SYNTH_VOICE *svoice, MSTEP *cstep, int num);   /* 0x590913 */
+bool __fastcall mcmdSetPanning(SYNTH_VOICE *svoice, MSTEP *cstep);   /* 0x5909a4 */
+bool __fastcall mcmdSetPianoPanning(SYNTH_VOICE *svoice, MSTEP *cstep);   /* 0x590a57 */
+uint __fastcall TranslateVolume(uint volume, ushort curve);   /* 0x590aec */
+bool __fastcall mcmdScaleVolume(SYNTH_VOICE *svoice, MSTEP *cstep);   /* 0x590b7c */
+bool __fastcall mcmdEnvelope(SYNTH_VOICE *svoice, MSTEP *cstep);   /* 0x590c49 */
+uint __fastcall sndConvert2Ms(uint time);   /* 0x590d6d */
+bool __fastcall mcmdRandomKey(SYNTH_VOICE *svoice, MSTEP *cstep);   /* 0x590d7e */
+bool __fastcall mcmdSetPitchbendAfterKeyOff(SYNTH_VOICE *svoice, MSTEP *cstep);   /* 0x590f25 */
+bool __fastcall mcmdScaleReverb(SYNTH_VOICE *svoice, MSTEP *cstep);   /* 0x590f49 */
+void __fastcall SelectSource(CTRL_DEST *dest, MSTEP *cstep);   /* 0x590f6d */
+bool __fastcall mcmdVolumeSelect(SYNTH_VOICE *svoice, MSTEP *cstep);   /* 0x59105f */
+bool __fastcall mcmdPanningSelect(SYNTH_VOICE *svoice, MSTEP *cstep);   /* 0x5910c2 */
+bool __fastcall mcmdPitchWheelSelect(SYNTH_VOICE *svoice, MSTEP *cstep);   /* 0x591125 */
+bool __fastcall mcmdModWheelSelect(SYNTH_VOICE *svoice, MSTEP *cstep);   /* 0x591188 */
+bool __fastcall mcmdPedalSelect(SYNTH_VOICE *svoice, MSTEP *cstep);   /* 0x5911eb */
+bool __fastcall mcmdPortamentoSelect(SYNTH_VOICE *svoice, MSTEP *cstep);   /* 0x59124e */
+bool __fastcall mcmdReverbSelect(SYNTH_VOICE *svoice, MSTEP *cstep);   /* 0x5912b1 */
+void __fastcall synthInitPortamento(SYNTH_VOICE *svoice);   /* 0x591314 */
+bool __fastcall mcmdPortamento(SYNTH_VOICE *svoice, MSTEP *cstep);   /* 0x59139c */
+void __cdecl synthHandle(void);   /* 0x591484 */
+void __cdecl HandleVoices(void);   /* 0x5914b1 */
+void __fastcall macHandleActive(SYNTH_VOICE *svoice);   /* 0x59257c; custom storage [['ECX']]: __fastcall here */
+void __cdecl sndSilence(void);   /* 0x592e45 */
+void __fastcall voiceKill(SYNTH_VOICE *svoice);   /* 0x592e70 */
+int __fastcall voiceKillSound(uint voiceid);   /* 0x592eb5 */
+void __fastcall synthKillAllVoices(byte musiconly);   /* 0x592f51 */
+byte __fastcall sndReadFlag(byte num);   /* 0x593044 */
+void __fastcall sndWriteFlag(byte num, byte value);   /* 0x593060 */
+void __fastcall sndMono(byte mono);   /* 0x593084 */
+void __fastcall synthVolume(uchar volume, ushort time, uchar vGroup, uchar seqMode, uint seqId);   /* 0x593097 */
+void __fastcall sndVolume(uchar volume, ushort time, uchar volgroup);   /* 0x5933da */
+void __fastcall sndMasterVolume(uchar volume, ushort time, byte music, byte sfx);   /* 0x593414 */
+bool __fastcall synthIsFadeOutActive(uchar vGroup);   /* 0x593477 */
+void __fastcall synthPauseVolume(uchar volume, ushort time, uchar vGroup);   /* 0x5934c9 */
+void __fastcall sndPauseVolume(uchar volume, ushort time, uchar vGroup);   /* 0x593722 */
+void __fastcall synthSetMusicVolumeType(uchar vGroup, byte type);   /* 0x593758 */
+bool __cdecl sndIsIdle(void);   /* 0x593788 */
+void __fastcall synthInit(uint mixFrq);   /* 0x593801 */
+void __cdecl vidInit(void);   /* 0x593a7d */
+void __cdecl dataInit(void);   /* 0x593b03 */
+SND_PLAYBACKINFO * __cdecl sndGetPlayBackInfo(void);   /* 0x593b74 */
+void __fastcall sndActivateReverb(SND_REVERB *rev);   /* 0x593b8d */
+void __cdecl sndDeactivateReverb(void);   /* 0x593bab */
+int __fastcall DoInit(uint mixFrq);   /* 0x593bca */
+int __fastcall sndInit(uint playfrq, byte voices, byte music, byte sfx, byte studios, ushort maxdelay, uint flags, HWND hwnd);   /* 0x593c34 */
+int __fastcall sndReInit(uint playfrq, byte voices, byte music, byte sfx, ushort maxdelay, uint flags);   /* 0x593cc1 */
+void __cdecl sndQuit(void);   /* 0x593d46 */
+void __cdecl sndShutdown(void);   /* 0x593d7b */
+bool __cdecl sndIsInstalled(void);   /* 0x593db0 */
+void __fastcall sndSetPaused(byte paused);   /* 0x593dba */
+uint __fastcall seqStartPlay(SEQ_PAGE *norm, SEQ_PAGE *drum, MIDISETUP *midiSetup, SEQ_ARR *song, SND_PLAYPARA *para);   /* 0x593de0 */
+uint __fastcall GetPublicId(uint privId);   /* 0x59441f */
+void __fastcall DoPrgChange(SEQ_INSTANCE *seq, byte prg, byte midi);   /* 0x5944bc */
+void __fastcall BuildTransTab(byte *tab, SEQ_PAGE *page);   /* 0x5945ec */
+ushort __fastcall sndSeqGetLoopCnt(uint seqId);   /* 0x594668 */
+uint __fastcall seqGetPrivateId(uint seqId);   /* 0x5946b1 */
+bool __fastcall sndSeqGetValid(uint seqId);   /* 0x59471a */
+void __fastcall seqPause(uint seqId);   /* 0x594746 */
+void __fastcall ResetNotes(SEQ_INSTANCE *si);   /* 0x59482b */
+void __fastcall KillNotes(SEQ_INSTANCE *si);   /* 0x5948fa */
+void __fastcall sndSeqPause(uint seqId);   /* 0x594959 */
+void __fastcall seqStop(uint seqId);   /* 0x594981 */
+void __fastcall sndSeqStop(uint seqId);   /* 0x594a6a */
+void __cdecl seqKillAllInstances(void);   /* 0x594a92 */
+bool __fastcall sndSeqLoop(uint seqId, bool on);   /* 0x594ac8 */
+void __fastcall seqSpeed(uint seqId, ushort speed);   /* 0x594b24 */
+void __fastcall sndSeqSpeed(uint seqId, ushort speed);   /* 0x594ba8 */
+void __fastcall seqContinue(uint seqId);   /* 0x594bd8 */
+void __fastcall sndSeqContinue(uint seqId);   /* 0x594c3e */
+void __fastcall seqMute(uint seqId, uint mask1, uint mask2);   /* 0x594c66 */
+void __fastcall sndSeqMute(uint seqId, uint mask1, uint mask2);   /* 0x594d10 */
+void __fastcall seqVolume(byte volume, ushort time, uint seqId, byte mode);   /* 0x594d46 */
+void __fastcall sndSeqVolume(byte volume, ushort time, uint seqId, byte mode);   /* 0x594ee1 */
+byte __fastcall sndSeqGetVolGroup(uint seqId);   /* 0x594f1b */
+void __fastcall sndSeqAssignVolGroup2Track(uint seqId, byte track, byte vGroup);   /* 0x594f55 */
+void __fastcall seqCrossFade(SND_CROSSFADE *ci, uint *new_seqId, byte irq_call);   /* 0x594fa9 */
+void __fastcall sndSeqCrossFade(SND_CROSSFADE *ci, uint *new_seqId);   /* 0x59538d */
+bool __fastcall sndSeqCrossFadeDone(uint *new_seqId);   /* 0x5953bf */
+void __cdecl seqHandle(void);   /* 0x5953e5 */
+void __cdecl HandleKeyOffNotes(void);   /* 0x5954ec */
+void __fastcall seqFreeKeyOffNote(SEQ_NOTE *n);   /* 0x595534 */
+bool __cdecl HandleEvent(void);   /* 0x5955af */
+SEQ_NOTE * __cdecl AllocateNote(void);   /* 0x59598d */
+void __fastcall FreeNote(SEQ_NOTE *n);   /* 0x595a07 */
+void __fastcall DoAftertouchChange(byte value, byte midi);   /* 0x595a82 */
+void __cdecl AdvanceTrackTimes(void);   /* 0x595aa7 */
+bool __cdecl HandleNotes(void);   /* 0x595b50 */
+void __fastcall MoveNoteToKeyOff(SEQ_NOTE *n);   /* 0x595c1c */
+void __cdecl HandlePitchStream(void);   /* 0x595ca9 */
+void __cdecl HandleModStream(void);   /* 0x595fcc */
+bool __cdecl HandleTrackEvents(void);   /* 0x5962d3 */
+void __fastcall DoVolChange(byte vol, byte midi);   /* 0x59678d */
+void __cdecl SetTickDelta(void);   /* 0x5967b2 */
+void __cdecl HandleMasterTrack(void);   /* 0x596845 */
+void __cdecl AdvanceMasterTime(void);   /* 0x5968d4 */
+void __fastcall RewindMTrack(uint time);   /* 0x59693b */
+void __cdecl seqInit(void);   /* 0x596985 */
+void __cdecl ClearNotes(void);   /* 0x5969d1 */
+void __cdecl InitPublicIds(void);   /* 0x596a46 */
+void __cdecl dataInitStack(void);   /* 0x596a60 */
+void __fastcall InsertCurves(ushort *ref, POOL_DATA *pool);   /* 0x596a6e */
+MEM_DATA * __fastcall GetCurveAddr(ushort id, POOL_DATA *pool);   /* 0x596ac1 */
+MEM_DATA * __fastcall GetPoolAddr(ushort id, MEM_DATA *m);   /* 0x596ae2 */
+void __fastcall InsertKeymaps(ushort *ref, POOL_DATA *pool);   /* 0x596b23 */
+MEM_DATA * __fastcall GetKeymapAddr(ushort id, POOL_DATA *pool);   /* 0x596b76 */
+void __fastcall InsertLayers(ushort *ref, POOL_DATA *pool);   /* 0x596b97 */
+MEM_DATA * __fastcall GetLayerAddr(ushort id, POOL_DATA *pool);   /* 0x596bf2 */
+void __fastcall InsertSamples(ushort *ref, void *samples, SDIR_DATA *sdir);   /* 0x596c13 */
+SAMPLE_HEADER * __fastcall GetSampleAddr(ushort sid, void *samples, SDIR_DATA *sdir, void **smpdata);   /* 0x596c7c */
+void __fastcall InsertFXTab(FX_DATA *fd);   /* 0x596cdc; custom storage [['ECX']]: __fastcall here */
+void __fastcall RemoveFXTab(FX_DATA *fd);   /* 0x596d71; custom storage [['ECX']]: __fastcall here */
+bool __fastcall sndPushGroup(GROUP_DATA *prj_data, ushort gid, void *samples, SDIR_DATA *sdir, POOL_DATA *pool);   /* 0x596db2 */
+void __fastcall InsertMacros(ushort *ref, POOL_DATA *pool);   /* 0x596ec5 */
+MEM_DATA * __fastcall GetMacroAddr(ushort id, POOL_DATA *pool);   /* 0x596f18 */
+bool __cdecl sndPopGroup(void);   /* 0x596f38 */
+void __fastcall RemoveMacros(ushort *ref);   /* 0x597001; custom storage [['ECX']]: __fastcall here */
+void __fastcall RemoveCurves(ushort *ref);   /* 0x597032; custom storage [['ECX']]: __fastcall here */
+void __fastcall RemoveKeymaps(ushort *ref);   /* 0x597063; custom storage [['ECX']]: __fastcall here */
+void __fastcall RemoveLayers(ushort *ref);   /* 0x597094; custom storage [['ECX']]: __fastcall here */
+void __fastcall RemoveSamples(ushort *ref);   /* 0x5970c5; custom storage [['ECX']]: __fastcall here */
+bool __fastcall dataUnusedStub(uint param_1, ushort param_2, uint param_3, uint param_4);   /* 0x5970f6 */
+uint __fastcall seqPlaySong(ushort sgid, ushort sid, void *arrfile, SND_PLAYPARA *para, byte irq_call);   /* 0x59710b */
+uint __fastcall sndSeqPlay(ushort sgid, ushort sid, void *arrfile, SND_PLAYPARA *para);   /* 0x597258 */
+bool __fastcall salGetOutputBuffer(void **buffer, uint *bytes);   /* 0x597280 */
+bool __fastcall salWriteOutputBuffer(uint bytes);   /* 0x5973ef */
+void __cdecl salCopyBuffer(void *dst, void *src, uint bytes);   /* 0x597549 */
+void __cdecl salCallback(void);   /* 0x59756e */
+void __stdcall salTimerCallback(UINT uTimerID, UINT uMsg, DWORD_PTR dwUser, DWORD_PTR dw1, DWORD_PTR dw2);   /* 0x597766 */
+void __cdecl salInitFpu(void);   /* 0x5977cc */
+DWORD __stdcall salCallbackThread(LPVOID lpThreadParameter);   /* 0x5977f9 */
+void __fastcall salStartCallback(uint period, uint bufferFrames, uint rate);   /* 0x59789b */
+void __cdecl salStopCallback(void);   /* 0x597b39 */
+uchar __fastcall salCreateSecondaryBuffer(uint *rate, uchar *stereo, uchar *bits, uint *frames, char *deviceName);   /* 0x597bd2 */
+void __fastcall salReportDirectSoundError(char *message, HRESULT result);   /* 0x597ece */
+uchar __fastcall salInitDirectSound(HWND hwnd, uint *rate, uchar *stereo, uchar *bits, uint *frames, char *deviceName);   /* 0x597ede */
+WINBOOL __stdcall salEnumDeviceCallback(LPGUID guid, LPCSTR description, LPCSTR param_3, LPVOID context);   /* 0x59813e */
+bool __cdecl salReleaseSecondaryBuffer(void);   /* 0x5981ed */
+bool __cdecl salExitDirectSound(void);   /* 0x59824f */
+uint __fastcall hwInit(HWND hwnd, uint *frq, ushort numVoices, uchar numStudios, uint maxdelay, uint flags);   /* 0x598314 */
+uchar __fastcall salInitOutput(uint rate, uchar stereo, uchar bits, uint frames, ushort voices, uchar numStudios, uint maxdelay, uint flags);   /* 0x59838a */
+int __fastcall hwReInit(uint *frq, ushort numVoices, uint maxdelay, uint flags);   /* 0x598499 */
+void __cdecl hwExit(void);   /* 0x59850b */
+void __cdecl hwReExit(void);   /* 0x598521 */
+void __cdecl hwDisableIrq(void);   /* 0x598530 */
+void __cdecl hwEnableIrq(void);   /* 0x59855b */
+bool __fastcall hwIsActive(uint v);   /* 0x598587 */
+byte __cdecl hwGlobalActivity(void);   /* 0x59859a */
+void __fastcall hwInitSamplePlayback(uint v, SAMPLE_INFO *newsmp, byte set_defadsr);   /* 0x5985a1 */
+void __fastcall hwRelease(uint v, byte off);   /* 0x5985c2 */
+void __fastcall hwBreak(uint v);   /* 0x5985f3 */
+void __fastcall hwSetADSR(uint v, ADSR_INFO *adsr);   /* 0x598606 */
+void __fastcall hwStart(uint v);   /* 0x598621 */
+void __fastcall hwKeyOff(uint v);   /* 0x598636 */
+void __fastcall hwScaleReverb(uint v);   /* 0x598649 */
+void __fastcall hwSetPitch(uint v, uint speed);   /* 0x598654 */
+void __fastcall hwSetVolume(uint v, uint vol, uint pan, uint span, uint reverb);   /* 0x59866f */
+void __fastcall hwOff(uint v);   /* 0x598698 */
+void __fastcall hwClearActive(uint v);   /* 0x5986c9 */
+void __fastcall hwSetAuxBusActive(byte state);   /* 0x5986dc */
+void __fastcall hwActivateReverb(SND_REVERB *rev);   /* 0x5986ef */
+void __cdecl hwDeactivateReverb(void);   /* 0x5986fa */
+uint __fastcall hwGetPos(uint v);   /* 0x5986ff */
+void __fastcall hwFlushStream(short *samples, int count);   /* 0x598712 */
+void __fastcall hwCopyLoopSamples(void *samples, int len);   /* 0x598722 */
+void * __fastcall hwTransAddr(void *samples);   /* 0x59877e */
+void __fastcall hwSetPaused(byte state);   /* 0x59878c */
+void __fastcall salApplyMatrix(float *mat, float *vec, float *out);   /* 0x5987a0 */
+float __fastcall salNormalizeVector(float *vec);   /* 0x598849 */
+void __fastcall salCrossProduct(float *out, float *a, float *b);   /* 0x5988b9 */
+void __fastcall salInvertMatrix(float *out, float *mat);   /* 0x598926 */
+float __cdecl sndSqrt(float x);   /* 0x598b3f */
+uint __cdecl sndGetPitch(byte key, uint sInfo);   /* 0x598b60 */
+uint __cdecl sndPitchUpOne(ushort note);   /* 0x598bbb */
+uint __cdecl sndPitchDownOne(ushort note);   /* 0x598bd2 */
+uint __cdecl sndPitchUp(ushort note, uint semitones);   /* 0x598be9 */
+uint __cdecl sndPitchDown(ushort note, uint semitones);   /* 0x598c06 */
+void __cdecl sndPitchBendUp(ushort bend, uint *from, uint *to, ushort note);   /* 0x598c23 */
+void __cdecl sndPitchBendDown(ushort bend, uint *from, uint *to, ushort note);   /* 0x598c7e */
+void __cdecl CalcBus(float *volA, float *volB, uint vol, uint pan);   /* 0x598cd9 */
+void __cdecl MixVoices(SAL_MIX0_VOICE *voices, int frames, void *out);   /* 0x598dc0 */
+void __cdecl StartEnvelope(SAL_MIX0_VOICE *voice);   /* 0x598f60; custom storage [['EAX']], purge 0: no convention compiles to it */
+SAL_MIX0_VOICE * __cdecl HandleEnvelope(SAL_MIX0_VOICE *voice, int frames);   /* 0x598fa4; custom storage [['EAX'], ['EBX']], purge 0: no convention compiles to it */
+void __cdecl salMix0Release(SAL_MIX0_VOICE *svoice);   /* 0x59910c */
+void __cdecl SetVoiceMainBus(SAL_MIX0_VOICE *voice);   /* 0x59911b */
+void __cdecl salMix0Init(SAL_MIX0_VOICE *voices, uint voiceCount, uint rate, uint format, uchar numStudios, float *auxBus, float *mainBus);   /* 0x599126 */
+void __cdecl salMix0Exit(void);   /* 0x599189 */
+void __cdecl salMix0Start(SAL_MIX0_VOICE *svoice, byte studio);   /* 0x59918a */
+void __cdecl salMix0Break(SAL_MIX0_VOICE *svoice);   /* 0x59920f */
+void __cdecl salMix0KeyOff(SAL_MIX0_VOICE *svoice);   /* 0x59923e */
+uint __cdecl salCalcPitch(uint frq);   /* 0x599249 */
+SAL_MIX0_VOICE * __cdecl MixVoiceStore(SAL_MIX0_VOICE *voice, int frames, float *bus);   /* 0x59926d; custom storage [['EAX'], ['EBX'], ['EDX']], purge 0: no convention compiles to it */
+SAL_MIX0_VOICE * __cdecl MixVoiceAdd(SAL_MIX0_VOICE *voice, int frames, float *bus);   /* 0x5995de; custom storage [['EAX'], ['EBX'], ['EDX']], purge 0: no convention compiles to it */
+void __cdecl StoreOutput16StereoAux(float *auxBus, float *mainBus, short *out, int frames);   /* 0x599987; custom storage [['EAX'], ['ECX'], ['EDX'], ['EBX']], purge 0: no convention compiles to it */
+void __cdecl StoreOutput16Stereo(float *mainBus, short *out, int frames);   /* 0x599a2f; custom storage [['EAX'], ['EDX'], ['EBX']], purge 0: no convention compiles to it */
+void __cdecl StoreOutput8Mono(float *mainBus, byte *out, int frames);   /* 0x599ad5; custom storage [['EAX'], ['EDX'], ['EBX']], purge 0: no convention compiles to it */
+void __cdecl StoreOutput8MonoAux(float *auxBus, float *mainBus, byte *out, int frames);   /* 0x599b1a; custom storage [['EAX'], ['ECX'], ['EDX'], ['EBX']], purge 0: no convention compiles to it */
+void __cdecl StoreOutput8Stereo(float *mainBus, byte *out, int frames);   /* 0x599b6d; custom storage [['EAX'], ['EDX'], ['EBX']], purge 0: no convention compiles to it */
+void __cdecl StoreOutput8StereoAux(float *auxBus, float *mainBus, byte *out, int frames);   /* 0x599bf1; custom storage [['EAX'], ['ECX'], ['EDX'], ['EBX']], purge 0: no convention compiles to it */
+void __cdecl HandleReverb(float *bus, int frames);   /* 0x599c87; custom storage [['EAX'], ['EDX']], purge 0: no convention compiles to it */
+void __cdecl AddDpopSums(float *bus, int frames);   /* 0x599d44; custom storage [['EAX'], ['EDX']], purge 0: no convention compiles to it */
+ulonglong __cdecl ReadTimeStamp(void);   /* 0x599d9f */
+void __cdecl streamInit(void);   /* 0x599dc0 */
+void __cdecl streamHandle(void);   /* 0x599df6 */
+void __cdecl streamCorrectLoops(void);   /* 0x599fbb */
+uint __fastcall sndStreamAlloc(byte prio, void *buffer, uint size, uint frq, byte vol, byte pan, byte span, byte fxvol, SND_STREAM_UPDATE_CALLBACK update_function, uint user);   /* 0x59a014 */
+uint __fastcall sndStreamAllocLength(uint num);   /* 0x59a162 */
+void __fastcall sndStreamMixParameter(uint stid, byte vol, byte pan, byte span, byte fxvol);   /* 0x59a174 */
+void __fastcall sndStreamFree(uint stid);   /* 0x59a1db */
+void __fastcall salMixOutput(SAL_MIX0_VOICE *voices, uint len, void *dest);   /* 0x59a230 */
+bool __fastcall salIsActive(byte v);   /* 0x59a279 */
+void __fastcall salSetADSR(byte v, ADSR_INFO *adsr);   /* 0x59a2c9 */
+void __fastcall salSetRelease(byte v, ushort release);   /* 0x59a372 */
+void __fastcall salInitSamplePlayback(byte v, SAMPLE_INFO *newsmp, byte set_defadsr);   /* 0x59a3bc */
+void __fastcall salSetPitch(byte v, uint speed);   /* 0x59a4d4 */
+void __fastcall salStart(byte v, byte studio);   /* 0x59a545 */
+void __fastcall salBreak(byte v);   /* 0x59a594 */
+void __fastcall salKeyOff(byte v);   /* 0x59a5dc */
+void __fastcall salRelease(byte v);   /* 0x59a624 */
+void __fastcall salSetVolume(byte v, uint vol, uint pan, uint span, uint reverb);   /* 0x59a66c */
+void __fastcall salCalcVolume(float *mix0, float *mix1, float *mix2, float *mix3, int vol, int pan, int span, int reverb);   /* 0x59a748 */
+void __fastcall salClearActive(byte v);   /* 0x59a999 */
+uint __fastcall salGetPos(byte v);   /* 0x59a9d9 */
+uchar __fastcall salSetupMixer(SAL_MIX0_VOICE *state, uint voices, uint rate, uchar format, uchar numStudios, uint frames, uint maxdelay, uint flags);   /* 0x59aa30 */
+void __cdecl salExitMixer(void);   /* 0x59aae9 */
+void __fastcall FillBytes(void *dst, byte value, uint count);   /* 0x59ab30 */
+uchar __fastcall salInitMixer(uint voices, uint rate, uint frames, uint maxdelay, uint flags);   /* 0x59ab6c */
+void __cdecl salMix1Exit(void);   /* 0x59ae06 */
+void __fastcall StoreOutput(short *dest, uint len);   /* 0x59ae19 */
+void __cdecl StoreOutputFloat(short *dest, uint len);   /* 0x59ae89 */
+void __fastcall StartADSR(SAL_MIX1_VOICE *voice);   /* 0x59af20 */
+bool __fastcall HandleADSR(byte v);   /* 0x59af46; custom storage [['ECX']]: __fastcall here */
+int __cdecl InterpolateLevel(int frac, int from, int to);   /* 0x59b12e */
+void __fastcall salMix1Release(byte v);   /* 0x59b156 */
+void __fastcall salMix1MixOutput(uint len, void *dest);   /* 0x59b193 */
+void __cdecl MixVoice16(SAL_MIX1_PARA *para);   /* 0x59b9c9 */
+void __cdecl FillMixBuses(uint len);   /* 0x59bca4 */
+void __cdecl FillMixBusesFloat(uint len);   /* 0x59beac */
+void __cdecl FadeDpopSums(void);   /* 0x59bf99 */
+void __cdecl FadeDpopSumsFloat(void);   /* 0x59bfec */
+bool __fastcall salMix1IsActive(byte v);   /* 0x59c03d */
+void __fastcall salMix1InitSamplePlayback(byte v, SAMPLE_INFO *newsmp, byte set_defadsr);   /* 0x59c059 */
+void __fastcall salMix1SetPitch(byte v, uint speed);   /* 0x59c156 */
+void __fastcall salMix1Start(byte v);   /* 0x59c1aa */
+void __fastcall salMix1Break(byte v);   /* 0x59c21f */
+void __fastcall AddDpop(int *sum, short delta);   /* 0x59c333 */
+void __fastcall salMix1ClearActive(byte v);   /* 0x59c3c4 */
+void __fastcall salMix1SetVolume(byte v, short vol0, short vol1, short vol2, short vol3);   /* 0x59c3e1 */
+void __fastcall salMix1SetADSR(byte v, ADSR_INFO *adsr);   /* 0x59c44e */
+void __fastcall salMix1SetRelease(byte v, ushort release);   /* 0x59c4c6 */
+void __fastcall salMix1KeyOff(byte v);   /* 0x59c4ed */
+uint __fastcall salMix1GetPos(byte v);   /* 0x59c50a */
+void __cdecl MixVoiceFloat(SAL_MIX1_PARA *para);   /* 0x59c530 */
+void __cdecl MixVoiceFloatNoInterp(SAL_MIX1_PARA *para);   /* 0x59c8fd */
+void __cdecl MixVoiceFloatStereoNoInterp(SAL_MIX1_PARA *para);   /* 0x59cbe6 */
+void __cdecl MixVoiceFloatStereo(SAL_MIX1_PARA *para);   /* 0x59cdd5 */
+uint __fastcall stream_start(uint sample, uint frq, byte prio, byte vol, byte pan, byte span, byte fxvol);   /* 0x59d0b0 */
+uint __cdecl stream_lock_acquire(void);   /* 0x59d2c1 */
+void __fastcall stream_lock_release(uint lock_state);   /* 0x59d2ee */
+uint __fastcall stream_assign_handle(uint slot);   /* 0x59d320 */
+bool __fastcall stream_stop(uint handle);   /* 0x59d3fa */
+uint __fastcall stream_find_slot(uint handle);   /* 0x59d447 */
+void __fastcall stream_release_slot(uint slot);   /* 0x59d49f */
+bool __fastcall stream_is_busy(uint handle);   /* 0x59d527 */
+bool __fastcall stream_set_mix(uint handle, byte vol, byte pan, byte span, byte fxvol);   /* 0x59d56f */
+void __cdecl stream_update(void);   /* 0x59d622 */
+bool __fastcall stream_buffer_callback(short *buffer1, uint len1, short *buffer2, uint len2, uint slot);   /* 0x59d91c */
+void __cdecl stream_semaphore_wait(void);   /* 0x59d97b */
+void __cdecl stream_semaphore_release(void);   /* 0x59d98e */
+float __fastcall stream_get_time(uint handle, float *duration);   /* 0x59d9a3 */
+bool __fastcall stream_set_package(void *package, int thread_id);   /* 0x59da6a */
+void __cdecl stream_init(void);   /* 0x59daaf */
+void __cdecl stream_create_lock(void);   /* 0x59db25 */
+void __cdecl stream_wait_idle(void);   /* 0x59db3d */
+void __cdecl stream_exit(void);   /* 0x59db7c */
+void __cdecl stream_close_lock(void);   /* 0x59dbf4 */
 int __cdecl virtherc_register(LecShare_ServiceTable *lecshare, char *);   /* 0x5b87d0 */
 void __cdecl virtherc_unregister(void);   /* 0x5b8825 */
 int __cdecl virtherc_startup(void);   /* 0x5b884b */
@@ -3932,54 +4351,6 @@ void __cdecl jpeg_set_memory_services(memory_services *memory);   /* 0x53dda0 */
 boolean __cdecl jpeg_start_decompress(j_decompress_ptr cinfo);   /* 0x53de80 */
 JDIMENSION __cdecl jpeg_read_scanlines(j_decompress_ptr cinfo, JSAMPARRAY scanlines, JDIMENSION max_lines);   /* 0x53e10f */
 void __cdecl out_of_memory(j_common_ptr cinfo, int which);   /* 0x542e93 */
-uchar __fastcall sndUpdateEmitter(SND_EMITTER *em, float *pos, float *dir, uchar maxvol);   /* 0x58a620 */
-bool __fastcall sndCheckEmitter(SND_EMITTER *em);   /* 0x58a6b8 */
-uint __fastcall sndAddEmitter(SND_EMITTER *em, float *pos, float *dir, float max_dis, float, uint flags, ushort fxid, uchar maxvol, uchar minvol);   /* 0x58a6e3 */
-uint __fastcall sndAddEmitterEx(SND_EMITTER *em, float *pos, float *dir, float max_dis, float, uint flags, ushort fxid, ushort groupid, uchar maxvol, uchar minvol);   /* 0x58ad55 */
-bool __fastcall sndRemoveEmitter(SND_EMITTER *em);   /* 0x58ada8 */
-uint __fastcall sndEmitterVoiceID(SND_EMITTER *em);   /* 0x58ae40 */
-bool __fastcall sndUpdateListener(SND_LISTENER *li, float *pos, float *dir, float *heading, float *up, uchar vol);   /* 0x58aeb7 */
-bool __fastcall sndAddListener(SND_LISTENER *li, float *pos, float *dir, float *heading, float *up, float front_sur, float back_sur, float soundspeed, uint flags, uchar vol);   /* 0x58b021 */
-bool __fastcall sndRemoveListener(SND_LISTENER *li);   /* 0x58b143 */
-uint __fastcall sndFXStart(ushort fid, byte vol, byte pan);   /* 0x58ee59 */
-void __fastcall sndFXAssignVolGroup2FXId(ushort fid, byte vGroup);   /* 0x58eebc */
-int __fastcall sndFXPitchBend(uint vid, ushort pb);   /* 0x58f4a0 */
-int __fastcall sndFXVolume(uint vid, byte vol);   /* 0x58f6c6 */
-int __fastcall sndFXKeyOff(uint vid);   /* 0x58f878 */
-void __cdecl sndSilence(void);   /* 0x592e45 */
-void __fastcall sndMono(byte mono);   /* 0x593084 */
-void __fastcall sndVolume(uchar volume, ushort time, uchar volgroup);   /* 0x5933da */
-void __fastcall sndMasterVolume(uchar volume, uint time, byte music, byte sfx);   /* 0x593414 */
-void __fastcall sndPauseVolume(uchar volume, uint time, uchar vGroup);   /* 0x593722 */
-bool __cdecl sndIsIdle(void);   /* 0x593788 */
-void __fastcall sndActivateReverb(SND_REVERB *rev);   /* 0x593b8d */
-void __cdecl sndDeactivateReverb(void);   /* 0x593bab */
-int __fastcall sndInit(uint playfrq, byte voices, byte music, byte sfx, byte studios, ushort maxdelay, uint flags, HWND hwnd);   /* 0x593c34 */
-int __fastcall sndReInit(uint playfrq, byte voices, byte music, byte sfx, ushort maxdelay, uint flags);   /* 0x593cc1 */
-void __cdecl sndQuit(void);   /* 0x593d46 */
-void __cdecl sndShutdown(void);   /* 0x593d7b */
-bool __cdecl sndIsInstalled(void);   /* 0x593db0 */
-void __fastcall sndSetPaused(byte paused);   /* 0x593dba */
-ushort __fastcall sndSeqGetLoopCnt(uint seqId);   /* 0x594668 */
-bool __fastcall sndSeqGetValid(uint seqId);   /* 0x59471a */
-void __fastcall sndSeqStop(uint seqId);   /* 0x594a6a */
-bool __fastcall sndSeqLoop(uint seqId, bool on);   /* 0x594ac8 */
-void __fastcall sndSeqContinue(uint seqId);   /* 0x594c3e */
-void __fastcall sndSeqMute(uint seqId, uint mask1, uint mask2);   /* 0x594d10 */
-void __fastcall sndSeqVolume(byte volume, ushort time, uint seqId, byte mode);   /* 0x594ee1 */
-void __fastcall sndSeqCrossFade(SND_CROSSFADE *ci, uint *new_seqId);   /* 0x59538d */
-bool __fastcall sndSeqCrossFadeDone(uint *new_seqId);   /* 0x5953bf */
-bool __fastcall sndPushGroup(void *prj_data, ushort gid, void *samples, void *sdir, void *pool);   /* 0x596db2 */
-bool __cdecl sndPopGroup(void);   /* 0x596f38 */
-uint __fastcall sndSeqPlay(ushort sgid, ushort sid, void *arrfile, SND_PLAYPARA *para);   /* 0x597258 */
-uint __fastcall stream_start(uint sample, uint frq, byte prio, byte vol, byte pan, byte span, byte fxvol);   /* 0x59d0b0 */
-bool __fastcall stream_stop(uint handle);   /* 0x59d3fa */
-bool __fastcall stream_is_busy(uint handle);   /* 0x59d527 */
-bool __fastcall stream_set_mix(uint handle, byte vol, byte pan, byte span, byte fxvol);   /* 0x59d56f */
-float __fastcall stream_get_time(uint handle, float *duration);   /* 0x59d9a3 */
-bool __fastcall stream_set_package(void *package, int thread_id);   /* 0x59da6a */
-void __cdecl stream_init(void);   /* 0x59daaf */
-void __cdecl stream_exit(void);   /* 0x59db7c */
 void __cdecl srand(uint seed);   /* 0x59dca0 */
 int __cdecl rand(void);   /* 0x59dcb0 */
 void __cdecl _assert(void *expr, void *filename, uint lineno);   /* 0x59dcf0 */
@@ -4050,6 +4421,7 @@ double pow(double x, double y);   /* 0x5a4029 */
 int __cdecl _strnicmp(char *first, char *last, size_t count);   /* 0x5a4230 */
 int __cdecl _getch(void);   /* 0x5a4340 */
 _TSCHAR__ACCESS * __cdecl _getcwd(_TSCHAR__ACCESS *pnbuf, int maxlen);   /* 0x5a4600 */
+uint __cdecl _control87(uint p0, uint p1);   /* 0x5b0bf0 */
 
 /* the runtime's functions the compiler expanded in place or calls by an entry of its own, as C declares them */
 int abs(int x);
@@ -4080,6 +4452,7 @@ extern double lvh_ceiling_y;   /* 0x005c1638 = -0.3 in .rdata */
 extern byte bitmap_blend_table[256][256];   /* 0x005c27f0 */
 extern float hal_deg_to_rad;   /* 0x005e2e64 = 0.017453292f in .rdata */
 extern uint hal_anim_max_slots;   /* 0x005e2ee8 */
+extern float mixCoefScale;   /* 0x005e2f34 = 3.0517578e-05f in .rdata */
 extern GUID IID_IDirectDraw4;   /* 0x005e4ae8 */
 extern GUID IID_IDirectDrawGammaControl;   /* 0x005e4bc8 */
 extern GUID GUID_MiscellaneousCallbacks;   /* 0x005e4ca8 */
@@ -4118,6 +4491,7 @@ extern GUID GUID_ConstantForce;   /* 0x005e5928 */
 extern GUID GUID_RampForce;   /* 0x005e5938 */
 extern GUID GUID_Square;   /* 0x005e5948 */
 extern GUID GUID_Sine;   /* 0x005e5958 */
+extern GUID IID_IDirectSoundNotify;   /* 0x005e5cf8 */
 extern int PlayerTargetChance[4];   /* 0x005e8030 */
 extern int PlayerFireConeChance[4];   /* 0x005e8040 */
 extern AI_PROBE_GROUP ProbeGroups[8];   /* 0x005e8050 */
@@ -4857,6 +5231,27 @@ extern float hal_d3d_posscale;   /* 0x0063c1d0 = 0.00390625f in .data */
 extern byte hal_d3d_clipbits[6];   /* 0x0063c1d4 */
 extern dword gsys_ff_axes[2];   /* 0x0063d834 */
 extern LONG gsys_ff_direction[2];   /* 0x0063d83c */
+extern uint last_rnd;   /* 0x0063ec04 */
+extern short sndSintab[1024];   /* 0x0063ec08 */
+extern uint toneup_tab[128];   /* 0x0063f510 */
+extern uint tonedown_tab[128];   /* 0x0063f710 */
+extern uint bendup_tab[769];   /* 0x0063f910 */
+extern uint benddown_tab[769];   /* 0x00640514 */
+extern float musyx_vol_tab[128];   /* 0x00641118 */
+extern float pan_center;   /* 0x00641318 = 0.7079f in .data */
+extern float pan_tab[3];   /* 0x0064131c */
+extern float pan_scale;   /* 0x00641328 = 2.38e-07f in .data */
+extern float mixPitchScale;   /* 0x00641340 = 0.00024414062f in .data */
+extern float mixRoundBias;   /* 0x00641354 = 12582912.0f in .data */
+extern float mixDpopDecay;   /* 0x00641358 = 0.98f in .data */
+extern float salVolumeTab[128];   /* 0x0064135c */
+extern float salPanTab[3];   /* 0x0064155c */
+extern float salVolumeScale;   /* 0x00641568 = 32767.0f in .data */
+extern short mixOnes[4];   /* 0x0064156c */
+extern short mixCoefTab[512];   /* 0x00641574 */
+extern byte mixTypeTab[4];   /* 0x00641974 */
+extern float mixClampLimit;   /* 0x00641978 = 32767.0f in .data */
+extern float dpopFadeFactor;   /* 0x0064197c = 0.97f in .data */
 extern ushort *_pctype;   /* 0x00641a90 */
 extern int __mb_cur_max;   /* 0x00641c9c */
 extern LecShare_ModuleInterface virtherc_lecmodule_interface;   /* 0x006458e8 */
@@ -6416,6 +6811,86 @@ extern gsys_file gsys_files[8];   /* 0x006e0510 */
 extern bool gsys_files_initialized;   /* 0x006e0d90 */
 extern ushort shell_new_window_id;   /* 0x006e0d94 */
 extern START_GROUP startGroup[32];   /* 0x006e0d98 */
+extern RUN_LIST runList[32];   /* 0x006e0f18 */
+extern byte startGroupNum;   /* 0x006e1098 */
+extern SND_EMITTER tmpEmitter;   /* 0x006e10a0 */
+extern START_LIST startListNum[32];   /* 0x006e10e8 */
+extern byte runListNum;   /* 0x006e1468 */
+extern byte startListNumnum;   /* 0x006e1469 */
+extern MAC_SUBTAB *macroResult;   /* 0x006e1470 */
+extern MAC_SUBTAB macroKey;   /* 0x006e1478 */
+extern VID_LIST *vidList;   /* 0x006e1480 */
+extern SAMPLE_INFO startSample;   /* 0x006e1488 */
+extern VID_LIST *vidFreeList;   /* 0x006e14a4 */
+extern int macroBase;   /* 0x006e14a8 */
+extern uint nextVid;   /* 0x006e14ac */
+extern LAYER_TAB *layerResult;   /* 0x006e14b0 */
+extern DATA_TAB curveKey;   /* 0x006e14b8 */
+extern LAYER_TAB layerKey;   /* 0x006e14c0 */
+extern int deltaTime;   /* 0x006e14c8 */
+extern VID_LIST vidTable[64];   /* 0x006e14d0 */
+extern SAMPLE_TAB sampleKey;   /* 0x006e18d0 */
+extern MSTEP cstep;   /* 0x006e18e0 */
+extern uint synthTicksPerSecond[9];   /* 0x006e18e8 */
+extern int macroGroup;   /* 0x006e190c */
+extern DATA_TAB *curveResult;   /* 0x006e1910 */
+extern FX_TAB fxKey;   /* 0x006e1918 */
+extern byte allocBlocked;   /* 0x006e1924 */
+extern DATA_TAB *keymapResult;   /* 0x006e1928 */
+extern DATA_TAB keymapKey;   /* 0x006e1930 */
+extern SAMPLE_HEADER *sampleHeader;   /* 0x006e1938 */
+extern SAMPLE_TAB *sampleResult;   /* 0x006e193c */
+extern uchar sndActive;   /* 0x006e1940 */
+extern uint nextPublicId;   /* 0x006e1944 */
+extern void *lockPtr1;   /* 0x006e1948 */
+extern void *lockPtr2;   /* 0x006e194c */
+extern DWORD lockBytes1;   /* 0x006e1950 */
+extern DWORD lockBytes2;   /* 0x006e1954 */
+extern byte isWindowsNT;   /* 0x006e1958 */
+extern HANDLE irqSemaphore;   /* 0x006e195c */
+extern uint fpuControlWord;   /* 0x006e1960 */
+extern byte outputPaused;   /* 0x006e1964 */
+extern uint outputFrameBytes;   /* 0x006e1968 */
+extern uint writeOffset;   /* 0x006e196c */
+extern void *mixBuffer;   /* 0x006e1970 */
+extern uint totalFramesMixed;   /* 0x006e1974 */
+extern MMRESULT timerId;   /* 0x006e1978 */
+extern uint timerPeriod;   /* 0x006e197c */
+extern byte fpuInitPending;   /* 0x006e1980 */
+extern byte useNotify;   /* 0x006e1981 */
+extern HANDLE serviceSemaphore;   /* 0x006e1984 */
+extern HANDLE callbackThread;   /* 0x006e1988 */
+extern DWORD callbackThreadId;   /* 0x006e198c */
+extern uint notifyCount;   /* 0x006e1990 */
+extern DSBPOSITIONNOTIFY *notifyPositions;   /* 0x006e1994 */
+extern HANDLE *notifyEvents;   /* 0x006e1998 */
+extern uint writeAheadBytes;   /* 0x006e199c */
+extern byte outputActive;   /* 0x006e19a0 */
+extern uint writeErrors;   /* 0x006e19a4 */
+extern uint restoreErrors;   /* 0x006e19a8 */
+extern uint lastServiceTick;   /* 0x006e19ac */
+extern uint hwIrqLevel;   /* 0x006e19b0 */
+extern SAL_REVERB salReverb;   /* 0x006e19c0 */
+extern float mixDpopSum0;   /* 0x006e1b68 */
+extern float mixDpopSum1;   /* 0x006e1b6c */
+extern uint mixVoiceCount;   /* 0x006e1b70 */
+extern uint mixRate;   /* 0x006e1b74 */
+extern uint mixFormat;   /* 0x006e1b78 */
+extern float blockMs;   /* 0x006e1b7c */
+extern float *auxBusBuffer;   /* 0x006e1b80 */
+extern float *mainBusBuffer;   /* 0x006e1b84 */
+extern float busTail0;   /* 0x006e1b88 */
+extern float busTail1;   /* 0x006e1b8c */
+extern uchar mixNumStudios;   /* 0x006e1b90 */
+extern byte auxBusActive;   /* 0x006e1b91 */
+extern float *mix0BusBlock;   /* 0x006e1b94 */
+extern byte salMixerType;   /* 0x006e1b98 */
+extern uint stream_next_handle;   /* 0x006e1ba0 */
+extern stream_slot stream_slots[8];   /* 0x006e1ba8 */
+extern HANDLE stream_lock;   /* 0x00702ae8 */
+extern bool stream_owns_package;   /* 0x00702aec */
+extern bool stream_ready;   /* 0x00702aed */
+extern int stream_lock_depth;   /* 0x00702af0 */
 extern memory_services *virtherc_memory;   /* 0x00703100 */
 extern bitmap_services *virtherc_bitmap;   /* 0x00703104 */
 extern LecShare_ServiceTable *virtherc_lecshare;   /* 0x00703108 */
@@ -6845,3 +7320,83 @@ extern DIDEVICEINSTANCE_DX3A gsys_mouse_info;   /* 0x007befb8 */
 extern bool gsys_mouse_present;   /* 0x007bf1e8 */
 extern bool gsys_mouse_need_acquire;   /* 0x007bf1e9 */
 extern DIDEVCAPS gsys_mouse_caps;   /* 0x007bf1ec */
+extern float mixInterpCoefsFloat[512];   /* 0x007bf220 */
+extern SAL_MIX1_VOICE salMix1Voice[64];   /* 0x007bfa20 */
+extern uint mix1VoiceCount;   /* 0x007c1620 */
+extern void *mixBus0;   /* 0x007c1624 */
+extern void *mixBus1;   /* 0x007c1628 */
+extern void *mixBusSur[2];   /* 0x007c162c */
+extern void *mixBusAux[64];   /* 0x007c1634 */
+extern byte *mixBusBlock;   /* 0x007c1734 */
+extern byte mixSurIndex;   /* 0x007c1738 */
+extern byte mixAuxIndex;   /* 0x007c1739 */
+extern byte mixAuxCount;   /* 0x007c173a */
+extern byte mixFloatMode;   /* 0x007c173b */
+extern byte mixType;   /* 0x007c173c */
+extern int blockMs16;   /* 0x007c1740 */
+extern SAL_MIX1_DPOP_SUM dpopSum0;   /* 0x007c1750 */
+extern SAL_MIX1_DPOP_SUM dpopSum1;   /* 0x007c1754 */
+extern SAL_MIX1_DPOP_SUM dpopSum2;   /* 0x007c1758 */
+extern SAL_MIX1_DPOP_SUM dpopSum3;   /* 0x007c175c */
+extern STREAM_INFO streamInfo[64];   /* 0x007c1760 */
+extern uint maxFramesToMix;   /* 0x007c1d60 */
+extern uint seqTicks;   /* 0x007c1d64 */
+extern SAL_DEVICE deviceList[8];   /* 0x007c1d80 */
+extern WAVEFORMATEX primaryFormat;   /* 0x007c2620 */
+extern uint synthTicks;   /* 0x007c2634 */
+extern uint framesToMix;   /* 0x007c2638 */
+extern uint streamTicks;   /* 0x007c263c */
+extern SAL_MIX0_VOICE salMix0Voice[64];   /* 0x007c2640 */
+extern LPDIRECTSOUNDNOTIFY secondaryBufferNotify;   /* 0x007c3b40 */
+extern LPDIRECTSOUNDBUFFER primaryBuffer;   /* 0x007c3b44 */
+extern LPDIRECTSOUND directSound;   /* 0x007c3b48 */
+extern ushort deviceCount;   /* 0x007c3b4c */
+extern LPDIRECTSOUNDBUFFER secondaryBuffer;   /* 0x007c3b50 */
+extern DSBCAPS secondaryBufferCaps;   /* 0x007c3b60 */
+extern uint serviceInterval;   /* 0x007c3b74 */
+extern uint emitterTicks;   /* 0x007c3b78 */
+extern ushort deviceIndex;   /* 0x007c3b7c */
+extern GROUP_DATA *groupStack[16];   /* 0x007c3b80 */
+extern short groupStackDepth;   /* 0x007c3bc0 */
+extern SEQ_NOTE *freeNotes;   /* 0x007c3bc4 */
+extern SEQ_INSTANCE seqInstance[8];   /* 0x007c3be0 */
+extern bool curFadeOut;   /* 0x007cb3a0 */
+extern uint curSet;   /* 0x007cb3a4 */
+extern SEQ_NOTE notePool[256];   /* 0x007cb3c0 */
+extern SEQ_INSTANCE *curSeq;   /* 0x007ccbc0 */
+extern int fxNum;   /* 0x007ccbc4 */
+extern byte sfxVoiceNum;   /* 0x007ccbc8 */
+extern uint outputBlockFrames;   /* 0x007ccbcc */
+extern FX_TAB fxTable[256];   /* 0x007ccbe0 */
+extern int sampleNum;   /* 0x007cd7e0 */
+extern int layerNum;   /* 0x007cd7e4 */
+extern LAYER_TAB layerTable[256];   /* 0x007cd800 */
+extern SAMPLE_TAB sampleTable[256];   /* 0x007ce000 */
+extern byte synthTrackVolume[64];   /* 0x007cec00 */
+extern byte fx_ctrl[64][134];   /* 0x007cec40 */
+extern byte midi_lastNote[8][16];   /* 0x007d0dc0 */
+extern int curveNum;   /* 0x007d0e40 */
+extern DATA_TAB curveTable[256];   /* 0x007d0e60 */
+extern byte monoMode;   /* 0x007d1660 */
+extern byte fx_portstate[64];   /* 0x007d1680 */
+extern byte midi_portstate[8][16];   /* 0x007d16c0 */
+extern int keymapNum;   /* 0x007d1740 */
+extern DATA_TAB keymapTable[256];   /* 0x007d1760 */
+extern byte flagTable[16];   /* 0x007d1f60 */
+extern SYNTH_VOICE synthVoice[64];   /* 0x007d1f80 */
+extern SYNTHMasterFader synthMasterFader[32];   /* 0x007d7e80 */
+extern int macroNum;   /* 0x007d8380 */
+extern MAC_SUBTAB macroTable[1024];   /* 0x007d83a0 */
+extern byte voiceNum;   /* 0x007da3a0 */
+extern byte midi_ctrl[8][16][134];   /* 0x007da3c0 */
+extern byte fx_lastNote[64];   /* 0x007de6c0 */
+extern SND_PLAYBACKINFO sndPlayBackInfo;   /* 0x007de700 */
+extern uint synthInitTime;   /* 0x007de908 */
+extern int mixFrq;   /* 0x007de90c */
+extern byte musicVoiceNum;   /* 0x007de910 */
+extern MAC_MAINTAB macroGroups[512];   /* 0x007de920 */
+extern SND_LISTENER *listenerList;   /* 0x007df120 */
+extern SND_EMITTER *emitterList;   /* 0x007df124 */
+extern uint *stream_package_entries;   /* 0x007df128 */
+extern byte *stream_package_base;   /* 0x007df12c */
+extern uint stream_package_entry_count;   /* 0x007df130 */
