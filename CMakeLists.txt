@@ -17,7 +17,7 @@ option(SCOUNDREL_WARNINGS "Compile with every warning on" OFF)
 # CMake's own choices are for programs that begin today; everything that matters here is said below
 set(CMAKE_C_STANDARD 17)
 set(CMAKE_C_EXTENSIONS OFF)
-set(CMAKE_MSVC_RUNTIME_LIBRARY "")
+set(CMAKE_MSVC_RUNTIME_LIBRARY MultiThreaded)               # also for Debug: lib/runtime.c is made for this one
 set(CMAKE_C_STANDARD_LIBRARIES "")
 foreach(flags CMAKE_C_FLAGS CMAKE_EXE_LINKER_FLAGS)
   set(${flags} "")
@@ -42,9 +42,7 @@ FetchContent_MakeAvailable(zlib jpeg)
 function(add_published_library name)                         # neither has a CMakeLists.txt of its own
   list(TRANSFORM ARGN REPLACE "(.+)" "${${name}_SOURCE_DIR}/\\1.c" OUTPUT_VARIABLE files)
   add_library(${name} STATIC ${files})
-  # /GS- and the definition: they are linked with the C runtime of 1998, which has nothing that today's headers ask for
-  target_compile_options(${name} PRIVATE /w /O2 /GS- /arch:IA32)
-  target_compile_definitions(${name} PRIVATE _NO_CRT_STDIO_INLINE)
+  target_compile_options(${name} PRIVATE /w /O2)
 endfunction()
 add_published_library(zlib adler32 crc32 deflate gzio infblock infcodes inffast inflate inftrees infutil trees zutil)
 add_published_library(jpeg jcomapi jdapimin jdapistd jdatasrc jdcoefct jdcolor jddctmgr jdhuff jdinput jdmainct jdmarker
@@ -54,8 +52,7 @@ add_published_library(jpeg jcomapi jdapimin jdapistd jdatasrc jdcoefct jdcolor j
 target_compile_definitions(zlib PRIVATE fopen=gz_file_open fclose=gz_file_close fread=gz_file_read fwrite=gz_file_write
                                         fputc=gz_file_putc ftell=gz_file_tell fseek=gz_file_seek fflush=gz_file_flush
                                         ferror=gz_file_error)
-target_compile_definitions(jpeg PRIVATE fread=jpeg_file_read malloc=jpeg_memory_alloc free=jpeg_memory_free
-                                        fprintf=jpeg_message __acrt_iob_func=jpeg_message_stream)
+target_compile_definitions(jpeg PRIVATE fread=jpeg_file_read malloc=jpeg_memory_alloc free=jpeg_memory_free)
 # the JPEG library's settings for this compiler, with one change: a boolean is an int, as in the game
 file(READ ${jpeg_SOURCE_DIR}/jconfig.vc jconfig)
 string(REPLACE "typedef unsigned char boolean" "typedef int boolean" jconfig "${jconfig}")
@@ -64,7 +61,7 @@ target_include_directories(jpeg PRIVATE ${CMAKE_CURRENT_BINARY_DIR}/jpeg)
 
 # ---- the game's code
 include(src/sources.cmake)
-add_library(game OBJECT ${SCOUNDREL_SOURCES} lib/services.c)
+add_library(game OBJECT ${SCOUNDREL_SOURCES} lib/services.c lib/runtime.c lib/old_dlls.c)
 target_include_directories(game PRIVATE include)
 target_compile_options(game PRIVATE /utf-8 /Zc:preprocessor ${SCOUNDREL_CODE_OPTIONS})
 if(SCOUNDREL_WARNINGS)
@@ -100,32 +97,17 @@ function(cut_part list made)
     COMMENT "Cutting ${made} out of the original program file" VERBATIM)
   set(parts ${parts} ${CMAKE_CURRENT_BINARY_DIR}/${made} PARENT_SCOPE)
 endfunction()
-foreach(part pad other crt stream musyx)       # pad has to stay the first
+foreach(part stream musyx)
   cut_part(${part} ${part}.obj)
 endforeach()
 cut_part(rsrc rsrc.res)
 
-# ---- the import libraries the Windows SDK has no more
-add_library(imports OBJECT lib/imports.c)
-set(import_libraries "")
-foreach(dll dinput iforce2)
-  add_custom_command(OUTPUT ${dll}.lib
-    COMMAND ${CMAKE_AR} /NOLOGO /MACHINE:X86 /DEF:${CMAKE_CURRENT_SOURCE_DIR}/lib/${dll}.def
-            /OUT:${CMAKE_CURRENT_BINARY_DIR}/${dll}.lib $<TARGET_OBJECTS:imports>
-    DEPENDS imports lib/${dll}.def $<TARGET_OBJECTS:imports>
-    VERBATIM)
-  list(APPEND import_libraries ${CMAKE_CURRENT_BINARY_DIR}/${dll}.lib)
-endforeach()
-
 # ---- the program
 set(link_options
-  /BASE:0x400000 /ENTRY:WinMainCRTStartup /NODEFAULTLIB /SAFESEH:NO /INCREMENTAL:NO /OPT:REF /OPT:NOICF /DYNAMICBASE:NO
-  /NXCOMPAT:NO /MANIFEST:NO
-  # what today's compiler calls, by the function of the program's own runtime that does the same with the same registers
-  /ALTERNATENAME:__ftol2_sse=__ftol /ALTERNATENAME:__ftol2=__ftol /ALTERNATENAME:__ftol3=__ftol
-  /ALTERNATENAME:__allmul=__allmul@16 /ALTERNATENAME:__aulldiv=__aulldiv@16 /ALTERNATENAME:__aullrem=__aullrem@16)
-set(objects ${parts} ${import_libraries} $<TARGET_OBJECTS:game>)
-set(libraries zlib jpeg dsound kernel32 ${import_libraries} ${CMAKE_CURRENT_BINARY_DIR}/rsrc.res)
+  /BASE:0x400000 /SAFESEH:NO /INCREMENTAL:NO /OPT:REF /OPT:NOICF /DYNAMICBASE:NO /NXCOMPAT:NO /MANIFEST:NO)
+set(objects ${parts} $<TARGET_OBJECTS:game>)
+# legacy_stdio_definitions has sprintf and the like as functions, which today's headers write in place
+set(libraries zlib jpeg legacy_stdio_definitions dsound kernel32 ${CMAKE_CURRENT_BINARY_DIR}/rsrc.res)
 
 add_executable(scoundrel WIN32 ${objects})
 set_target_properties(scoundrel PROPERTIES LINKER_LANGUAGE C)

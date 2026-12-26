@@ -91,14 +91,3 @@ void __cdecl jpeg_memory_free(void *p)
 {
     jpeg_memory->free(p, __FILE__, __LINE__);
 }
-
-/* The library writes a message to stderr before it ends the program. The game has no console to show it on. */
-int __cdecl jpeg_message(void *stream, char *format, ...)
-{
-    return 0;
-}
-
-void *__cdecl jpeg_message_stream(uint which)
-{
-    return NULL;
-}

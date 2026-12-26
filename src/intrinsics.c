@@ -1,5 +1,5 @@
-/* What the sources call and the program's own runtime does not have under that name: the original compiler wrote these in
-   place, today's calls them. */
+/* The original compiler wrote these functions in place, with the processor's own instructions; today's calls them. Today's
+   runtime has functions of these names too, but their results can differ in the last digit. */
 
 #pragma function(tan, atan, atan2, abs)
 double __cdecl tan(double x)

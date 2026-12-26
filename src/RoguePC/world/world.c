@@ -1328,13 +1328,13 @@ int __cdecl world_LoadLevelHmp(int skip_lights, char *level, char *unused)
         roughness = 0;
         for (row = 1; row < TILE_SIDE_POINTS - 1; row++) {
             for (col = 1; col < TILE_SIDE_POINTS - 1; col++) {
-                roughness += FUN_0059f320(world_hmap.tiles[i].heights[row * TILE_SIDE_POINTS + col] -
+                roughness += abs(world_hmap.tiles[i].heights[row * TILE_SIDE_POINTS + col] -
                                           world_hmap.tiles[i].heights[row * TILE_SIDE_POINTS + col - 1]);
-                roughness += FUN_0059f320(world_hmap.tiles[i].heights[row * TILE_SIDE_POINTS + col] -
+                roughness += abs(world_hmap.tiles[i].heights[row * TILE_SIDE_POINTS + col] -
                                           world_hmap.tiles[i].heights[row * TILE_SIDE_POINTS + col + 1]);
-                roughness += FUN_0059f320(world_hmap.tiles[i].heights[row * TILE_SIDE_POINTS + col] -
+                roughness += abs(world_hmap.tiles[i].heights[row * TILE_SIDE_POINTS + col] -
                                           world_hmap.tiles[i].heights[(row - 1) * TILE_SIDE_POINTS + col]);
-                roughness += FUN_0059f320(world_hmap.tiles[i].heights[row * TILE_SIDE_POINTS + col] -
+                roughness += abs(world_hmap.tiles[i].heights[row * TILE_SIDE_POINTS + col] -
                                           world_hmap.tiles[i].heights[(row + 1) * TILE_SIDE_POINTS + col]);
             }
         }

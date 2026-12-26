@@ -2060,12 +2060,12 @@ ref 00597f1e a _isWindowsNT 0
 ref 00597f24 a _mixBuffer 0
 ref 00597f33 a _deviceCount 0
 ref 00597f3c a _salEnumDeviceCallback@16 0
-ref 00597f41 r _DSOUND_DLL__DirectSoundEnumerateA@8 0
+ref 00597f41 r _DirectSoundEnumerateA@8 0
 ref 00597f6d a _deviceCount 0
 ref 00597f8d a _deviceList 10
 ref 00597faf a _deviceList 0
 ref 00597fbc a _directSound 0
-ref 00597fc8 r _DSOUND_DLL__DirectSoundCreate@12 0
+ref 00597fc8 r _DirectSoundCreate@12 0
 ref 00597fdf a _directSound 0
 ref 00597fe6 a _directSound 0
 ref 00598005 r _memset 0
@@ -2895,8 +2895,8 @@ def _FLOAT_005e2f3c 005e2f3c d
 def _FLOAT_005e2f40 005e2f40 d
 section .rdata 40400040 005e5cf8 16 5c1c5a44
 def _IID_IDirectSoundNotify 005e5cf8 d
-use _DSOUND_DLL__DirectSoundCreate@12 f
-use _DSOUND_DLL__DirectSoundEnumerateA@8 f
+use _DirectSoundCreate@12 f
+use _DirectSoundEnumerateA@8 f
 use __ftol f
 use __imp__CloseHandle@4 d
 use __imp__CreateEventA@16 d

@@ -30,7 +30,7 @@ The code and the data come from the original program, so keep this repository pr
 | `src/stream` | the decoder for the speech |
 | `src/intrinsics.c` | six small functions that a modern compiler calls; the original compiler put their code directly where it was needed |
 | `include` | the headers for everything: types, functions and variables with their addresses in the original program, and the Windows functions the game uses |
-| `lib` | what the build needs for the libraries: most are copied out of your own copy of the game (see "What `lib/` is") |
+| `lib` | what the build needs for the libraries: two are copied out of your own copy of the game (see "What `lib/` is") |
 | `window` | a replacement for DirectDraw that shows the game in a window |
 | `proof.tsv` | one line per function: address and size in the original, name, file, and the result of the proof |
 
@@ -78,10 +78,10 @@ also compile with clang (`--target=i686-pc-windows-msvc -fms-extensions -std=c17
 
 ## Running it
 
-The game looks for its files in the folder it is started from. That folder needs `BUNDLE.000` to `BUNDLE.003`, `DATA`,
-`IFORCE2.DLL` and a folder called `PlayerProfiles`, like the `ROGUE` folder of the original game. This command copies the
-programs there, together with `start.cmd`, `start-window.cmd` and `start-full-screen.cmd`. It does not replace any file of the
-original game:
+The game looks for its files in the folder it is started from. That folder needs `BUNDLE.000` to `BUNDLE.003`, `DATA` and a
+folder called `PlayerProfiles`, like the `ROGUE` folder of the original game, and `IFORCE2.DLL` for a joystick with force
+feedback. This command copies the programs there, together with `start.cmd`, `start-window.cmd` and `start-full-screen.cmd`.
+It does not replace any file of the original game:
 
 ```
 cmake --install build --prefix <that folder>
@@ -198,6 +198,9 @@ Each change has its own commit, and a comment marks every changed place in the s
 - **Jerking fighters:** enemy and allied fighters weave from side to side while they follow their path, and turn their nose the
   way they swerve. In the original, the nose jumps to the other side within one frame, at 30 frames per second about once a
   second and at higher rates many times a second. Now it swings over in about a third of a second.
+- **C runtime:** the game now has that of Visual Studio, not the one of 1998. All functions that the game uses were called in
+  both with the same values. Where that showed a difference that could matter to the game, `lib/runtime.c` keeps the old way.
+- **`IFORCE2.DLL` and `DINPUT.DLL`:** the original does not start without them. Now the game loads them when it needs them.
 - **Window version:** it shows the game in a window, or in one that covers the whole screen, at 60 frames per second. The game
   code is the same.
 
@@ -274,13 +277,17 @@ compiles it. In the original they were changed to read through the game's own fi
 from outside. The game comes with no file that needs either of them: its background pictures are JPEGs too, but the game has
 a decoder of its own for those. This software is based in part on the work of the Independent JPEG Group.
 
-The others are the C runtime, the MusyX sound system and a speech library. The build copies their machine code, with the data
-that belongs to it, out of your own copy of the original program and links it in. It does the same with the icon and version
-information. `lib/` contains what the build needs for that:
+The other two are the MusyX sound system and a speech library. The build copies their machine code, with the data that belongs
+to it, out of your own copy of the original program and links it in. It does the same with the icon and version information.
 
-- one list for each part, with addresses, names and checksums, but no bytes from the original
+`lib/` contains:
+
+- one list for each of these parts, with addresses, names and checksums, but no bytes from the original
 - `cut.c`, a small program that copies the parts out; it stops if your program file is not the version the lists were made for
-- `imports.c` and the `.def` files, which replace two import libraries that the Windows SDK no longer has
+- `services.c`, through which zlib and the JPEG library read the game's files
+- `runtime.c`, for what the game got from the C runtime of 1998 and would not get from today's: how a number that is too large
+  for 32 bits is converted, and what new memory contains
+- `old_dlls.c`, which calls the functions of two DLLs that the Windows SDK no longer has import libraries for
 
 **Do not pass on the finished programs or the files the build copies out of the original.** Both contain parts of the original
 game.

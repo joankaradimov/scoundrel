@@ -4005,7 +4005,7 @@ long __cdecl atol(char *nptr);   /* 0x59f080 */
 int __cdecl atoi(char *nptr);   /* 0x59f180 */
 char * __cdecl strncpy(char *dest, char *source, size_t count);   /* 0x59f1a0 */
 char * __cdecl strstr(char *str1, char *str2);   /* 0x59f2a0 */
-int __cdecl FUN_0059f320(int n);   /* 0x59f320 */
+int __cdecl abs(int n);   /* 0x59f320 */
 void __cdecl qsort(void *base, uint num, uint width, comp *);   /* 0x59f350 */
 void __cdecl swap(char *a, char *b, uint width);   /* 0x59f600 */
 char * __cdecl strchr(char *, int ch);   /* 0x59f660 */
@@ -4021,6 +4021,7 @@ int __cdecl _isctype(int c, int mask);   /* 0x5a19a0 */
 void * __cdecl memcpy(void *dst, void *src, size_t count);   /* 0x5a1a60 */
 int __cdecl remove(_TSCHAR__ACCESS *path);   /* 0x5a1da0 */
 int __cdecl _mkdir(_TSCHAR__ACCESS *path);   /* 0x5a1df0 */
+int __cdecl _fileno(FILE *stream);   /* not called in the original */
 long __cdecl _filelength(int filedes);   /* 0x5a1e40 */
 _Noreturn void __cdecl exit(int code);   /* 0x5a1f40 */
 double __cdecl floor(double p0);   /* 0x5a20c0 */

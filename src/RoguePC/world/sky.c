@@ -664,7 +664,7 @@ void __cdecl sky_BuildHorizon(sky_vars *sv)
         pie_num[sector]++;
         if ((face->flags & HAL_FACE_QUAD) && num_horizon < SKY_MAX_HORIZON_QUADS) {
             for (corner = 0; corner < 4; corner++) {
-                if (FUN_0059f320(max_y - verts[idx[corner]].y) < SKY_EDGE_TOLERANCE) {
+                if (abs(max_y - verts[idx[corner]].y) < SKY_EDGE_TOLERANCE) {
                     pie_faces[sector + SKY_NUM_SLICES][pie_num[sector + SKY_NUM_SLICES]] = offset;
                     pie_num[sector + SKY_NUM_SLICES]++;
                     num_horizon++;
@@ -726,7 +726,7 @@ void __cdecl sky_BuildHorizon(sky_vars *sv)
                 face->verts[3] = (ushort)(j * 4);
 
                 for (corner = 0; corner < 4; corner++) {
-                    if (FUN_0059f320(max_y - verts[idx[corner]].y) < SKY_EDGE_TOLERANCE) {
+                    if (abs(max_y - verts[idx[corner]].y) < SKY_EDGE_TOLERANCE) {
                         vert[3] = verts[idx[corner]];
                         vert[0] = vert[3];
                         /* note: for the last corner this reads past the face's four indexes */

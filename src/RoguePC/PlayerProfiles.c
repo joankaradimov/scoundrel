@@ -895,7 +895,8 @@ void __cdecl BackupFile(char *src, char *dst)
     } else {
         uint remaining = sizeof(FileCopyBuffer);
 
-        for (remaining = (uint)_filelength(in->_file); remaining > sizeof(FileCopyBuffer);
+        /* _fileno: the original reads in->_file, which today's runtime does not have */
+        for (remaining = (uint)_filelength(_fileno(in)); remaining > sizeof(FileCopyBuffer);
              remaining -= sizeof(FileCopyBuffer)) {
             fread(FileCopyBuffer, 1, sizeof(FileCopyBuffer), in);
             fwrite(FileCopyBuffer, 1, sizeof(FileCopyBuffer), out);

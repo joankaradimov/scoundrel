@@ -264,7 +264,7 @@ void __cdecl shadows_Draw(hal_node **list, hal_view *view, obj_common *common, s
             to_camera.z = viewports[0].cam->matrix.pos[2] - pos.z;
             /* the alpha's sign is the direction it goes in: up to the maximum, or from below up to 0 */
             if (hmap_CastRay(&pos, &to_camera, &hmap_reserved, NULL)) {
-                sv->alpha = (short)-FUN_0059f320(sv->alpha);
+                sv->alpha = (short)-abs(sv->alpha);
             } else if (sv->alpha <= 0) {
                 sv->alpha = (sv->alpha == 0) ? 1 : -sv->alpha;
             }
@@ -291,7 +291,7 @@ void __cdecl shadows_Draw(hal_node **list, hal_view *view, obj_common *common, s
     }
 
     if (common == NULL) {
-        shadows_SetFaceAlpha(&sv->facelist, (int)(FUN_0059f320(sv->alpha) * sv->opacity));
+        shadows_SetFaceAlpha(&sv->facelist, (int)(abs(sv->alpha) * sv->opacity));
     } else {
         fade = 1.0f - (pos.y - common->pos.y) / sv->fade_dist;
         if (fade < 0.0f) {
@@ -301,7 +301,7 @@ void __cdecl shadows_Draw(hal_node **list, hal_view *view, obj_common *common, s
             fade = 1.0f;
         }
         opacity = fade * sv->opacity;
-        shadows_SetFaceAlpha(&sv->facelist, (int)(FUN_0059f320(sv->alpha) * opacity));
+        shadows_SetFaceAlpha(&sv->facelist, (int)(abs(sv->alpha) * opacity));
         shadows_BuildVertices(&pos, sv, common, 0.5f, 0.5f);
         hal_mtx_SetTranslate(&sv->part.matrix, pos.x, pos.y, pos.z);
     }
